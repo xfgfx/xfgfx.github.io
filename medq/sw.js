@@ -1,6 +1,6 @@
 /* MedQ offline support: always try the internet first (so new questions show up straight away),
    and fall back to the saved copy when offline. */
-const CACHE = "medq-202611272358";
+const CACHE = "medq-202611280045";
 const CORE = ["./", "index.html", "logo.svg", "icon.svg", "manifest.webmanifest",
   "banks/index.js", "banks/essays-MAN.js", "banks/questions-MAN.js"];
 
@@ -12,7 +12,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
-  if(req.method !== "GET" || url.origin !== location.origin) return;   // Firebase etc. go straight to the network
+  if(req.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     fetch(req).then(res => {
       if(res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.origin + url.pathname, copy)); }
