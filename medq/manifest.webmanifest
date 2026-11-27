@@ -1,0 +1,13 @@
+{
+  "name": "MedQ — Medical Practice",
+  "short_name": "MedQ",
+  "description": "MCQ, SEQ and MEQ practice for 1st-year medicine",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#3b5bdb",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
