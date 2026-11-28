@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.0", updated: "2026-11-28",
+version: "2.1", updated: "2026-11-28",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -176,7 +176,7 @@ questions: [
 {id:"MAN-E07-01", lec:7, subj:"histology", diff:"medium", slide:"5–6",
  q:"Write short notes on ribosomes (structure, formation, free vs bound).",
  key:[["80S ribosome ≈ 20–25 nm, made of rRNA + proteins",1],
-      ["Large subunit (60S): 3 rRNAs + ~47 proteins; small subunit (40S): 1 rRNA + ~33 proteins",1],
+      ["Two subunits, large (60S) + small (40S); LM: cells rich in ribosomes are basophilic; EM: small electron-dense granules",1],
       ["Subunits assembled in the nucleolus, leave via nuclear pores, join on mRNA in the cytoplasm",1],
       ["Free polysomes make proteins that stay in the cell (cytosolic, nuclear, mitochondrial, peroxisomal) e.g., hemoglobin",1],
       ["RER-bound ribosomes make proteins for secretion, plasma membrane and lysosomes",1]]},
@@ -194,7 +194,7 @@ questions: [
       ["Outer membrane carries ribosomes and is continuous with RER; inner membrane supported by the nuclear lamina; nuclear pore complexes control traffic",1],
       ["Nucleolus: dense basophilic body without membrane, formed by nucleolar organiser regions of chromosomes 13, 14, 15, 21, 22",1],
       ["Nucleolus makes rRNA and assembles ribosomal subunits; disappears during mitosis",1],
-      ["Euchromatic (vesicular) nucleus — large, pale, prominent nucleolus = active cell (neuron, hepatocyte); heterochromatic — small, dark = inactive (lymphocyte)",1]]},
+      ["Nucleus stains basophilic with hematoxylin (DNA); more euchromatin = more active gene transcription (active cell), heterochromatin = inactive",1]]},
 
 /* ---------------- Lecture 8: Water sources, pollution & purification ---------------- */
 {id:"MAN-E08-01", lec:8, subj:"community", diff:"medium", slide:"21",
@@ -240,7 +240,7 @@ questions: [
  q:"Compare primary and secondary active transport, with an example of each.",
  key:[["Primary: energy directly from ATP hydrolysis",1],
       ["Example: Na⁺–K⁺ pump — 3 Na⁺ out, 2 K⁺ in per cycle",1],
-      ["The pump is electrogenic: net one positive charge out → negative inside",1],
+      ["The pump is electrogenic: it establishes a negative electrical potential inside the cell",1],
       ["Secondary: energy indirectly from the ionic gradient created by primary active transport; one solute coupled to another",1],
       ["Examples: co-transport (symport) of glucose with Na⁺; counter-transport (antiport) of H⁺ (and Ca²⁺) with Na⁺",1]]},
 
@@ -261,19 +261,21 @@ questions: [
       ["Exocytosis: secretory vesicles fuse with the membrane and release contents (hormones, neurotransmitters, digestive enzymes)",1],
       ["Bulk transport requires energy and causes change in cell shape",1]]},
 
-{id:"MAN-E09-M1", lec:9, subj:"physiology", diff:"hard", slide:"18–22",
- stem:"After a meal rich in carbohydrates, glucose must move from the intestinal lumen into the blood across the intestinal epithelial cell.",
+{id:"MAN-E09-M1", lec:9, subj:"physiology", diff:"hard", slide:"9, 20–23",
+ stem:"After a carbohydrate-rich meal, glucose has to be transported across cell membranes. Glucose is a large polar molecule.",
  parts:[
-  {q:"How does glucose enter the cell across the APICAL surface?",
-   key:[["Na⁺–glucose symporter (co-transport)",1],
-        ["Secondary active transport: glucose moves against its gradient coupled to Na⁺ moving down its gradient",1]]},
-  {q:"How does glucose leave the cell across the BASAL surface into the blood?",
-   key:[["Glucose uniporter GLUT2",1],
-        ["Facilitated diffusion (downhill, carrier-mediated, no energy)",1]]},
-  {q:"What maintains the Na⁺ gradient that drives glucose entry? Describe it.",
-   key:[["Na⁺–K⁺ ATPase pump on the basal side (primary active transport)",1],
-        ["Moves 3 Na⁺ out and 2 K⁺ in per cycle, using ATP",1],
-        ["Keeps intracellular Na⁺ low so Na⁺ keeps flowing in at the apical surface",1]]}]},
+  {q:"Why can glucose not cross the cell membrane by simple diffusion? By which passive mechanism can it cross?",
+   key:[["The cell membrane is impermeable to large polar molecules (proteins and glucose)",1],
+        ["It crosses by facilitated diffusion — in combination with a carrier protein, down its gradient, without energy",1],
+        ["The carrier is a uniporter (moves one molecule at a time)",1]]},
+  {q:"Glucose can also be moved against its gradient together with Na⁺. Name and explain this type of transport and its carrier.",
+   key:[["Secondary active transport (glucose transport secondary to Na⁺ transport)",1],
+        ["Energy is supplied indirectly from the ionic gradient created by primary active transport",1],
+        ["One solute against its gradient is coupled to another moving down its gradient; carrier is a symporter (same direction)",1]]},
+  {q:"Which pump creates the Na⁺ gradient used here? Describe how it works and mention its importance.",
+   key:[["The Na⁺–K⁺ pump — primary active transport; an antiporter with 3 Na⁺ sites inside and 2 K⁺ sites outside",1],
+        ["When saturated, Na⁺–K⁺ ATPase hydrolyzes ATP → 3 Na⁺ out and 2 K⁺ in, against their gradients",1],
+        ["Importance: maintains Na⁺/K⁺ gradients, establishes a negative potential inside (electrogenic), needed for nerve signals",1]]}]},
 
 /* ---------------- Lecture 10: Epithelium 1 ---------------- */
 {id:"MAN-E10-01", lec:10, subj:"histology", diff:"medium", slide:"8–18",
@@ -898,6 +900,50 @@ questions: [
    key:[["Avoid needing gluconeogenesis: do not fast for long periods",1],
         ["Eat high-carbohydrate food",1],
         ["Avoid fructose-containing foods and sucrose (fructose forms fructose 1,6-BP)",1]]}]},
+
+/* ================= Week 1 case-scenario SEQs ================= */
+{id:"MAN-E04-C1", lec:4, subj:"microbiology", diff:"medium", slide:"32–35", case:true,
+ q:"A patient's infection stops responding to an antibiotic. Lab studies show the resistance gene was passed from another bacterium. Mention four methods of gene transfer in bacteria that could explain this, describing each briefly.",
+ key:[["Transformation: DNA released by cell lysis into the environment is taken up directly by the recipient",1],
+      ["Transduction: DNA transferred from donor to recipient by a bacteriophage",1],
+      ["Conjugation: direct wall-to-wall contact via the F pilus; plasmids carry genes such as resistance genes",1],
+      ["Transposition: gene transfer within an individual bacterial cell",1]]},
+
+{id:"MAN-E06-C1", lec:6, subj:"physiology", diff:"medium", slide:"22–24", case:true,
+ q:"A 2-year-old has had severe diarrhea for 2 days. Mention the signs of dehydration you would look for, and how the body and the doctor correct it.",
+ key:[["Dehydration = negative water balance (loss > gain), e.g. diarrhea, vomiting, sweating",1],
+      ["Signs: thirst, dry mouth, sunken eyes, depressed fontanelles in infants, oliguria/anuria",1],
+      ["Body's correction: increased ADH secretion and stimulation of thirst",1],
+      ["Treatment: fluids orally (e.g. fruit juices) or i.v. (isotonic saline or glucose solutions)",1]]},
+
+{id:"MAN-E08-C1", lec:8, subj:"community", diff:"medium", slide:"19, 21", case:true,
+ q:"You are asked to check whether the water supply of a new housing area is safe. Mention the physical and bacteriological standards of potable water, and four preventive measures against water-related hazards.",
+ key:[["Physical: colorless, odorless, clear, agreeable taste",1],
+      ["Bacteriological: microscopic exam free from ova, cysts, parasites; total count ≤100 organisms/ml",1],
+      ["Coliform test negative — no E. coli in 100 ml of disinfected water",1],
+      ["Prevention: good personal hygiene; drink only pure water; proper toilet facilities",1],
+      ["Prevent dumping of untreated industrial waste and sewage; re-use treated wastewater",1]]},
+
+{id:"MAN-E10-C1", lec:10, subj:"histology", diff:"medium", slide:"16–17", case:true,
+ q:"The urinary bladder stretches greatly as it fills. Name its lining epithelium and describe how its appearance differs between the empty and the full bladder.",
+ key:[["Transitional epithelium — a highly specialized stratified cuboidal epithelium able to stretch (ureter, bladder)",1],
+      ["Empty: 4–8 layers; basal cells low columnar; intermediate polygonal with wide spaces containing mucous-like substance",1],
+      ["Empty: superficial cells large, rounded, may be binucleated",1],
+      ["Full: only 2–3 layers due to sliding of cells; superficial and intermediate cells become flattened",1]]},
+
+{id:"MAN-E11-C1", lec:11, subj:"histology", diff:"medium", slide:"3–9", case:true,
+ q:"A student compares the parotid gland, the sebaceous gland and the mammary gland. Classify glands according to the nature and mode of secretion, placing these glands in your answer.",
+ key:[["Nature: serous (parotid), mucous (goblet cells), muco-serous (submandibular)",1],
+      ["Special: watery (lacrimal), waxy (ceruminous), fatty (sebaceous), cellular (testis)",1],
+      ["Mode: merocrine — cells not destroyed (salivary glands, e.g. parotid)",1],
+      ["Apocrine — apical parts destroyed (mammary gland); holocrine — whole cells destroyed (sebaceous gland)",1]]},
+
+{id:"MAN-E12-C1", lec:12, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
+ q:"A child is diagnosed with an inherited enzymopathy. What determines how severe his disease will be, and what are the treatment approaches?",
+ key:[["Severity is determined by the amount of residual enzyme activity",1],
+      ["Restricting/removing the accumulating substrate and/or alternative products",1],
+      ["Supplying the missing enzyme product",1],
+      ["Increasing coenzyme concentration; gene replacement/correction therapy",1]]},
 
 /*__NEXT__*/
 ]

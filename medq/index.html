@@ -357,6 +357,12 @@ function summarize(qs){
 }
 
 /* ============================== selection ============================== */
+// Case-scenario questions: MCQ/SEQ marked case:true, and every MEQ
+function isCase(q){ return !!(q && (q.case || q.type==="MEQ")); }
+const CASE_BADGE = `<span class="badge" style="background:#fff1e6;color:#c2410c">&#x1FA7A; Case</span>`;
+function styleChips(obj, render){
+  return `<label class="f">Question style</label><div class="chips">${[["all","All"],["direct","Direct"],["case","&#x1FA7A; Case scenarios"]].map(([v,l])=>`<span class="chip ${(obj.style||"all")===v?'on':''}" onclick="${obj===SETUP?'SETUP':'ESETUP'}.style='${v}';${render}()">${l}</span>`).join("")}</div>`;
+}
 function pool(scope, f){
   f = f||{};
   let qs = [];
@@ -369,6 +375,7 @@ function pool(scope, f){
   if(scope.lec!=null) qs = qs.filter(q=>q.lec==scope.lec);
   if(f.subj && f.subj.length) qs = qs.filter(q=>f.subj.includes(q.subj));
   if(f.diff && f.diff.length) qs = qs.filter(q=>f.diff.includes(q.diff));
+  if(f.style==="case") qs = qs.filter(isCase); else if(f.style==="direct") qs = qs.filter(q=>!isCase(q));
   if(f.only==="unanswered") qs = qs.filter(q=>{const st=qstat(q); return !st||!st.s;});
   if(f.only==="wrong" || f.only==="mistakes") qs = qs.filter(isMistake);
   if(f.only==="starred") qs = qs.filter(q=>{const st=qstat(q); return st&&st.star;});
@@ -462,6 +469,7 @@ function mcqColumn(){
        <button class="btn pri" onclick="openSetup({block:'all'},'practice')">&#x25B6; Practice</button>
        <button class="btn" onclick="openSetup({block:'all'},'exam')">&#x23F1; Exam</button>
        <button class="btn" onclick="openSetup({block:'all'},'review')">&#x21BA; Mistakes <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
+       <button class="btn" onclick="openSetup({block:'all'},'practice',{style:'case'})">&#x1FA7A; Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
      </div></div><div class="stack">`;
   if(!BANKS.some(b=>!b.past)) h += `<div class="card empty">No MCQ banks yet.</div>`;
   for(const b of BANKS.filter(b=>!b.past)){
@@ -484,6 +492,7 @@ function essayColumn(){
        <button class="btn pri" onclick="openESetup({block:'all'},'practice')">&#x25B6; Practice</button>
        <button class="btn" onclick="openESetup({block:'all'},'exam')">&#x23F1; Exam</button>
        <button class="btn" onclick="openESetup({block:'all'},'review')">&#x21BA; Weak answers <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
+       <button class="btn" onclick="openESetup({block:'all'},'practice',{style:'case'})">&#x1FA7A; Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
      </div></div><div class="stack">`;
   if(!EB.some(b=>!b.past)) h += `<div class="card empty">No SEQ/MEQ banks yet.<br><span class="small">Add an "essays-BLOCK.js" file to the banks folder and list it in banks/index.js.</span></div>`;
   for(const b of EB.filter(b=>!b.past)){
@@ -544,7 +553,7 @@ function toggleWeek(bid, n, el){
 let SETUP = null;
 function openSetup(scope, mode, preset){
   preset = preset||{};
-  SETUP = {scope, mode: mode||S.mode, subj: preset.subj||[], diff: preset.diff||[], only: mode==="review" ? "mistakes" : (preset.only||"all"), count:S.count};
+  SETUP = {scope, mode: mode||S.mode, subj: preset.subj||[], diff: preset.diff||[], style: preset.style||"all", only: mode==="review" ? "mistakes" : (preset.only||"all"), count:S.count};
   renderSetup();
 }
 function renderSetup(){
@@ -568,6 +577,7 @@ function renderSetup(){
    </div>
    <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">—</span>'}</div>
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
+   ${styleChips(SETUP, "renderSetup")}
    <label class="f">Questions to include</label>
    <div class="chips">${[["all","All"],["unanswered","Unanswered"],["mistakes","My mistakes"],["starred","Starred ★"],["flagged","Flagged ⚑"]].map(([v,l])=>`<span class="chip ${SETUP.only===v?'on':''}" onclick="SETUP.only='${v}';renderSetup()">${l}</span>`).join("")}</div>
    <label class="f">Number of questions <span class="muted small">(${n} available)</span></label>
@@ -615,7 +625,7 @@ function renderQuiz(){
      <div class="progress"><div style="width:${pct(done,SES.items.length)}%"></div></div>
      <span class="timer" id="timer">0:00</span></div>
    <div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="badge">${tagText(b,q)}</span><span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span>${q.custom?'<span class="badge gray">my question</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"&#x2605;":"&#x2606;"}</button>
@@ -715,7 +725,8 @@ function renderResults(){
        ${wrong.length?`<button class="btn" onclick="retryIds(${esc(JSON.stringify(wrong.map(x=>x.id)))})">&#x21BA; Retry the ${wrong.length} wrong</button>`:""}
        <button class="btn" onclick="go('review',{src:'last'})">Review all answers</button></div></div>
    <h2>Weakest lectures</h2><div class="card">${tbl(byLec.slice(0,8))}</div>
-   <h2>By subject</h2><div class="card">${tbl(bySub)}</div>`;
+   <h2>By subject</h2><div class="card">${tbl(bySub)}</div>
+   <h2>Direct vs case scenarios</h2><div class="card">${tbl(group(q=>isCase(q)?"case":"direct", q=>isCase(q)?"Case scenarios":"Direct questions"))}</div>`;
   $("#app").innerHTML = h;
 }
 function retryIds(ids){
@@ -1003,6 +1014,7 @@ function epool(scope, f){
   if(f.subj && f.subj.length) qs = qs.filter(q=>f.subj.includes(q.subj));
   if(f.diff && f.diff.length) qs = qs.filter(q=>f.diff.includes(q.diff));
   if(f.type && f.type.length) qs = qs.filter(q=>f.type.includes(q.type));
+  if(f.style==="case") qs = qs.filter(isCase); else if(f.style==="direct") qs = qs.filter(q=>!isCase(q));
   if(f.only==="unanswered") qs = qs.filter(q=>{const st=estat(q); return !st||!st.s;});
   if(f.only==="mistakes") qs = qs.filter(eIsMistake);
   if(f.only==="starred") qs = qs.filter(q=>(estat(q)||{}).star);
@@ -1070,7 +1082,7 @@ function toggleEWeek(bid, n, el){
 let ESETUP = null;
 function openESetup(scope, mode, preset){
   preset = preset||{};
-  ESETUP = {scope, mode, subj:preset.subj||[], diff:preset.diff||[], type:preset.type||[], only: mode==="review" ? "mistakes" : "all", count:S.ecount};
+  ESETUP = {scope, mode, subj:preset.subj||[], diff:preset.diff||[], type:preset.type||[], style: preset.style||"all", only: mode==="review" ? "mistakes" : "all", count:S.ecount};
   renderESetup();
 }
 function renderESetup(){
@@ -1092,6 +1104,7 @@ function renderESetup(){
    <label class="f">Question type</label><div class="chips">${chip("type","SEQ","SEQ (short essay)")}${chip("type","MEQ","MEQ (case, step by step)")}</div>
    <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">—</span>'}</div>
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
+   ${styleChips(ESETUP, "renderESetup")}
    <label class="f">Questions to include</label>
    <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred ★"],["flagged","Flagged ⚑"]].map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div>
    <label class="f">Number of questions <span class="muted small">(${n} available)</span></label>
@@ -1151,7 +1164,7 @@ function renderEQuiz(){
      <span class="timer" id="etimer">${marking?"marking":"0:00"}</span></div>`;
   if(marking) h += `<div class="banner info" style="margin-bottom:12px">&#x2714; Tick each key point your answer covered. Be honest — this is your score.</div>`;
   h += `<div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span><span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span><span class="badge gray">${q.marks} marks</span>
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"&#x2605;":"&#x2606;"}</button>
@@ -1259,7 +1272,8 @@ function renderEResults(){
        ${weak.length?`<button class="btn" onclick="eRetry(${esc(JSON.stringify(weak.map(x=>x.id)))})">&#x21BA; Retry the ${weak.length} weak</button>`:""}
        <button class="btn" onclick="go('ereview')">Review my answers</button></div></div>
    <h2>Weakest lectures</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+" — "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
-   <h2>By subject</h2><div class="card">${tbl(group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj))}</div>`;
+   <h2>By subject</h2><div class="card">${tbl(group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj))}</div>
+   <h2>Direct vs case scenarios</h2><div class="card">${tbl(group(q=>isCase(q)?"case":"direct", q=>isCase(q)?"Case scenarios":"Direct questions"))}</div>`;
 }
 function eRetry(ids){
   ESES = {scope:{block:"all"}, mode:"practice", items: ids.filter(id=>EMAP[id]).map(id=>eNewItem(EMAP[id])), idx:0, start:Date.now(), elapsed:0, limit:0, phase:"practice"};
