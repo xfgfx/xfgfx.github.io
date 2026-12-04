@@ -1678,6 +1678,26 @@ loadBanks().then(()=>{
   else { NAV.i = 0; setNavMax(0); VIEW = {name:"home"}; try{ history.replaceState(navEntry(0), ""); }catch(e){} renderView(0, 0); }
 });
 </script>
-<script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script>
+(function(){
+  if(!("serviceWorker" in navigator) || location.protocol!=="https:") return;
+  const hadController = !!navigator.serviceWorker.controller; let reloading = false;
+  const applyUpdate = () => { if(reloading) return; reloading = true; location.reload(); };
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+    if(!hadController) return;                       // first visit: nothing old to replace
+    const busy = typeof VIEW!=="undefined" && (VIEW.name==="quiz" || VIEW.name==="equiz");
+    if(!busy) return applyUpdate();
+    window.MEDQ_UPDATE_PENDING = true;               // apply as soon as the quiz is left
+    if(typeof toast==="function") toast("A new version of MedQ is ready — it will load when you leave this quiz");
+  });
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
+    const check = () => reg.update().catch(()=>{});
+    check(); setInterval(check, 20*60*1000);
+    document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") check(); });
+  }).catch(()=>{});
+  const origGo = window.go;
+  if(typeof origGo==="function") window.go = function(name){ if(window.MEDQ_UPDATE_PENDING && name!=="quiz" && name!=="equiz"){ applyUpdate(); } return origGo.apply(this, arguments); };
+})();
+</script>
 </body>
 </html>
