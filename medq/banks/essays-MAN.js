@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.2", updated: "2026-12-04",
+version: "2.3", updated: "2026-12-04",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -837,18 +837,17 @@ questions: [
  key:[["7 million premature deaths every year; fine particulate outdoor pollution caused 4 million deaths (2019); highest rates in East Asia and Central Europe",1],
       ["Vulnerable: people with heart or lung disease, older adults, children, infants",1],
       ["PM10 coarse ≤10 µm; PM2.5 fine ≤2.5 µm; ultrafine <0.1 µm — PM2.5 and smaller reach deep lungs and blood",1],
-      ["Health effects (2019): COPD 21%, stroke 17%, lung cancer 15%, IHD 15%, type 2 diabetes 13%, LRTI 13%, neonatal 7%",1],
+      ["Particles >10 µm irritate eyes, nose and throat but do not usually reach the lungs; improving air quality would prevent deaths mostly from heart attacks and heart disease",1],
       ["Prevention: clean production incentives, vehicle emission standards, sulphur level in diesel, solid waste burning control",1],
       ["Incentives for residential cooking/heating, sustainable agriculture, air quality monitoring and standards",1]]},
 
-{id:"MAN-E28-02", lec:28, subj:"community", diff:"medium", slide:"20–24",
- q:"Describe the health impacts of exposure to extreme heat, the vulnerable groups, and preventive advice during a heatwave.",
- key:[["Direct impacts: heat illness (dehydration, heat cramps, heat stroke), accelerated death, hospitalization",1],
-      ["Indirect: impact on health services, accidents, food/waterborne disease transmission, infrastructure disruption",1],
-      ["Vulnerable: less abled, pregnant or infirm; poor, displaced and homeless; children and elderly; athletes; outdoor/manual workers",1],
-      ["Keep cool and hydrated: drink water regularly, avoid alcohol and too much caffeine/sugar, light clothes, cool showers",1],
-      ["Keep out of heat: stay in shade, avoid the hottest time and strenuous activity, never leave children/animals in parked vehicles",1],
-      ["If unwell move to a cool place and drink water; check on the elderly living alone",1]]},
+{id:"MAN-E28-02", lec:28, subj:"community", diff:"medium", slide:"20–21",
+ q:"Write short notes on extremes of temperature: trend, health effects and epidemiology of heatwaves.",
+ key:[["Extreme temperature events are increasing in frequency, duration and magnitude due to climate change",1],
+      ["This leads to increases in temperature-related illness and death",1],
+      ["Cold: hypothermia",1],
+      ["Heat: heat cramps, heat exhaustion, heatstroke, hyperthermia, higher rates of suicide and violence",1],
+      ["Heatwaves are among the most dangerous natural hazards: exposure 2000–2016 125 million; mortality 1998–2017 >166,000; exposure increasing with climate change",1]]},
 
 {id:"MAN-E28-03", lec:28, subj:"community", diff:"easy", slide:"33",
  q:"Define risk assessment and list the steps for conducting it.",
@@ -983,6 +982,36 @@ questions: [
       ["State: prolonged extreme temperatures (>40°C) persisting through the night",1],
       ["Exposure: lack of indoor cooling for vulnerable people; Effect: heat exhaustion, heat stroke, cardiovascular failure",1],
       ["Actions: cool roofs/green spaces; weather monitoring and early heat-emergency declaration; cooling centers, rest breaks, SMS alerts; EMS rapid cooling and hospital surge capacity",1]]},
+
+/* ================= Week 3 case-scenario SEQs ================= */
+{id:"MAN-E21-C1", lec:21, subj:"anatomy", diff:"medium", slide:"10–11, 13", case:true,
+ q:"A patient has poor balance and incoordination; another has weakness of facial and tongue muscles from a lesion of cranial nerve nuclei. Mention the parts of the brain stem, the cranial nerves attached to it, and the functions of the cerebellum.",
+ key:[["Brain stem from above downwards: midbrain, pons, medulla oblongata",1],
+      ["It contains the nuclei of cranial nerves III–XII (I attached to cerebrum, II to diencephalon)",1],
+      ["Cerebellum: 2 cerebellar hemispheres connected by a vermis",1],
+      ["Cerebellar functions: regulation of muscle tone, equilibrium, coordinated smooth voluntary movement",1]]},
+
+{id:"MAN-E24-C1", lec:24, subj:"anatomy", diff:"medium", slide:"12, 19", case:true,
+ q:"A 58-year-old man suffers a heart attack when one coronary artery is suddenly blocked. Describe the blood supply and venous drainage of the heart, and explain why its muscle dies when a coronary artery is blocked.",
+ key:[["Two main coronary arteries (right and left) arise from the ascending aorta and circle the heart in the coronary sulcus",1],
+      ["Coronary sinus on the posterior surface in the coronary sulcus drains into the right atrium",1],
+      ["Tributaries: great, small, middle and posterior cardiac veins; also anterior cardiac veins and venae cordis minimi",1],
+      ["Coronary arteries are end arteries — they supply limited areas without anastomosing with adjacent arteries, so no other artery takes over",1]]},
+
+{id:"MAN-E27-C1", lec:27, subj:"pharmacology", diff:"medium", slide:"13–14", case:true,
+ q:"Three patients are on IV fluids: one receives 0.9% NaCl, one 3% NaCl and one D10W. Classify these fluids according to tonicity and purpose of use, and state the water shift caused by each tonicity group.",
+ key:[["0.9% NaCl: isotonic — no significant water shift; electrolyte solution",1],
+      ["3% NaCl: hypertonic — water shifts from extravascular to intravascular space",1],
+      ["D10W: hypertonic; used as a nutrient (source of calories, but not sufficient for wound healing, weight gain or growth)",1],
+      ["Hypotonic solutions (e.g. 0.45% NaCl) shift water from intravascular to extravascular space",1]]},
+
+{id:"MAN-E28-C1", lec:28, subj:"community", diff:"medium", slide:"25–27", case:true,
+ q:"Residents near a new airport complain of sleep problems and annoyance. Define noise pollution, mention its epidemiology and health effects, and state the sound levels that may cause hearing loss.",
+ key:[["Any unwanted or disturbing sound affecting the health and well-being of humans and other organisms; impacts quality of life and mental health",1],
+      ["WHO: second largest environmental cause of health problems, after air pollution (particulate matter)",1],
+      ["Effects: IHD 48,000; premature deaths 12,000; chronic high annoyance 22 million; sleep disturbance 6.5 million; reading impairment from aircraft noise 12,500",1],
+      ["People at risk of NIHL: 1.1 billion",1],
+      ["Sound measured in decibels: ≤70 dBA unlikely to cause hearing loss; long or repeated exposure ≥85 dBA can cause hearing loss",1]]},
 
 /*__NEXT__*/
 ]
