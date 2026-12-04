@@ -1,6 +1,6 @@
 /* MedQ offline support: always try the internet first (so new questions show up straight away),
    and fall back to the saved copy when offline. */
-const CACHE = "medq-202612041126";
+const CACHE = "medq-202612041132";
 const CORE = ["./", "index.html", "logo.svg", "icon.svg", "manifest.webmanifest",
   "banks/index.js", "banks/essays-MAN.js", "banks/past-MAN.js", "banks/questions-MAN.js"];
 

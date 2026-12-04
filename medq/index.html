@@ -269,6 +269,16 @@ input[type=text],input[type=number],select,textarea{border-radius:var(--r-in)}
 /* pills stay fully round (radius = half the height, concentric by definition) */
 .chip,.badge,.track-tag,.progress,.bar{border-radius:999px}
 .toast{border-radius:calc(var(--r-in) + 10px)}
+/* ================= header: line icons + hide on scroll down / show on scroll up ================= */
+.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+header.top .icon-btn{color:var(--muted);transition:color var(--dur),background-color var(--dur),transform var(--fast) var(--ease),opacity var(--dur)}
+header.top .icon-btn:hover:not(:disabled){color:var(--text);background:var(--card2)}
+header.top .icon-btn:active:not(:disabled){color:var(--pri)}
+header.top .navbtns .icon-btn:not(:disabled){color:var(--text)}
+header.top .navbtns{padding-right:6px;margin-right:6px;border-right:1px solid var(--line)}
+header.top{transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),box-shadow var(--dur);will-change:transform}
+header.top.scrolled{box-shadow:0 4px 16px rgba(16,24,40,.06)}
+header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -279,8 +289,8 @@ input[type=text],input[type=number],select,textarea{border-radius:var(--r-in)}
 <body>
 <header class="top"><div class="in">
   <div class="navbtns">
-    <button class="icon-btn" id="navBack" title="Back" aria-label="Back" onclick="navBack()" disabled>&#x2190;</button>
-    <button class="icon-btn" id="navFwd" title="Forward" aria-label="Forward" onclick="navFwd()" disabled>&#x2192;</button>
+    <button class="icon-btn" id="navBack" title="Back" aria-label="Back" onclick="navBack()" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+    <button class="icon-btn" id="navFwd" title="Forward" aria-label="Forward" onclick="navFwd()" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
   </div>
   <div class="brand" onclick="go('home')" title="MedQ — Medical Practice">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -299,11 +309,11 @@ input[type=text],input[type=number],select,textarea{border-radius:var(--r-in)}
     <div class="wordmark"><b>Med<span>Q</span></b><small>Medical Practice</small></div>
   </div>
   <div class="sp"></div>
-  <button class="icon-btn hide-sm" title="Review my mistakes" onclick="openSetup({block:'all'},'review')">&#x21BA;</button>
-  <button class="icon-btn" title="Question editor" onclick="go('editor')">&#x270E;</button>
-  <button class="icon-btn" title="Backup / Import / Export" onclick="go('data')">&#x21C5;</button>
-  <button class="icon-btn" title="Settings" onclick="go('settings')">&#x2699;</button>
-  <button class="icon-btn" title="Light / dark" aria-label="Light / dark" onclick="toggleTheme()" id="themeBtn">&#x25D0;</button>
+  <button class="icon-btn hide-sm" title="Review my mistakes" aria-label="Review my mistakes" onclick="openSetup({block:'all'},'review')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+  <button class="icon-btn" title="Question editor" aria-label="Question editor" onclick="go('editor')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button>
+  <button class="icon-btn" title="Backup / Import / Export" aria-label="Backup, import and export" onclick="go('data')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button>
+  <button class="icon-btn" title="Settings" aria-label="Settings" onclick="go('settings')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="icon-btn" title="Light / dark" aria-label="Light / dark" onclick="toggleTheme()" id="themeBtn"></button>
 </div></header>
 <main class="wrap" id="app"></main>
 <div id="bar"></div>
@@ -333,12 +343,14 @@ const LS = {
 const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", weighted:true, ecount:5, eMinPerMark:1};
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 function saveSettings(){ LS.set("settings", S); applySettings(); }
+const ICON_SUN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const ICON_MOON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 function applySettings(){
   document.documentElement.style.setProperty("--fs", S.font+"px");
   let th = S.theme;
   if(th==="auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", th);
-  const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? "&#x2600;" : "&#x263E;";
+  const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? ICON_SUN : ICON_MOON;
 }
 function toggleTheme(){
   const cur = document.documentElement.getAttribute("data-theme");
@@ -549,6 +561,7 @@ function renderView(scroll, dir){
   NAV.rendering = true;
   try{ (VIEWS()[VIEW.name]||renderHome)(); } finally { NAV.rendering = false; }
   document.body.classList.toggle("has-bar", !!$("#bar").innerHTML);
+  if(window.showHeader) showHeader(); window._navJump = window.scrollY !== scroll;
   window.scrollTo(0, scroll); if(scroll) requestAnimationFrame(()=>window.scrollTo(0, scroll));
   updateNavBtns(); animateEnter(dir);
 }
@@ -562,6 +575,23 @@ window.addEventListener("popstate", e=>{
 });
 // remember the scroll spot continuously, so the phone/browser back button restores it too
 window.addEventListener("scroll", ()=>{ clearTimeout(saveNavScroll._t); saveNavScroll._t = setTimeout(saveNavScroll, 250); }, {passive:true});
+// header fades away while scrolling down and comes back on the first small scroll up
+(function(){
+  const hd = document.querySelector("header.top"); let lastY = window.scrollY, travel = 0;
+  const show = () => hd.classList.remove("away");
+  window.addEventListener("scroll", ()=>{
+    const y = window.scrollY, dy = y - lastY; lastY = y;
+    hd.classList.toggle("scrolled", y > 4);
+    if(window._navJump){ window._navJump = false; travel = 0; show(); return; }   // page change / restored spot: keep the bar visible
+    if(y < hd.offsetHeight || $("#modal").innerHTML || hd.contains(document.activeElement)){ show(); travel = 0; return; }
+    if((dy > 0) !== (travel > 0)) travel = 0;   // direction changed: start counting again
+    travel += dy;
+    if(travel > 24) hd.classList.add("away");     // scrolled down a bit → hide
+    else if(travel < -8) show();                   // scrolled up a little → show
+  }, {passive:true});
+  hd.addEventListener("focusin", show);
+  window.showHeader = show;
+})();
 // Alt + ← / → like a browser
 document.addEventListener("keydown", e=>{ if(e.altKey && e.key==="ArrowLeft"){ e.preventDefault(); navBack(); } else if(e.altKey && e.key==="ArrowRight"){ e.preventDefault(); navFwd(); } });
 // the main action bar at the bottom (same place on every screen that has one)
