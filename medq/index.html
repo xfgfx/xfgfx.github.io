@@ -252,6 +252,23 @@ body.has-bar .toast{bottom:92px}
   .modal-bg{padding:12px 8px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ================= concentric corners: outer radius = inner radius + the padding between them ================= */
+:root{--pad:16px;--r-in:8px;--radius:calc(var(--r-in) + var(--pad));--r-sm:var(--r-in);--bpad:12px}
+@media (max-width:600px){:root{--pad:14px}}
+.card,.modal.card{padding:var(--pad);border-radius:var(--radius)}
+.mfoot{margin:var(--s5) calc(-1 * var(--pad)) calc(-1 * var(--pad));padding:var(--s3) var(--pad);border-radius:0 0 var(--radius) var(--radius)}
+/* everything that sits inside a card uses the inner radius */
+.btn,.icon-btn,.opt,.explain,.model,.stem,.myans,.stat,.timer,.qnav button,.seg,
+input[type=text],input[type=number],select,textarea{border-radius:var(--r-in)}
+.seg button{border-radius:0}
+.explain,.model,.stem{padding:var(--s3) 14px}
+/* one level deeper (inside 12–14 px padded boxes) is nearly square */
+.kp{border-radius:2px}
+/* banners: top-level boxes whose buttons sit 12 px from the edge */
+.banner{padding:var(--bpad);border-radius:calc(var(--r-in) + var(--bpad))}
+/* pills stay fully round (radius = half the height, concentric by definition) */
+.chip,.badge,.track-tag,.progress,.bar{border-radius:999px}
+.toast{border-radius:calc(var(--r-in) + 10px)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -592,10 +609,10 @@ function pastSection(){
        <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ — no repeats (repeated questions marked &#x2605;)</div>
        <div class="muted small">${esc(exams.join(" · "))}</div></div>
      <button class="btn ${open?'':'pri'}" onclick="event.stopPropagation();togglePast()">${open?"Hide sections &#x25B4;":"Show sections &#x25BE;"}</button>
-   </div>`;
+   </div></div>`;
   if(open){
     const blk = ids.length===1 ? ids[0] : "all";
-    const sub = (title, tag, color, n, info, btns) => `<div class="card" style="border-left:4px solid ${color};margin:0">
+    const sub = (title, tag, color, n, info, btns) => `<div class="card" style="margin:0">
        <div class="row" style="gap:8px"><span class="badge" style="background:${color};color:#fff">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
        <div class="muted small" style="margin:6px 0 8px">${info}</div><div class="row" style="gap:6px;flex-wrap:wrap">${btns}</div></div>`;
     const esc1 = (o) => JSON.stringify(o).replace(/"/g,"'");
@@ -616,7 +633,7 @@ function pastSection(){
     if(meq.length) h += sub("Case questions", "MEQ", "#c2410c", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
     h += `</div>`;
   }
-  return h + `</div>`;
+  return h;
 }
 function togglePast(){ const open = !LS.get("pastOpen", false); LS.set("pastOpen", open); togglePast.anim = open; const y = window.scrollY; renderHome(); window.scrollTo(0, y);
   const b = [...document.querySelectorAll("#app .btn")].find(x=>/sections/.test(x.textContent)); if(b) flash(b, "xfade");
@@ -1089,7 +1106,7 @@ function editQuestion(id){
      <div style="flex:1;min-width:80px"><label class="f">Slide</label><input type="text" id="e-slide" value="${esc(d.slide)}"></div></div>
    <label class="f">Question</label><textarea id="e-q">${esc(d.q)}</textarea>
    <label class="f">Options <span class="muted small">(tick the correct one)</span></label>
-   ${[0,1,2,3,4].map(i=>`<div style="border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin-bottom:10px">
+   ${[0,1,2,3,4].map(i=>`<div style="border-top:1px solid var(--line);padding:2px 0 10px;margin-top:6px">
      <div class="row" style="justify-content:space-between"><label class="f sub" for="e-o${i}">Option ${LETTERS[i]})</label>
        <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:36px"><input type="radio" name="e-a" value="${i}" ${d.a===i?'checked':''} style="width:18px;height:18px"> Correct answer</label></div>
      <input type="text" id="e-o${i}" value="${esc(d.o[i]||"")}">
