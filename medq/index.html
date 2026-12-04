@@ -299,7 +299,7 @@ header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events
 /* ---------- sign-in screen: night sky, half Earth lit from behind, MedQ rising over the horizon ---------- */
 html.gated,html.gated body{background:#02040b!important;overflow:hidden!important}
 html.gated body>*:not(#gate){visibility:hidden!important}
-#gate{--hz:64vh;position:fixed;inset:0;z-index:1000;overflow:hidden;color:#e8eeff;isolation:isolate;
+#gate{--hz:57vh;position:fixed;inset:0;z-index:1000;overflow:hidden;color:#e8eeff;isolation:isolate;
   background:radial-gradient(120% 80% at 50% var(--hz),#0b1a3d 0%,#060d22 35%,#02040b 75%);
   font-family:inherit;-webkit-user-select:none;user-select:none}
 @media (max-height:620px){ #gate{--hz:50vh} }
@@ -334,14 +334,37 @@ html.gated body>*:not(#gate){visibility:hidden!important}
     inset 0 3px 4px rgba(210,235,255,.85),inset 0 22px 60px rgba(70,140,255,.45),inset 0 80px 160px rgba(40,80,200,.25)}
 #gate .g-clouds{position:absolute;inset:0;width:100%;height:100%;opacity:.28;mix-blend-mode:screen;
   -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 0%,rgba(0,0,0,.6) 12%,transparent 30%);mask-image:radial-gradient(circle at 50% 0%,#000 0%,rgba(0,0,0,.6) 12%,transparent 30%)}
+/* text and the Google button on the dark side of the planet */
+#gate .g-panel{position:absolute;left:0;right:0;bottom:0;top:var(--hz);z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:24px 20px max(28px,env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .6s ease .1s,transform .6s cubic-bezier(.16,1,.3,1) .1s}
+#gate.ask .g-panel{opacity:1;transform:none;pointer-events:auto}
+#gate:not(.ask){cursor:pointer}
+#gate .g-panel h1{margin:0 0 8px;font-size:clamp(1.25rem,3.2vh,1.6rem);font-weight:700;color:#f4f6ff}
+#gate .g-panel p{margin:0 auto 22px;max-width:420px;font-size:.92rem;line-height:1.5;color:rgba(214,224,255,.72)}
+#gate .g-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);min-height:52px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;
+  background:#fff;color:#1f1f1f;font:600 1rem/1 inherit;font-family:inherit;box-shadow:0 8px 30px rgba(60,110,255,.35),0 0 0 1px rgba(255,255,255,.4);
+  transition:transform var(--fast,.12s) var(--ease,ease),box-shadow .2s,opacity .2s}
+#gate .g-btn svg{width:20px;height:20px;flex:none}
+#gate .g-btn:hover{box-shadow:0 10px 38px rgba(80,130,255,.5),0 0 0 1px #fff}
+#gate .g-btn:active{transform:scale(.97)}
+#gate .g-btn:focus-visible{outline:3px solid #9fb4ff;outline-offset:3px}
+#gate .g-btn:disabled{opacity:.6;cursor:progress}
+#gate .g-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,360px);margin:0 auto 20px;padding:4px;border-radius:14px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#gate .g-tabs button{position:relative;z-index:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:rgba(214,224,255,.7);font:600 .92rem/1 inherit;font-family:inherit;cursor:pointer;transition:color .2s}
+#gate .g-tabs button.on{color:#0b1430}
+#gate .g-tabs button:focus-visible{outline:2px solid #9fb4ff;outline-offset:2px}
+#gate .g-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(80,120,255,.35);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#gate .g-tabs.up .g-ind{transform:translateX(100%)}
+#gate #g-title,#gate #g-text{transition:opacity .14s ease,filter .14s ease}
+#gate .swap{opacity:0;filter:blur(3px)}
+#gate #g-msg{min-height:1.3em;margin-top:14px;font-size:.85rem;color:rgba(214,224,255,.8)}
+#gate #g-msg.bad{color:#ff9b9b}
 #gate.out{opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
-#gate{cursor:pointer}
-.btn.gbtn{display:inline-flex;align-items:center;gap:10px}
-.btn.gbtn svg{width:18px;height:18px;flex:none;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
 @media (prefers-reduced-motion:reduce){ #gate *,#gate{transition:none!important;animation:none!important} }
 </style>
-<script>/* the opening intro covers the app from the first frame (no flash of the app before it) */
-document.documentElement.classList.add("gated");</script>
+<script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
+document.documentElement.classList.add("gated");   /* the space intro covers the app from the first frame */</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#3b5bdb">
@@ -388,7 +411,7 @@ document.documentElement.classList.add("gated");</script>
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.5";
+const APP_VERSION = "1.6";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -1884,9 +1907,11 @@ loadBanks().then(()=>{
   function onUser(u){
     if(unsub){ unsub(); unsub = null; }
     user = u || null; if(meta.redirect){ delete meta.redirect; saveMeta(); }
-    if(!user){ if(meta.uid){ delete meta.uid; saveMeta(); } setState("off"); return; }
+    if(!user){ if(meta.uid){ delete meta.uid; saveMeta(); } setState("off"); showGate(false); return; }
     if(meta.uid !== user.uid){ meta.uid = user.uid; meta.email = user.email || ""; meta.dirty = {}; firstSnap = true; }
     meta.email = user.email || meta.email || ""; meta.name = user.displayName || meta.name || ""; saveMeta();
+    { const g = $("#gate"); if(g && g.classList.contains("ask")) hideGate(); }   // still in the intro: it opens the app by itself
+    try{ localStorage.setItem("medq.hasAccount", "1"); }catch(e){}
     setState("connecting"); listen();
     if(VIEW.name==="home" && !$("#modal").innerHTML && BANKS.length) renderView(window.scrollY, 0);   // hide the backup reminder
   }
@@ -1950,52 +1975,92 @@ loadBanks().then(()=>{
     return "Something went wrong" + (c ? " (" + c + ")" : "") + ".";
   }
 
-  /* ---------- opening intro: night sky, half Earth lit from behind, MedQ rising over the horizon, then the app ----------
-     Plays every time MedQ opens, then fades into the app by itself (tap / click / any key skips it). Signing in is optional (person icon). */
+  /* ---------- sign-in screen (shown until the person signs in; never again until they sign out) ---------- */
   const quiet = e => /popup-closed-by-user|cancelled-popup-request|user-cancelled/.test((e && e.code)||"");
   async function start(){ try{ await load(); return true; }catch(e){ setState("offline"); return false; } }
-  function showMsg(text, bad){ const m = $("#ac-msg"); if(m){ m.textContent = text || ""; m.style.color = bad ? "var(--bad)" : "var(--ok)"; } else if(text) toast(text); }
+  function showMsg(text, bad){ const m = $("#g-msg") || $("#ac-msg"); if(m){ m.textContent = text || ""; m.classList.toggle("bad", !!bad); } else if(text) toast(text); }
   const G_LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
-  function showIntro(){
+  /* showGate(true)  = app start: the space intro plays, then → the app (signed in) or → Sign in / Create account (not signed in)
+     showGate(false) = straight to Sign in / Create account (after signing out) */
+  function showGate(intro){
     if($("#gate")) return;
     document.documentElement.classList.add("gated");
     const mark = (document.querySelector(".brand .mark")||{}).outerHTML || "";
-    const g = document.createElement("div"); g.id = "gate"; g.setAttribute("aria-hidden", "true");
+    const g = document.createElement("div"); g.id = "gate";
+    g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
     g.innerHTML = `<div class="g-stars"></div><div class="g-stars g-twinkle"></div>
       <div class="g-sun"></div><div class="g-flare"></div>
       <div class="g-rise"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical Practice</small></div></div>
-      <div class="g-earth"><svg class="g-clouds" aria-hidden="true"><filter id="g-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 1  0 0 0 2.2 -1.15"/></filter><rect width="100%" height="100%" filter="url(#g-noise)"/></svg></div>`;
+      <div class="g-earth"><svg class="g-clouds" aria-hidden="true"><filter id="g-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 1  0 0 0 2.2 -1.15"/></filter><rect width="100%" height="100%" filter="url(#g-noise)"/></svg></div>
+      <div class="g-panel">
+        ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
+            <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
+        <h1 id="g-title">${WEB ? "" : "MedQ lives online now"}</h1>
+        <p id="g-text">${WEB ? "" : "Open MedQ on the web to sign in. Any progress saved in this copy comes with you."}</p>
+        ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span id="g-btn-t"></span></button>`
+              : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
+        <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
+      </div>`;
     document.body.appendChild(g);
     // star field: one element with many tiny shadows per layer (cheap to draw)
     const sky = (n, max) => { const s = []; for(let i=0;i<n;i++){ const x = Math.random()*100, y = Math.random()*max, a = (.25 + Math.random()*.75).toFixed(2), r = Math.random() < .12 ? 1 : 0;
       s.push(`${x.toFixed(2)}vw ${y.toFixed(2)}vh 0 ${r}px rgba(255,255,255,${a})`); } return s.join(","); };
     g.querySelector(".g-stars").style.boxShadow = sky(170, 70);
     g.querySelector(".g-twinkle").style.boxShadow = sky(40, 60);
-    void g.offsetWidth; g.classList.add("in");     // start the animation (works even in a background tab)
-    const skip = () => hideIntro();
-    g.addEventListener("pointerdown", skip, {once:true});
-    window.addEventListener("keydown", skip, {once:true});
-    setTimeout(hideIntro, REDUCED ? 700 : 2700);   // logo finishes rising at ~2 s, a short hold, then into the app
+    if(WEB) gateMode(known() ? "in" : "up", true);
+    void g.offsetWidth; g.classList.add("in");     // start the opening animation (works even in a background tab)
+    if(!intro) return askSignIn();
+    let done = false;
+    const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
+    g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
+    window.addEventListener("keydown", next);
+    setTimeout(next, REDUCED ? 700 : 2700);         // the logo finishes rising at ~2 s, a short hold, then on
   }
-  function hideIntro(){
+  function askSignIn(){
+    const g = $("#gate"); if(!g) return;
+    g.classList.add("ask"); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
+    setTimeout(()=>{ const b = $("#g-google"); if(b) b.focus({preventScroll:true}); }, 350);
+  }
+  function hideGate(){
     const g = $("#gate"); document.documentElement.classList.remove("gated");
-    if(!g || g.classList.contains("out")) return;
+    if(!g) return;
     g.classList.add("out"); setTimeout(()=>g.remove(), REDUCED ? 0 : 650);
   }
-  function welcome(r){
+  /* Sign in  = an account made before (on any device).  Create account = first time.  Both are one tap with Google;
+     Google tells us whether the account is new, so picking the "wrong" tab still works. */
+  const KNOWN = "medq.hasAccount";                 // this device has seen a MedQ account before (kept after sign-out)
+  const known = () => { try{ return !!localStorage.getItem(KNOWN); }catch(e){ return false; } };
+  let gMode = "in";
+  function gateMode(m, instant){
+    gMode = m === "up" ? "up" : "in";
+    const g = $("#gate"); if(!g) return;
+    const T = gMode === "in"
+      ? {h:"Welcome back", p:"Sign in with the Google account you used before — your progress is waiting for you, right where you left it.", b:"Sign in with Google"}
+      : {h:"Create your account", p:"One tap with Google, no password to remember. Your progress is saved to your account and follows you to every device. Only you can see it.", b:"Create account with Google"};
+    const set = () => { $("#g-title").textContent = T.h; $("#g-text").textContent = T.p; $("#g-btn-t").textContent = T.b; };
+    for(const x of ["in","up"]){ const t = $("#g-tab-"+x); t.setAttribute("aria-selected", String(x===gMode)); t.classList.toggle("on", x===gMode); }
+    g.querySelector(".g-tabs").classList.toggle("up", gMode==="up");
+    if(!instant) showMsg("");
+    if(instant || REDUCED) return set();
+    const box = [$("#g-title"), $("#g-text")]; box.forEach(e=>e.classList.add("swap"));
+    setTimeout(()=>{ set(); box.forEach(e=>e.classList.remove("swap")); }, 140);
+  }
+  function welcome(r, mode){
+    try{ localStorage.setItem(KNOWN, "1"); }catch(e){}
     const isNew = !!(r && r.additionalUserInfo && r.additionalUserInfo.isNewUser);
     const first = ((r && r.user && r.user.displayName) || "").split(" ")[0];
-    toast(isNew ? "Welcome to MedQ" + (first ? ", " + first : "") + " — your progress now syncs" : "Signed in" + (first ? " — welcome back, " + first : ""));
+    setTimeout(()=>toast(isNew ? "Welcome to MedQ" + (first ? ", " + first : "") + " — your account is ready"
+      : mode === "up" ? "You already have an account — you're signed in" : "Welcome back" + (first ? ", " + first : "")), 500);
   }
   async function google(){
     showMsg("");
-    const b = $("#ac-google"); if(b) b.disabled = true;
+    const b = $("#g-google"); if(b) b.disabled = true;
     try{
       if(!await start()) return showMsg(errText({message:"offline"}), true);
       const prov = new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
-      const redirect = async () => { meta.redirect = 1; saveMeta(); showMsg("Opening Google…"); await auth.signInWithRedirect(prov); };
+      const redirect = async () => { meta.redirect = gMode; saveMeta(); showMsg("Opening Google…"); await auth.signInWithRedirect(prov); };
       if(APPLE) return await redirect();         // iPad / iPhone (also the home-screen app): stay in the same window
-      try{ welcome(await auth.signInWithPopup(prov)); closeModal(); }
+      try{ welcome(await auth.signInWithPopup(prov), gMode); }
       catch(e){
         if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code||"")){ try{ return await redirect(); }catch(e2){ e = e2; } }
         if(!quiet(e)) showMsg(errText(e), true);
@@ -2003,55 +2068,38 @@ loadBanks().then(()=>{
     } catch(e){ showMsg(errText(e), true); }
     finally { if(b) b.disabled = false; }
   }
-  async function signOut(removeHere){
+  async function signOut(){
     if(Object.keys(meta.dirty).length){
       await push();
-      if(Object.keys(meta.dirty).length && !confirm("Some of your latest changes haven't reached your account yet (no internet?). Sign out anyway? They would be lost" + (removeHere ? "." : " from your account (they stay on this device)."))) return;
+      if(Object.keys(meta.dirty).length && !confirm("Your latest changes haven't reached your account yet (no internet?). If you sign out now they will be lost. Sign out anyway?")) return;
     }
-    if(removeHere && !confirm("Sign out and remove your progress from THIS device?\n\nIt stays safe in your account and comes back when you sign in again.")) return;
+    if(!confirm("Sign out of MedQ?\n\nYour progress stays safe in your Google account and is removed from this device until you sign in again.")) return;
     try{ if(unsub){ unsub(); unsub = null; } if(auth) await auth.signOut(); }catch(e){}
-    if(removeHere){
-      for(const k of LS.keys()) if(k !== "~sync") putRaw(k, null);
-      for(const k in PROG) delete PROG[k]; for(const k in EPROG) delete EPROG[k];
-      S = Object.assign({}, DEFAULT_SETTINGS); applySettings(); buildBanks(); buildEBanks();
-    }
+    for(const k of LS.keys()) if(k !== "~sync") putRaw(k, null);
+    for(const k in PROG) delete PROG[k]; for(const k in EPROG) delete EPROG[k];
+    S = Object.assign({}, DEFAULT_SETTINGS); applySettings(); buildBanks(); buildEBanks();
     meta = {mt:{}, b:{}, dirty:{}}; saveMeta(); user = null; setState("off");
-    closeModal(); go("home"); toast(removeHere ? "Signed out — progress removed from this device" : "Signed out");
+    closeModal(); go("home"); showGate(false);
   }
   function syncNow(){ if(!user) return; if(!unsub) listen(); push(); toast("Syncing…"); }
 
-  /* ---------- account window (person icon) ---------- */
+  /* ---------- account window (signed in) ---------- */
   function paintAccount(){
-    const box = $("#acctBody"), foot = $("#acctFoot"); if(!box) return;
-    if(!WEB){
-      box.innerHTML = `<p>Sign-in works in the <b>MedQ website app</b> (this copy is a file saved on the computer, which Google doesn't allow for sign-in).</p>
-        <p class="muted small">Opening the website brings everything from this copy along (merged, nothing is lost). Install it as an app from there: Edge <b>⋯ → Apps → Install this site as an app</b>; phone <b>Share → Add to Home Screen</b>. It works offline too.</p>`;
-      foot.innerHTML = `<button class="btn" onclick="closeModal()">Close</button><span class="sp"></span><button class="btn pri" onclick="SYNC.moveToWeb()">Open the website with my progress</button>`;
-      return;
-    }
-    if(!user && !meta.uid){
-      box.innerHTML = `<p>Sign in to keep your <b>whole progress</b> — answers, mistakes, stars, flags, results, your question edits and settings — the same on your laptop, phone and iPad. Start on one, carry on from the same spot on another.</p>
-        <p class="muted small">Optional and private: your progress is saved under your Google account only, and appears only on the devices where you sign in. Without signing in, everything stays on this device.</p>
-        <div id="ac-msg" class="small"></div>`;
-      foot.innerHTML = `<button class="btn" onclick="closeModal()">Not now</button><span class="sp"></span><button class="btn pri gbtn" id="ac-google" onclick="SYNC.google()">${G_LOGO}Continue with Google</button>`;
-      return;
-    }
+    const box = $("#acctBody"); if(!box) return;
     const name = (user && user.displayName) || meta.name || "", mail = (user && user.email) || meta.email || "", pic = (user && user.photoURL) || "";
     const cls = st.state==="error" ? "err" : (st.state==="ok" && !Object.keys(meta.dirty).length && navigator.onLine) ? "" : "busy";
     box.innerHTML = `<div class="acct-who">${pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : `<span class="acct-ini">${esc((name||mail||"?").charAt(0).toUpperCase())}</span>`}
         <div style="min-width:0">${name ? `<div style="font-weight:600">${esc(name)}</div>` : ""}<div class="muted small" style="word-break:break-all">${esc(mail)}</div></div></div>
       <div class="acct-status small"><i class="${cls}"></i><span>${esc(label())}</span></div>
       <p class="muted small">Everything you do is saved to your account and shows up on every device where you sign in with it. Only you can see it.</p>
-      <div class="row" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Sign out</span>
-        <button class="btn danger" onclick="SYNC.signOut(false)">Sign out</button><span class="vsep"></span><button class="btn danger" onclick="SYNC.signOut(true)">Sign out &amp; remove from this device</button></div>
       <div id="ac-msg" class="small"></div>`;
-    foot.innerHTML = `<button class="btn" onclick="SYNC.syncNow()">Sync now</button><span class="sp"></span><button class="btn pri" onclick="closeModal()">Done</button>`;
   }
   window.openAccount = function(){
-    $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card" id="acctModal" style="max-width:520px">
-      <div class="row"><h2 style="margin:0;flex:1">Account &amp; sync</h2><button class="icon-btn" aria-label="Close" onclick="closeModal()">&#x2715;</button></div>
+    if(!meta.uid) return showGate(false);
+    $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card" id="acctModal" style="max-width:480px">
+      <div class="row"><h2 style="margin:0;flex:1">Account</h2><button class="icon-btn" aria-label="Close" onclick="closeModal()">&#x2715;</button></div>
       <div id="acctBody"></div>
-      <div class="mfoot" id="acctFoot"></div></div></div>`;
+      <div class="mfoot"><button class="btn danger" onclick="SYNC.signOut()">Sign out</button><span class="sp"></span><button class="btn" onclick="SYNC.syncNow()">Sync now</button><button class="btn pri" onclick="closeModal()">Done</button></div></div></div>`;
     paintAccount();
     if(user && navigator.onLine && !unsub) listen();
   };
@@ -2086,12 +2134,12 @@ loadBanks().then(()=>{
     toast(changed.length ? "Progress from your desktop copy was added here" : "Nothing new to add — this app already has that progress");
   }
 
-  window.SYNC = {google, signOut, syncNow, moveToWeb, signedIn: () => !!(user || meta.uid), _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
+  window.SYNC = {google, gateMode, signOut, syncNow, moveToWeb, signedIn: () => !!(user || meta.uid), _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
   if(WEB){
     takeMoved();
     if(meta.uid || meta.redirect) start(); // signed in before on this device (or coming back from Google): reconnect quietly
   }
-  showIntro();                            // the space intro plays on every start, then the app opens by itself
+  showGate(true);                         // every start: space intro, then the app (signed in) or Sign in / Create account
   paintDot();
 })();
 </script>
