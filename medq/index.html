@@ -380,6 +380,7 @@ function pool(scope, f){
   if(f.only==="wrong" || f.only==="mistakes") qs = qs.filter(isMistake);
   if(f.only==="starred") qs = qs.filter(q=>{const st=qstat(q); return st&&st.star;});
   if(f.only==="flagged") qs = qs.filter(q=>{const st=qstat(q); return st&&st.flag;});
+  if(f.only==="repeated") qs = qs.filter(q=>(q.rep||1)>1);
   return qs;
 }
 function weightedSample(qs, n){
@@ -438,28 +439,44 @@ function pastSection(){
   const ids = [...new Set(mb.map(b=>b.id).concat(eb.map(b=>b.id)))];
   let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">PAST YEARS</span><h2>Past years questions</h2></div>`;
   if(!ids.length) return h + `<div class="card empty">&#x1F4DA; No past-year questions yet.<br><span class="small">They will appear here by block → exam (year) → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
-  const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length;
-  const eall = eb.flatMap(b=>b.qs), esm = esummarize(eall), emis = eall.filter(eIsMistake).length;
-  h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:18px">
-     ${all.length?`<div class="row" style="flex:1;min-width:260px">${ring(sm.pa, sm.pc, 64)}<div><b>MCQ</b><div class="muted small">${sm.n} questions · ${sm.cor} correct</div>
-       <div class="row" style="margin-top:6px"><button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')">&#x25B6; Practice</button>
-       <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')">&#x23F1; Exam</button>
-       <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')">&#x21BA; Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button></div></div></div>`:""}
-     ${eall.length?`<div class="row" style="flex:1;min-width:260px">${ring(esm.pa, esm.pc, 64)}<div><b>SEQ / MEQ</b><div class="muted small">${eall.length} questions · avg ${esm.avg}%</div>
-       <div class="row" style="margin-top:6px"><button class="btn sm pri" onclick="openESetup({block:'all',past:true},'practice')">&#x25B6; Practice</button>
-       <button class="btn sm" onclick="openESetup({block:'all',past:true},'exam')">&#x23F1; Exam</button>
-       <button class="btn sm" onclick="openESetup({block:'all',past:true},'review')">&#x21BA; Weak <span class="badge ${emis?'bad':'gray'}">${emis}</span></button></div></div></div>`:""}
-   </div></div><div class="grid">`;
-  for(const id of ids){
-    const m = mb.find(b=>b.id===id), e = eb.find(b=>b.id===id), any = m || e;
-    const ms = m ? summarize(m.qs) : null, es = e ? esummarize(e.qs) : null;
-    h += `<div class="card"><div class="row">${ring(ms?ms.pa:es.pa, ms?ms.pc:es.pc, 58)}
-      <div class="info" style="flex:1;min-width:0"><div class="row" style="gap:6px"><h3>${esc(any.short)}</h3><span class="badge" style="background:#fef3c7;color:#b45309">v${esc(any.version)}</span></div>
-      <div class="muted small">${any.weeks.length} exam${any.weeks.length==1?"":"s"}: ${esc(any.weeks.map(w=>w.title).join(", "))}</div></div></div>
-      <div class="row" style="margin-top:10px">${m?`<button class="btn sm" onclick="go('block',{id:'${id}'})">MCQ · ${m.qs.length}</button>`:""}${e?`<button class="btn sm" onclick="go('eblock',{id:'${id}'})">SEQ/MEQ · ${e.qs.length}</button>`:""}</div></div>`;
+  const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length, mrep = all.filter(q=>(q.rep||1)>1).length;
+  const eall = eb.flatMap(b=>b.qs), saq = eall.filter(q=>q.type!=="MEQ"), meq = eall.filter(q=>q.type==="MEQ");
+  const open = !!LS.get("pastOpen", false);
+  const exams = [...new Set(mb.concat(eb).flatMap(b=>b.weeks.map(w=>w.title)))];
+  // main slot (collapsed by default) — the button reveals the MCQ / SAQ / MEQ sub-slots
+  h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:14px;cursor:pointer" onclick="togglePast()">
+     ${ring(sm.pa, sm.pc, 60)}
+     <div style="flex:1;min-width:200px"><b>Past years exams</b>
+       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ — no repeats (repeated questions marked &#x2605;)</div>
+       <div class="muted small">${esc(exams.join(" · "))}</div></div>
+     <button class="btn ${open?'':'pri'}" onclick="event.stopPropagation();togglePast()">${open?"Hide sections &#x25B4;":"Show sections &#x25BE;"}</button>
+   </div>`;
+  if(open){
+    const blk = ids.length===1 ? ids[0] : "all";
+    const sub = (title, tag, color, n, info, btns) => `<div class="card" style="border-left:4px solid ${color};margin:0">
+       <div class="row" style="gap:8px"><span class="badge" style="background:${color};color:#fff">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
+       <div class="muted small" style="margin:6px 0 8px">${info}</div><div class="row" style="gap:6px;flex-wrap:wrap">${btns}</div></div>`;
+    const esc1 = (o) => JSON.stringify(o).replace(/"/g,"'");
+    const eBtns = (type, list) => { const wk = list.filter(eIsMistake).length, rp = list.filter(q=>(q.rep||1)>1).length, pr = esc1({type:[type]});
+      return `<button class="btn sm pri" onclick="openESetup({block:'all',past:true},'practice',${pr})">&#x25B6; Practice</button>
+        <button class="btn sm" onclick="openESetup({block:'all',past:true},'exam',${pr})">&#x23F1; Exam</button>
+        <button class="btn sm" onclick="openESetup({block:'all',past:true},'review',${pr})">&#x21BA; Weak <span class="badge ${wk?'bad':'gray'}">${wk}</span></button>
+        ${rp?`<button class="btn sm" onclick="openESetup({block:'all',past:true},'practice',${esc1({type:[type],only:'repeated'})})">&#x2605; Repeated <span class="badge gray">${rp}</span></button>`:""}
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`; };
+    h += `<div class="grid" style="margin-top:12px">`;
+    if(all.length) h += sub("Multiple choice", "MCQ", "#2563eb", all.length, `${sm.ans} answered · ${sm.cor} correct`,
+       `<button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')">&#x25B6; Practice</button>
+        <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')">&#x23F1; Exam</button>
+        <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')">&#x21BA; Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
+        ${mrep?`<button class="btn sm" onclick="openSetup({block:'all',past:true},'practice',{only:'repeated'})">&#x2605; Repeated <span class="badge gray">${mrep}</span></button>`:""}
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`);
+    if(saq.length) h += sub("Short answer", "SAQ", "#059669", saq.length, `${esummarize(saq).ans||0} attempted · avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
+    if(meq.length) h += sub("Case questions", "MEQ", "#c2410c", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
+    h += `</div>`;
   }
   return h + `</div>`;
 }
+function togglePast(){ LS.set("pastOpen", !LS.get("pastOpen", false)); const y = window.scrollY; renderHome(); window.scrollTo(0, y); }
 function mcqColumn(){
   const all = BANKS.filter(b=>!b.past).flatMap(b=>b.qs), sm = summarize(all), mistakes = all.filter(isMistake).length;
   let h = `<div class="track-head"><span class="track-tag">MCQ</span><h2>Multiple choice</h2></div>
@@ -579,7 +596,7 @@ function renderSetup(){
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(SETUP, "renderSetup")}
    <label class="f">Questions to include</label>
-   <div class="chips">${[["all","All"],["unanswered","Unanswered"],["mistakes","My mistakes"],["starred","Starred ★"],["flagged","Flagged ⚑"]].map(([v,l])=>`<span class="chip ${SETUP.only===v?'on':''}" onclick="SETUP.only='${v}';renderSetup()">${l}</span>`).join("")}</div>
+   <div class="chips">${[["all","All"],["unanswered","Unanswered"],["mistakes","My mistakes"],["starred","Starred ★"],["flagged","Flagged ⚑"]].concat(past?[["repeated","★ Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${SETUP.only===v?'on':''}" onclick="SETUP.only='${v}';renderSetup()">${l}</span>`).join("")}</div>
    <label class="f">Number of questions <span class="muted small">(${n} available)</span></label>
    <div class="row"><input type="number" min="1" max="500" value="${SETUP.count}" style="max-width:120px" onchange="SETUP.count=Math.max(1,+this.value||1)">
      <span class="chip" onclick="SETUP.count=${n||1};renderSetup()">All (${n})</span></div>
@@ -1019,6 +1036,7 @@ function epool(scope, f){
   if(f.only==="mistakes") qs = qs.filter(eIsMistake);
   if(f.only==="starred") qs = qs.filter(q=>(estat(q)||{}).star);
   if(f.only==="flagged") qs = qs.filter(q=>(estat(q)||{}).flag);
+  if(f.only==="repeated") qs = qs.filter(q=>(q.rep||1)>1);
   return qs;
 }
 function eScopeLabel(sc){
@@ -1082,7 +1100,7 @@ function toggleEWeek(bid, n, el){
 let ESETUP = null;
 function openESetup(scope, mode, preset){
   preset = preset||{};
-  ESETUP = {scope, mode, subj:preset.subj||[], diff:preset.diff||[], type:preset.type||[], style: preset.style||"all", only: mode==="review" ? "mistakes" : "all", count:S.ecount};
+  ESETUP = {scope, mode, subj:preset.subj||[], diff:preset.diff||[], type:preset.type||[], style: preset.style||"all", only: mode==="review" ? "mistakes" : (preset.only||"all"), count:S.ecount};
   renderESetup();
 }
 function renderESetup(){
@@ -1106,7 +1124,7 @@ function renderESetup(){
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(ESETUP, "renderESetup")}
    <label class="f">Questions to include</label>
-   <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred ★"],["flagged","Flagged ⚑"]].map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div>
+   <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred ★"],["flagged","Flagged ⚑"]].concat(past?[["repeated","★ Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div>
    <label class="f">Number of questions <span class="muted small">(${n} available)</span></label>
    <div class="row"><input type="number" min="1" max="200" value="${ESETUP.count}" style="max-width:120px" onchange="ESETUP.count=Math.max(1,+this.value||1);renderESetup()">
      <span class="chip" onclick="ESETUP.count=${n||1};renderESetup()">All (${n})</span></div>

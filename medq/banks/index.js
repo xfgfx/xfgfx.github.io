@@ -15,5 +15,5 @@ window.ESSAY_FILES = [
 
 // Past years questions (bottom section of the home page) — see "_past-TEMPLATE.js" for the format
 window.PAST_FILES = [
-  // "past-MAN.js",
+  "past-MAN.js"
 ];
