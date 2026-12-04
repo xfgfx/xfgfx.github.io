@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.1", updated: "2026-11-28",
+version: "2.2", updated: "2026-12-04",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -944,6 +944,45 @@ questions: [
       ["Restricting/removing the accumulating substrate and/or alternative products",1],
       ["Supplying the missing enzyme product",1],
       ["Increasing coenzyme concentration; gene replacement/correction therapy",1]]},
+
+/* ================= Week 2 case-scenario SEQs ================= */
+{id:"MAN-E13-C1", lec:13, subj:"microbiology", diff:"medium", slide:"16–17", case:true,
+ q:"A researcher studies how a respiratory virus infects cells in culture. Mention the steps of virus replication, and how enveloped and non-enveloped viruses differ in penetration and release.",
+ key:[["Adsorption: attachment of viral surface structures to specific host-cell receptors",1],
+      ["Penetration: non-enveloped viruses directly or by receptor-mediated endocytosis; enveloped viruses by fusion of the envelope with the cell membrane",1],
+      ["Uncoating: release of viral nucleic acid by cellular enzymes",1],
+      ["Synthesis of viral proteins and nucleic acid, then assembly of new virus particles",1],
+      ["Release: non-enveloped by rupture of the cell membrane; enveloped by budding through the outer membrane",1]]},
+
+{id:"MAN-E14-C1", lec:14, subj:"anatomy", diff:"medium", slide:"18–19", case:true,
+ q:"A surgeon operating on the anterior abdominal wall and then on the palm of the hand notices different fascial layers. Describe the deep fascia, its modifications in the palm and sole, and where it is absent.",
+ key:[["Dense membranous connective tissue that invests the muscles and other deep structures",1],
+      ["In limbs, sends intermuscular septa that attach to bones and divide muscles into functional groups",1],
+      ["Thickened in the palm (palmar aponeurosis) and the sole (plantar aponeurosis)",1],
+      ["Absent in the anterior abdominal wall and the face",1]]},
+
+{id:"MAN-E17-C1", lec:17, subj:"histology", diff:"medium", slide:"8–10", case:true,
+ q:"A teenager complains of acne on the face and body odor from the axilla starting at puberty. Name the skin glands involved and compare them (type, site, mode of secretion, secretion).",
+ key:[["Sebaceous glands: simple alveolar/branched alveolar, in thin skin, open into hair follicles",1],
+      ["Sebaceous: holocrine secretion of sebum by large vacuolated sebocytes",1],
+      ["Apocrine sweat glands: simple tubular coiled, in axillary and perineal thin skin, ducts open into hair follicles",1],
+      ["Apocrine: merocrine mode; start at puberty; viscid protein-rich, initially odorless secretion",1]]},
+
+{id:"MAN-E19-C1", lec:19, subj:"parasitology", diff:"medium", slide:"8–13", case:true,
+ q:"A patient passes white flat segments of a worm in his stool. Mention the general characters of this group of helminths (cestodes) and the parts of its body.",
+ key:[["Flattened dorsoventrally, ribbon-like; no body cavity",1],
+      ["No alimentary canal — nutrients absorbed through the tegument; hermaphrodite",1],
+      ["Scolex: head with organs of fixation (suckers or bothria), may have a hooked rostellum",1],
+      ["Neck: actively dividing part forming the strobila",1],
+      ["Strobila: immature, mature and gravid (uterus full of eggs) segments",1]]},
+
+{id:"MAN-E20-C1", lec:20, subj:"community", diff:"hard", slide:"17–18", case:true,
+ q:"During a summer heatwave in a crowded city, emergency departments see many elderly people with heat stroke. Using the DPSEEA framework, identify the components of this problem and suggest one action at each stage.",
+ key:[["Driver: global climate change and rapid urban development replacing green space with concrete",1],
+      ["Pressure: urban heat island effect (asphalt and concrete trap and radiate heat)",1],
+      ["State: prolonged extreme temperatures (>40°C) persisting through the night",1],
+      ["Exposure: lack of indoor cooling for vulnerable people; Effect: heat exhaustion, heat stroke, cardiovascular failure",1],
+      ["Actions: cool roofs/green spaces; weather monitoring and early heat-emergency declaration; cooling centers, rest breaks, SMS alerts; EMS rapid cooling and hospital surge capacity",1]]},
 
 /*__NEXT__*/
 ]

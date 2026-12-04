@@ -5,7 +5,7 @@
 window.QBANKS = window.QBANKS || [];
 window.QBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.1", updated: "2026-11-28",
+version: "2.2", updated: "2026-12-04",
 weeks: [
  {n:1, title:"Week 1"}, {n:2, title:"Week 2"}, {n:3, title:"Week 3"}
 ],
@@ -1029,7 +1029,7 @@ questions: [
  q:"The size range of viruses, the smallest infectious agents, is:",
  o:["2–20 nm","1–2 µm","300–1000 nm","20–300 nm","10,000 nm"], a:3,
  x:"Viruses are the smallest infectious agents, 20–300 nm, made of RNA or DNA + protein coat ± envelope.",
- w:["Too small — the smallest virus in the lecture (MS2 phage) is 24 nm.","This is bacterial size range (prokaryotes < 2 µm).","Larger than viruses; E. coli is 1000 × 3000 nm.","","10,000 nm is the diameter of a red blood cell."]},
+ w:["Too small for viruses.","This is the size of bacteria (prokaryotes generally < 2 µm).","Larger than the viral range.","","Far larger than any virus."]},
 
 {id:"MAN-L13-02", lec:13, subj:"microbiology", diff:"medium", slide:"3",
  q:"Viruses are described as obligate intracellular parasites because they:",
@@ -1070,74 +1070,44 @@ questions: [
 {id:"MAN-L13-08", lec:13, subj:"microbiology", diff:"medium", slide:"6–7",
  q:"In which type of viral symmetry are the capsomers arranged in triangles to form a sphere?",
  o:["Icosahedral","Complex","Helical","Binal","Filamentous"], a:0,
- x:"Icosahedral (spherical) symmetry: capsomers are arranged in triangles to form a sphere, e.g. herpes simplex virus, poliovirus, parvovirus.",
- w:["","Complex: neither icosahedral nor helical (e.g. poxvirus, bacteriophage).","Helical: capsomers are arranged in coils, so the virus appears rod-shaped.","Not a symmetry type described in the lecture.","Not a symmetry type described in the lecture."]},
-
-{id:"MAN-L13-09", lec:13, subj:"microbiology", diff:"medium", slide:"7",
- q:"Which of the following is an example of a helical virus?",
- o:["Poliovirus","Rabies virus","Parvovirus","Smallpox virus","Herpes simplex virus"], a:1,
- x:"Helical viruses in the lecture: tobacco mosaic virus, measles virus, rabies virus (and SARS-CoV-2 nucleocapsid).",
- w:["Poliovirus is icosahedral.","","Parvovirus is icosahedral.","Smallpox (poxvirus) is complex.","Herpes simplex virus is icosahedral (enveloped)."]},
+ x:"The arrangement of capsomers gives the virus its symmetry. Icosahedral (spherical): capsomers are arranged in triangles to form a sphere.",
+ w:["","Complex: neither icosahedral nor helical.","Helical: capsomers are arranged in coils, so the virus appears rod-shaped.","Not a symmetry type described in the lecture.","Not a symmetry type described in the lecture."]},
 
 {id:"MAN-L13-10", lec:13, subj:"microbiology", diff:"medium", slide:"8",
  q:"Regarding the viral envelope, which statement is correct?",
- o:["It is present in all viruses","It is made of pure protein","Its lipid fraction is from host cell membranes and its protein fraction is virus specific","It is the infectious part of the virus","Its spikes have no role in attachment"], a:2,
+ o:["It is present in all viruses","Its lipid fraction is from host cell membranes and its protein fraction is virus specific","It is made of pure protein","It is the infectious part of the virus","Its spikes have no role in attachment"], a:1,
  x:"The envelope may be present or absent; it is a lipoprotein — the lipid fraction comes from host cell membranes and the protein fraction is virus specific. Its spikes are antigenic and attach to host receptors.",
- w:["The envelope may be present or absent (naked vs enveloped viruses).","It is a lipoprotein, not pure protein.","","The nucleic acid is the infectious part.","Spikes attach to host cell receptors — a determinant of virus specificity."]},
+ w:["The envelope may be present or absent (naked vs enveloped viruses).","","It is a lipoprotein, not pure protein.","The nucleic acid is the infectious part.","Spikes attach to host cell receptors — a determinant of virus specificity."]},
 
 {id:"MAN-L13-11", lec:13, subj:"microbiology", diff:"hard", slide:"8",
  q:"The spike-like projections on the viral envelope are a determinant of virus specificity because they:",
- o:["Protect the genome from nucleases","Carry the viral nucleic acid","Form the capsid symmetry","Attach to host cell receptors during penetration of the virus into the cell","Rupture the host cell membrane during release"], a:3,
+ o:["Protect the genome from nucleases","Carry the viral nucleic acid","Attach to host cell receptors during penetration of the virus into the cell","Form the capsid symmetry","Rupture the host cell membrane during release"], a:2,
  x:"Envelope spikes are antigenic and attach to host cell receptors during penetration, so they determine virus specificity.",
- w:["Protecting the genome from nucleases is a capsid function.","The nucleic acid is inside the capsid, not on spikes.","Symmetry is given by the arrangement of capsomers.","","Rupture of the cell membrane is how non-enveloped viruses are released."]},
+ w:["Protecting the genome from nucleases is a capsid function.","The nucleic acid is inside the capsid, not on spikes.","","Symmetry is given by the arrangement of capsomers.","Rupture of the cell membrane is how non-enveloped viruses are released."]},
 
 {id:"MAN-L13-12", lec:13, subj:"microbiology", diff:"medium", slide:"12",
  q:"Viruses are classified principally on the basis of all of the following EXCEPT:",
- o:["Morphology by electron microscopy","Serology (antigenicity)","Type of genetic material","Strandedness and sense of the genome","Gram staining reaction"], a:4,
+ o:["Morphology by electron microscopy","Serology (antigenicity)","Type of genetic material","Gram staining reaction","Strandedness and sense of the genome"], a:3,
  x:"Virus classification is based principally on morphology (electron microscopy), serology (antigenicity) and genetic material (ssDNA, dsDNA, ssRNA + or −, dsRNA, segmented RNA). Gram stain is used for bacteria.",
- w:["True: morphology by electron microscopy.","True: serology — antigenicity.","True: genetic material is a main basis.","True: genetic material includes ss/ds and + or − strand.",""]},
-
-{id:"MAN-L13-13", lec:13, subj:"microbiology", diff:"hard", slide:"13",
- q:"A single-stranded, non-enveloped DNA virus belongs to the family:",
- o:["Parvoviridae","Herpesviridae","Adenoviridae","Poxviridae","Papovaviridae"], a:0,
- x:"In the DNA-virus chart, single-stranded non-enveloped DNA viruses = Parvoviridae.",
- w:["","Herpesviridae are double-stranded and enveloped.","Adenoviridae are double-stranded, non-enveloped, linear.","Poxviridae are complex and enveloped.","Papovaviridae are double-stranded, non-enveloped, circular."]},
-
-{id:"MAN-L13-14", lec:13, subj:"microbiology", diff:"hard", slide:"14",
- q:"Which RNA virus family is single-stranded positive-sense and non-enveloped?",
- o:["Togaviridae","Picornaviridae","Paramyxoviridae","Retroviridae","Rhabdoviridae"], a:1,
- x:"Single-stranded positive-sense non-enveloped RNA viruses: Picornaviridae and Calciviridae.",
- w:["Togaviridae are ss positive-sense but enveloped.","","Paramyxoviridae are ss negative-sense, enveloped.","Retroviridae are ss positive-sense but enveloped.","Rhabdoviridae are ss negative-sense, enveloped."]},
+ w:["True: morphology by electron microscopy.","True: serology — antigenicity.","True: genetic material is a main basis.","","True: genetic material includes ss/ds and + or − strand."]},
 
 {id:"MAN-L13-15", lec:13, subj:"microbiology", diff:"medium", slide:"16",
  q:"Penetration of an enveloped virus into the host cell occurs by:",
- o:["Rupture of the cell membrane","Budding through the outer membrane","Fusion of the viral envelope with the cell membrane","Binary fission","Injection of the nucleic acid through a tail"], a:2,
+ o:["Rupture of the cell membrane","Budding through the outer membrane","Injection of the nucleic acid through a tail","Binary fission","Fusion of the viral envelope with the cell membrane"], a:4,
  x:"Penetration: non-enveloped viruses enter directly or by receptor-mediated endocytosis; enveloped viruses enter by fusion of the viral envelope with the cell membrane.",
- w:["Rupture of the membrane is the release mechanism of non-enveloped viruses.","Budding is the release mechanism of enveloped viruses.","","Binary fission is bacterial reproduction.","Injection through a tail describes bacteriophages."]},
+ w:["Rupture of the membrane is the release mechanism of non-enveloped viruses.","Budding is the release mechanism of enveloped viruses.","Injection through a tail describes bacteriophages.","Binary fission is bacterial reproduction.",""]},
 
 {id:"MAN-L13-16", lec:13, subj:"microbiology", diff:"medium", slide:"16",
  q:"The step of viral replication in which the viral nucleic acid is released by cellular enzymes is called:",
- o:["Adsorption","Penetration","Assembly","Uncoating","Release"], a:3,
+ o:["Uncoating","Penetration","Assembly","Adsorption","Release"], a:0,
  x:"Uncoating is the release of viral nucleic acid by cellular enzymes, allowing transcription, translation and replication of the viral nucleic acid.",
- w:["Adsorption is attachment of viral surface structures to specific host receptors.","Penetration is passage of the virion across the cell membrane into the cytoplasm.","Assembly is packaging of viral nucleic acid into protein coats.","","Release is exit from the cell by rupture or budding."]},
+ w:["","Penetration is passage of the virion across the cell membrane into the cytoplasm.","Assembly is packaging of viral nucleic acid into protein coats.","Adsorption is attachment of viral surface structures to specific host receptors.","Release is exit from the cell by rupture or budding."]},
 
 {id:"MAN-L13-17", lec:13, subj:"microbiology", diff:"medium", slide:"17",
  q:"Non-enveloped viruses are released from the infected cell by:",
- o:["Budding through the outer cell membrane","Exocytosis of the nucleus","Fusion with the cell membrane","Receptor-mediated endocytosis","Rupture of the cell membrane"], a:4,
+ o:["Budding through the outer cell membrane","Rupture of the cell membrane","Fusion with the cell membrane","Receptor-mediated endocytosis","Exocytosis of the nucleus"], a:1,
  x:"Release: non-enveloped viruses by rupture of the cell membrane (cytolysis); enveloped viruses by budding through the outer cell membrane (acquiring the envelope).",
- w:["Budding is the release of enveloped viruses.","Not a release mechanism in the lecture.","Fusion is the penetration of enveloped viruses.","Endocytosis is a way of penetration, not release.",""]},
-
-{id:"MAN-L13-18", lec:13, subj:"microbiology", diff:"hard", slide:"19",
- q:"In a retrovirus, the positive-sense RNA is first converted into DNA by:",
- o:["Viral reverse transcriptase","Viral RNA-dependent RNA polymerase","Host RNA polymerase","Host DNA ligase","Cellular nucleases"], a:0,
- x:"Retrovirus: the +ve sense RNA strand is transcribed by viral reverse transcriptase into −ve sense DNA, then dsDNA, whose −ve strand is transcribed by the host into mRNA.",
- w:["","RNA polymerase transcribes −ve sense ssRNA and dsRNA viruses.","Host polymerase transcribes the later dsDNA, not the original RNA.","Not described in the lecture.","Nucleases degrade nucleic acid; the capsid protects against them."]},
-
-{id:"MAN-L13-19", lec:13, subj:"microbiology", diff:"hard", slide:"19",
- q:"Which viral genome can be used directly as mRNA for translation?",
- o:["Negative-sense single-stranded RNA","Positive-sense single-stranded RNA","Double-stranded RNA","Retrovirus RNA before reverse transcription","Single-stranded DNA"], a:1,
- x:"A +ve sense ssRNA strand is used directly as mRNA. −ve sense ssRNA and dsRNA must first be transcribed by viral RNA polymerase into +ve sense RNA.",
- w:["−ve sense ssRNA is transcribed by viral RNA polymerase first.","","The −ve strand of dsRNA must be transcribed first.","Retroviral RNA is first reverse-transcribed into DNA.","DNA is transcribed into mRNA first (viral DNA → mRNA → proteins)."]},
+ w:["Budding is the release of enveloped viruses.","","Fusion is the penetration of enveloped viruses.","Endocytosis is a way of penetration, not release.","Not a release mechanism in the lecture."]},
 
 {id:"MAN-L13-20", lec:13, subj:"microbiology", diff:"medium", slide:"20",
  q:"Regarding bacteriophages, which statement is correct?",
@@ -1151,7 +1121,7 @@ questions: [
  x:"Interaction between bacteriophage and host: bacteriolysis (lytic cycle) by lytic phage, and lysogeny by temperate phage (prophage in the chromosome).",
  w:["Lytic phage causes bacteriolysis (lytic cycle).","Viroids are plant pathogens made of ssRNA only.","Prions are proteinaceous agents with no nucleic acid.","","Satellite viruses depend on a helper virus; they are not phages."]},
 
-{id:"MAN-L13-22", lec:13, subj:"microbiology", diff:"hard", slide:"22",
+{id:"MAN-L13-22", lec:13, subj:"microbiology", diff:"hard", slide:"22", case:true,
  q:"A patient with chronic hepatitis B becomes co-infected with an agent made of ssRNA only that needs a helper virus to be encapsidated. This agent is a:",
  o:["Viroid","Prion","Retrovirus","Bacteriophage","Virsoid (satellite virus), e.g. hepatitis delta virus"], a:4,
  x:"Virsoids (satellite viruses) are ssRNA only, depend on co-infection with a helper virus and may be encapsidated by the helper's coat protein — mostly in plants, but in humans e.g. hepatitis delta virus.",
@@ -1278,7 +1248,7 @@ questions: [
  x:"Thyroid: in the neck around the trachea; brownish-red, highly vascular, 25 g; two lobes connected by an isthmus; secretes thyroxin (T4) and tri-iodothyronine (T3).",
  w:["50 mg is the weight of the parathyroid glands.","The pituitary is related to the brain; the thyroid is in the neck.","","Parathyroid hormone comes from the parathyroid glands.","ADH comes from the posterior pituitary."]},
 
-{id:"MAN-L14-20", lec:14, subj:"anatomy", diff:"medium", slide:"25",
+{id:"MAN-L14-20", lec:14, subj:"anatomy", diff:"medium", slide:"25", case:true,
  q:"A patient's surgeon must preserve small glands, 3–4 × 1–2 mm, embedded in the posterior border of the thyroid lobes. Their hormone controls:",
  o:["Blood glucose","Water reabsorption by the kidney","Metabolic rate via T3 and T4","Calcium and phosphorus levels in the blood","Milk ejection"], a:3,
  x:"Parathyroid glands (3–4 × 1–2 mm, 50 mg) are embedded in the posterior border of the thyroid lobe and secrete parathyroid hormone, which controls calcium and phosphorus levels in the blood.",
@@ -1327,7 +1297,7 @@ questions: [
  w:["","This describes the female urethra.","The male urethra also carries semen.","Wrong length.","This describes the female urethra."]},
 
 /* ---------------- Lecture 15: Enzymes 2 (biochemistry) ---------------- */
-{id:"MAN-L15-01", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1",
+{id:"MAN-L15-01", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
  q:"Adding a strong acid to an enzyme solution reduced its activity to zero, and this was NOT reversed by increasing substrate concentration. This is because:",
  o:["Drastic pH change inactivates the enzyme by denaturation","Acid acts as a competitive inhibitor","Acid increases the activation energy temporarily","Acid binds the coenzyme reversibly","The enzyme is converted into a proenzyme"], a:0,
  x:"The change in pH acts as a noncompetitive inhibitor (not overcome by more substrate), and a drastic change inactivates the enzyme by denaturation (protein unfolding).",
@@ -1345,7 +1315,7 @@ questions: [
  x:"Taq DNA polymerase is isolated from the thermophilic bacterium Thermus aquaticus and is used in PCR because it can withstand high temperatures.",
  w:["It is bacterial, not human.","Fluoride inhibits enolase.","","pH 1.5 is pepsin's optimum.","It is an enzyme, not an inhibitor."]},
 
-{id:"MAN-L15-04", lec:15, subj:"biochemistry", diff:"hard", slide:"p.1",
+{id:"MAN-L15-04", lec:15, subj:"biochemistry", diff:"hard", slide:"p.1", case:true,
  q:"A patient with gout receives a low dose of allopurinol, which competes with the substrate of xanthine oxidase. What happens to the kinetics of xanthine oxidase?",
  o:["Km decreases; Vmax increases","Km unchanged; Vmax decreases","Both Km and Vmax decrease","Km increases; Vmax unchanged","The enzyme is permanently inactivated"], a:3,
  x:"Allopurinol inhibits xanthine oxidase competitively; an increase in Km (more substrate needed) enables attaining the normal Vmax.",
@@ -1363,7 +1333,7 @@ questions: [
  x:"Aspirin is an irreversible suicide transition-state analog inhibitor that inhibits and permanently inactivates cyclooxygenase.",
  w:["","Coenzyme inhibitors in the lecture are cyanide and dicumarol.","Its effect is permanent (irreversible).","Fluoride is the cofactor inhibitor example.","It inhibits, it does not activate."]},
 
-{id:"MAN-L15-07", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1",
+{id:"MAN-L15-07", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
  q:"Fluoride is added to tubes of collected blood samples in order to:",
  o:["Prevent clotting by chelating calcium","Prevent glucose breakdown by inhibiting enolase through chelation of Mg²⁺ and phosphate","Inhibit hexokinase competitively","Activate glycogen phosphorylase","Denature all plasma proteins"], a:1,
  x:"Fluoride is a cofactor inhibitor that prevents glucose breakdown by glycolysis in the sample, inhibiting enolase by chelating the Mg²⁺ and phosphate required for the reaction.",
@@ -1624,7 +1594,7 @@ questions: [
  x:"Dimorphism is the ability to switch between yeast and hyphal phases, often triggered by temperature: pathogenic fungi are yeast-like in the warm body but mold-like in the cooler environment.",
  w:["Two nuclei describes a dikaryotic cell.","","Not the definition of dimorphism.","Not the definition.","Hyphae grow from their tips (apical growth)."]},
 
-{id:"MAN-L18-05", lec:18, subj:"microbiology", diff:"hard", slide:"9",
+{id:"MAN-L18-05", lec:18, subj:"microbiology", diff:"hard", slide:"9", case:true,
  q:"A dimorphic pathogenic fungus isolated from a patient grows as yeast in the body. When cultured at the cooler room temperature it is expected to grow as:",
  o:["Yeast only","Zoospores","A mold (hyphal form)","A virus-like particle","Spirochetes"], a:2,
  x:"Pathogenic dimorphic fungi are yeast-like in the warm body but mold-like (hyphal) in the cooler environment; the switch is often triggered by temperature.",
@@ -1841,7 +1811,7 @@ questions: [
  x:"Fungi by morphology: yeasts (unicellular, budding — Cryptococcus neoformans); yeast-like fungi (budding + pseudohyphae — Candida albicans); moulds (hyphae, mycelium — Aspergillus, Penicillium, Mucor); dimorphic (mould at 25°C, yeast at 37°C — Histoplasma, Blastomyces).",
  w:["","Example: Cryptococcus neoformans.","Moulds form true hyphae and mycelium.","Dimorphic fungi switch with temperature.","Candida is a fungus."]},
 
-{id:"MAN-L19-23", lec:19, subj:"parasitology", diff:"hard", slide:"23",
+{id:"MAN-L19-23", lec:19, subj:"parasitology", diff:"hard", slide:"23", case:true,
  q:"Histoplasma capsulatum is a dimorphic fungus. In the patient's tissue at 37°C it appears as:",
  o:["A filamentous mould with macroconidia","Budding yeast","Pseudohyphae","Zoospores","Coenocytic hyphae"], a:1,
  x:"Dimorphic fungi are usually mould at 25°C (environment) and yeast at 37°C (tissue); Histoplasma appears as budding yeast (2–4 µm) in tissue; the transition is thermally dependent and reversible.",
@@ -1860,77 +1830,53 @@ questions: [
  x:"13.7 million deaths per year in 2016 were linked to environmental conditions — 24% of global deaths due to modifiable environmental risks, almost 1 in 4.",
  w:["Too low.","","Too high.","1.7 million is the yearly deaths in children under five.","4.9 million is the yearly deaths in adults 50–75 years."]},
 
-{id:"MAN-L20-03", lec:20, subj:"community", diff:"medium", slide:"7",
- q:"According to the WHO, the leading (1st) cause of death from the environment is:",
- o:["Ischaemic heart disease","Unintentional injuries","Stroke","Cancers","Diarrhoeal diseases"], a:2,
- x:"Top causes of death from the environment: 1st stroke (2.5 million), 2nd ischaemic heart disease (2.3 million), 3rd unintentional injuries, 4th cancers, 5th chronic respiratory diseases. 8.2 of 12.6 million are noncommunicable.",
- w:["2nd.","3rd.","","4th.","6th."]},
-
-{id:"MAN-L20-04", lec:20, subj:"community", diff:"medium", slide:"8",
- q:"Which age groups are most affected by the environment?",
- o:["Adolescents and young adults","Adults over 90 only","School children only","Children under five and adults between 50 and 75 years","Pregnant women only"], a:3,
- x:"Children under five and adults 50–75 are most affected: yearly 4.9 million deaths in adults 50–75 (mostly NCDs and injuries) and 1.7 million in under-fives (lower respiratory infections, diarrhoeal diseases).",
- w:["Not stated.","Not stated.","Not stated.","","Not stated."]},
-
-{id:"MAN-L20-05", lec:20, subj:"community", diff:"medium", slide:"8",
- q:"Women bear higher exposure to traditional environmental risks mainly because of:",
- o:["Occupational risks and injuries","Longer life expectancy only","Higher alcohol use","Working in mines","Smoke from cooking with solid fuels and carrying water"], a:4,
- x:"Men are slightly more affected due to occupational risks and injuries; women bear higher exposures to traditional risks such as smoke from cooking with solid fuels or carrying water.",
- w:["This explains why men are slightly more affected.","Not stated.","Not stated.","Not stated.",""]},
-
 {id:"MAN-L20-06", lec:20, subj:"community", diff:"easy", slide:"10",
  q:"Which of the following is a SOCIAL component of the environment?",
- o:["Customs and habits","Radiation","Water","Rodents","Housing"], a:0,
+ o:["Water","Radiation","Customs and habits","Rodents","Housing"], a:2,
  x:"Physical: water, air, soil, housing, waste, radiation. Biologic: plant life, animal life (bacteria, viruses, insects, rodents, animals). Social: customs, habits, income, occupation, religion.",
- w:["","Physical component.","Physical component.","Biologic component.","Physical component."]},
+ w:["Physical component.","Physical component.","","Biologic component.","Physical component."]},
 
 {id:"MAN-L20-07", lec:20, subj:"community", diff:"medium", slide:"10",
  q:"Housing and waste are classified as which environmental component?",
- o:["Biologic","Physical","Social","Psychological","Mechanical only"], a:1,
+ o:["Biologic","Psychological","Social","Physical","Mechanical only"], a:3,
  x:"The physical environment includes water, air, soil, housing, waste and radiation.",
- w:["Biologic = plant and animal life.","","Social = customs, habits, income, occupation, religion.","Not one of the three components on this slide.","Not one of the three components on this slide."]},
+ w:["Biologic = plant and animal life.","Not one of the three components on this slide.","Social = customs, habits, income, occupation, religion.","","Not one of the three components on this slide."]},
 
 {id:"MAN-L20-08", lec:20, subj:"community", diff:"medium", slide:"11–12",
  q:"In the DPSEEA framework, the letters stand for:",
- o:["Disease, Prevention, Screening, Education, Evaluation, Assessment","Data, Population, Statistics, Epidemiology, Environment, Analysis","Drivers, Pressures, State, Exposure, Effect, Action","Drivers, Population, Safety, Exposure, Evaluation, Action","Diagnosis, Pollution, State, Effect, Environment, Action"], a:2,
+ o:["Disease, Prevention, Screening, Education, Evaluation, Assessment","Data, Population, Statistics, Epidemiology, Environment, Analysis","Diagnosis, Pollution, State, Effect, Environment, Action","Drivers, Population, Safety, Exposure, Evaluation, Action","Drivers, Pressures, State, Exposure, Effect, Action"], a:4,
  x:"DPSEEA (Corvalan et al., 1999), widely used in European and international health assessments, emphasizes the link between environmental degradation and human health: Drivers → Pressures → State → Exposure → Effect, with Action at each level.",
- w:["Not the framework.","Not the framework.","","Not the framework.","Not the framework."]},
+ w:["Not the framework.","Not the framework.","Not the framework.","Not the framework.",""]},
 
 {id:"MAN-L20-09", lec:20, subj:"community", diff:"medium", slide:"13",
  q:"In the DPSEEA framework, the social, demographic and economic developments in societies, changes in lifestyles and production/consumption patterns are the:",
- o:["Pressures","State","Exposure","Drivers","Effect"], a:3,
+ o:["Drivers","State","Exposure","Pressures","Effect"], a:0,
  x:"Drivers are social, demographic and economic developments, lifestyle changes, consumption and production patterns; they act through human activities exerting Pressures on the environment.",
- w:["Pressures are human activities exerted on the environment.","State is the changed condition of the environment.","Exposure depends on human behavior and lifestyle.","","Effect is the health outcome."]},
+ w:["","State is the changed condition of the environment.","Exposure depends on human behavior and lifestyle.","Pressures are human activities exerted on the environment.","Effect is the health outcome."]},
 
-{id:"MAN-L20-10", lec:20, subj:"community", diff:"hard", slide:"15",
+{id:"MAN-L20-10", lec:20, subj:"community", diff:"hard", slide:"15", case:true,
  q:"In the DPSEEA example of agricultural water pollution, \"untreated animal manure runoff washing into nearby freshwater during heavy rains\" represents:",
- o:["Driver","Effect","State","Exposure","Pressure"], a:4,
+ o:["Driver","Pressure","State","Exposure","Effect"], a:1,
  x:"Driver: intensive livestock farming. Pressure: untreated manure runoff into freshwater. State: bacterial contamination (E. coli). Exposure: ingestion of untreated water. Effect: acute diarrheal disease outbreaks.",
- w:["The driver is intensive livestock farming for market demand.","Effect is diarrhoeal disease.","The state is the bacterial contamination of the river.","Exposure is drinking untreated water.",""]},
+ w:["The driver is intensive livestock farming for market demand.","","The state is the bacterial contamination of the river.","Exposure is drinking untreated water.","Effect is diarrhoeal disease."]},
 
 {id:"MAN-L20-11", lec:20, subj:"community", diff:"hard", slide:"16",
  q:"Constructing community water treatment plants and distributing household water filters and boiling alerts is an action at which DPSEEA stage?",
- o:["Exposure stage","State stage","Driver/Pressure stage","Effect stage","None of the stages"], a:0,
+ o:["Driver/Pressure stage","State stage","Exposure stage","Effect stage","None of the stages"], a:2,
  x:"Actions: Driver/Pressure — stricter regulations on agricultural waste; State — river restoration and wetlands filtration; Exposure — water treatment plants, household filters, boiling alerts; Effect — mobile clinics with ORS and antibiotics.",
- w:["","Example: river restoration, wetland barriers.","Example: regulations on agricultural waste.","Example: mobile clinics with ORS and antibiotics.","It is an Exposure-stage action."]},
+ w:["Example: regulations on agricultural waste.","Example: river restoration, wetland barriers.","","Example: mobile clinics with ORS and antibiotics.","It is an Exposure-stage action."]},
 
-{id:"MAN-L20-12", lec:20, subj:"community", diff:"hard", slide:"17",
+{id:"MAN-L20-12", lec:20, subj:"community", diff:"hard", slide:"17", case:true,
  q:"In the urban heatwave DPSEEA example, the \"urban heat island effect\" in which asphalt and concrete trap and radiate daytime heat represents:",
- o:["Driver","Pressure","State","Exposure","Effect"], a:1,
+ o:["Driver","Exposure","State","Pressure","Effect"], a:3,
  x:"Driver: global climate change and urban development replacing green space. Pressure: urban heat island effect. State: prolonged extreme temperatures (>40°C) through the night. Exposure: lack of indoor cooling for vulnerable people. Effect: heat exhaustion, heat stroke, cardiovascular failures.",
- w:["The driver is climate change and rapid urban development.","","The state is the prolonged extreme temperatures.","Exposure is the lack of indoor cooling.","Effect is heat illness and CV failure."]},
+ w:["The driver is climate change and rapid urban development.","Exposure is the lack of indoor cooling.","The state is the prolonged extreme temperatures.","","Effect is heat illness and CV failure."]},
 
 {id:"MAN-L20-13", lec:20, subj:"community", diff:"medium", slide:"18",
  q:"Opening public air-conditioned cooling centers and enforcing rest breaks in the shade for outdoor laborers are actions at the:",
- o:["Driver/Pressure stage","State stage","Exposure stage","Effect stage","Drivers only"], a:2,
+ o:["Driver/Pressure stage","State stage","Drivers only","Effect stage","Exposure stage"], a:4,
  x:"Heatwave actions: Driver/Pressure — cool roofs, urban forests, green spaces; State — weather monitoring and early declaration of heat emergencies; Exposure — cooling centers, rest breaks, SMS alerts; Effect — EMS rapid-cooling training, hospital surge capacity.",
- w:["Example: cool roofs and green spaces.","Example: weather monitoring networks.","","Example: EMS rapid-cooling protocols.","Not the stage."]},
-
-{id:"MAN-L20-14", lec:20, subj:"community", diff:"medium", slide:"19",
- q:"The three-pronged solution for environmental improvement, with participation at its center, consists of:",
- o:["Urbanization, industrialization and agriculture","Diagnosis, treatment and rehabilitation","Screening, vaccination and isolation","Education, legislation and service provision","Air, water and soil"], a:3,
- x:"Three-pronged solution: service provision, education and legislation, with community participation at the center.",
- w:["These are causes of pollution.","These are clinical levels of care.","These are disease control measures.","","These are physical components."]},
+ w:["Example: cool roofs and green spaces.","Example: weather monitoring networks.","Not the stage.","Example: EMS rapid-cooling protocols.",""]},
 
 /* ---------------- Lecture 21: Nervous system (anatomy) ---------------- */
 {id:"MAN-L21-01", lec:21, subj:"anatomy", diff:"easy", slide:"4",
@@ -3321,6 +3267,232 @@ questions: [
  o:["Increasing intake of the accumulating substrate","Inducing a second identical mutation","Stopping all coenzymes","Removing the accumulating substrate and/or supplying the missing product","Giving an irreversible inhibitor of the enzyme"], a:3,
  x:"Treatment approaches for inherited enzymopathies: restricting/removing the accumulating substrate and alternative products, supplying the missing enzyme product, increasing coenzyme concentration, gene replacement/correction therapy.",
  w:["This would worsen the accumulation.","Not a treatment.","Coenzyme supply can help, not stopping it.","","Would worsen the deficiency."]},
+
+/* ================= Week 2 update: text-only replacements + case scenarios ================= */
+
+/* ---------------- Lecture 13 additions ---------------- */
+{id:"MAN-L13-24", lec:13, subj:"microbiology", diff:"easy", slide:"11",
+ q:"In viral taxonomy, family names end in:",
+ o:["-viruses","-viridae","-virales","-virinae","A number"], a:1,
+ x:"Family names end in -viridae (e.g. Herpesviridae, Retroviridae); genus names end in -viruses; subspecies are designated by a number.",
+ w:["Genus names end in -viruses.","","Not stated in the lecture.","Not stated in the lecture.","Subspecies are designated by a number."]},
+
+{id:"MAN-L13-25", lec:13, subj:"microbiology", diff:"medium", slide:"11",
+ q:"HIV-1 and HIV-2 differ by a number. In viral taxonomy, this number designates the:",
+ o:["Family","Genus","Subspecies","Species","Order"], a:2,
+ x:"Subspecies are designated by a number, e.g. HHV-1, HHV-2, HHV-3 and HIV-1, HIV-2. Species are a group of viruses sharing the same genetic information and ecological niche; common names are used for species.",
+ w:["Family names end in -viridae.","Genus names end in -viruses.","","Common names are used for species.","Not in the lecture."]},
+
+{id:"MAN-L13-26", lec:13, subj:"microbiology", diff:"medium", slide:"11",
+ q:"A group of viruses sharing the same genetic information (DNA or RNA) and the same ecological niche (host) is a:",
+ o:["Family","Genus","Subspecies","Species","Capsomer"], a:3,
+ x:"Species: a group of viruses sharing the same genetic information (DNA or RNA) and ecological niche (host); common names are used for species.",
+ w:["Ends in -viridae.","Ends in -viruses.","Designated by a number.","","A capsid subunit."]},
+
+{id:"MAN-L13-27", lec:13, subj:"microbiology", diff:"medium", slide:"5", case:true,
+ q:"A virus isolated from a patient is found to contain single-stranded DNA. According to the lecture's rule, it is most likely a:",
+ o:["Herpesvirus","Adenovirus","Poxvirus","Reovirus","Parvovirus"], a:4,
+ x:"All DNA viruses except parvoviruses are double stranded, so a single-stranded DNA virus is a parvovirus.",
+ w:["Double-stranded DNA.","Double-stranded DNA.","Double-stranded DNA.","An RNA virus.",""]},
+
+{id:"MAN-L13-28", lec:13, subj:"microbiology", diff:"medium", slide:"5", case:true,
+ q:"A virus from a child with diarrhea has a double-stranded RNA genome. It belongs to the:",
+ o:["Reoviruses","Picornaviruses","Parvoviruses","Retroviruses","Herpesviruses"], a:0,
+ x:"All RNA viruses except reoviruses are single stranded, so a double-stranded RNA virus is a reovirus.",
+ w:["","Single-stranded RNA.","Single-stranded DNA.","Single-stranded RNA.","DNA virus."]},
+
+{id:"MAN-L13-29", lec:13, subj:"microbiology", diff:"hard", slide:"23", case:true,
+ q:"Months after brain surgery, a patient develops Creutzfeldt-Jakob disease traced to contaminated surgical instruments. The agent has no nucleic acid. It is a:",
+ o:["Viroid","Prion","Virsoid","Bacteriophage","Helical virus"], a:1,
+ x:"Prions have no nucleic acid; they are proteinaceous infectious agents causing BSE, CJD, kuru and mad cow disease, transmissible by ingestion, transplant and surgical instruments.",
+ w:["Viroids are ssRNA and cause plant disease only.","","Virsoids are ssRNA needing a helper virus.","Bacteriophages infect bacteria.","Viruses contain nucleic acid."]},
+
+{id:"MAN-L13-30", lec:13, subj:"microbiology", diff:"medium", slide:"17", case:true,
+ q:"In a cell culture, an enveloped virus leaves infected cells without destroying the cell membrane. It is released by:",
+ o:["Rupture of the cell membrane","Uncoating","Budding through the outer cell membrane","Receptor-mediated endocytosis","Adsorption"], a:2,
+ x:"Release: non-enveloped viruses by rupture of the cell membrane; enveloped viruses by budding through the outer cell membrane.",
+ w:["This is the release of non-enveloped viruses.","Uncoating releases nucleic acid inside the cell.","","A way of penetration.","The first step, attachment."]},
+
+{id:"MAN-L13-31", lec:13, subj:"microbiology", diff:"medium", slide:"8", case:true,
+ q:"A new antiviral drug blocks the spike-like projections of a virus's envelope. Which step would it mainly prevent?",
+ o:["Release by rupture","Synthesis of viral mRNA","Uncoating by cellular enzymes","Attachment to host cell receptors during penetration","Assembly in the nucleus"], a:3,
+ x:"Spike-like projections on the envelope are antigenic and attach to host cell receptors during penetration of the virus into the cell, so they determine virus specificity.",
+ w:["Not a spike function.","Not a spike function.","Uncoating is done by cellular enzymes.","","Not a spike function."]},
+
+/* ---------------- Lecture 14 additions ---------------- */
+{id:"MAN-L14-28", lec:14, subj:"anatomy", diff:"medium", slide:"18", case:true,
+ q:"A surgeon notes that a thin patient's eyelids, auricle of the ear and scrotum have almost no fat beneath the skin. This is because in these sites:",
+ o:["Deep fascia is absent","Superficial fascia is absent","Superficial fascia is increased","Intermuscular septa are absent","The dermis is absent"], a:1,
+ x:"Superficial fascia is absent in the eyelids, auricle of the ear, penis, scrotum and clitoris; it is increased in the breast and buccal fat of a child.",
+ w:["Deep fascia is absent in the anterior abdominal wall and face.","","It is increased only in the breast and child's buccal fat.","Septa come from deep fascia in limbs.","Not stated."]},
+
+{id:"MAN-L14-29", lec:14, subj:"anatomy", diff:"medium", slide:"34–35", case:true,
+ q:"Urinary tract infections are much more common in women than in men. Which feature of the female urethra helps explain this?",
+ o:["It is 15–20 cm long","It passes through the prostate","It is only 3–4 cm long","It has four parts","It carries semen"], a:2,
+ x:"Female urethra: 3–4 cm, passage of urine only, one part, opening in front of the vagina. Male urethra: 15–20 cm, urine and semen, four parts, passes through the prostate.",
+ w:["This is the male urethra.","Only the male urethra passes through the prostate.","","The male urethra has four parts.","Only the male urethra carries semen."]},
+
+{id:"MAN-L14-30", lec:14, subj:"anatomy", diff:"medium", slide:"23", case:true,
+ q:"A patient with a pituitary tumor has excessive urine output because a posterior-lobe hormone is deficient. The deficient hormone is:",
+ o:["TSH","Growth hormone","Prolactin","Antidiuretic hormone","ACTH"], a:3,
+ x:"The posterior lobe (neurohypophysis) secretes antidiuretic hormone and oxytocin; the anterior lobe secretes TSH, FSH, LH, ACTH, GH and prolactin.",
+ w:["Anterior lobe.","Anterior lobe.","Anterior lobe.","","Anterior lobe."]},
+
+{id:"MAN-L14-31", lec:14, subj:"anatomy", diff:"medium", slide:"26", case:true,
+ q:"During a frightening event, a person's heart races because of a hormone released from the suprarenal medulla. The hormone is:",
+ o:["Glucocorticoids","Mineralocorticoids","Parathyroid hormone","Thyroxin","Epinephrine (adrenalin)"], a:4,
+ x:"Suprarenal cortex: glucocorticoids and mineralocorticoids. Medulla: epinephrine (adrenalin) and norepinephrine (noradrenalin).",
+ w:["Cortex.","Cortex.","Parathyroid.","Thyroid.",""]},
+
+{id:"MAN-L14-32", lec:14, subj:"anatomy", diff:"medium", slide:"15", case:true,
+ q:"After a stab wound in the space between the two lungs, the doctor worries about injury to the heart and trachea. The injured space is the:",
+ o:["Mediastinum","Pleural cavity","Abdominal cavity","Pelvic cavity","Spinal cavity"], a:0,
+ x:"The thoracic cavity contains the mediastinum (space between the 2 lungs, containing the heart and trachea) and the pleural cavities containing the 2 lungs.",
+ w:["","Contains the lungs.","Stomach, intestines, liver, spleen.","Bladder, reproductive organs.","Spinal cord."]},
+
+/* ---------------- Lecture 15 additions ---------------- */
+{id:"MAN-L15-15", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
+ q:"A patient takes aspirin for pain. Its effect on cyclooxygenase lasts until new enzyme is made because aspirin is:",
+ o:["A competitive inhibitor reversed by substrate","An allosteric activator","A coenzyme inhibitor","A cofactor chelator","An irreversible suicide inhibitor"], a:4,
+ x:"Aspirin is an irreversible suicide transition-state analog inhibitor that permanently inactivates cyclooxygenase.",
+ w:["Its effect is irreversible.","It inhibits the enzyme.","Coenzyme inhibitors: cyanide, dicumarol.","Cofactor inhibitor: fluoride.",""]},
+
+{id:"MAN-L15-16", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
+ q:"A patient with high blood cholesterol is prescribed a statin. The drug works by:",
+ o:["Competitively inhibiting HMG-CoA reductase","Irreversibly inhibiting cyclooxygenase","Inhibiting carbonic anhydrase","Inhibiting xanthine oxidase","Chelating Mg²⁺"], a:0,
+ x:"Statins structurally resemble HMG-CoA and are hypolipidemic by reversibly competitively inhibiting HMG-CoA reductase, the key regulatory enzyme of cholesterol synthesis.",
+ w:["","Aspirin.","Acetazolamide.","Allopurinol.","Fluoride."]},
+
+{id:"MAN-L15-17", lec:15, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
+ q:"A cancer patient receives methotrexate. The drug slows tumor growth because it:",
+ o:["Activates DNA polymerase","Inhibits dihydrofolate reductase and DNA synthesis","Inhibits HMG-CoA reductase","Denatures all enzymes","Increases Vmax of DNA synthesis"], a:1,
+ x:"Methotrexate inhibits dihydrofolate reductase and DNA synthesis by competing with folate and dihydrofolate for the substrate-binding site, preventing proliferation of cancer cells.",
+ w:["It inhibits, not activates.","","Statins.","It is a specific competitive inhibitor.","It lowers DNA synthesis."]},
+
+/* ---------------- Lecture 16 additions ---------------- */
+{id:"MAN-L16-14", lec:16, subj:"biochemistry", diff:"medium", slide:"p.1", case:true,
+ q:"Digestive enzymes of the pancreas are made as inactive proenzymes. In a patient whose proenzymes become activated inside the pancreas, the gland digests itself. This shows the role of proenzymes in:",
+ o:["Increasing Km","Isoenzyme switching","Speeding allosteric regulation","Coenzyme recycling","Protecting the tissue of origin from self-digestion"], a:4,
+ x:"Proenzymes allow storage for rapid mobilization, regulation, activation only when and where needed, and protection of the tissue of origin from self-digestion.",
+ w:["Not a reason given.","Not related.","Not related.","Not related.",""]},
+
+{id:"MAN-L16-15", lec:16, subj:"biochemistry", diff:"medium", slide:"p.2", case:true,
+ q:"A patient's blood shows raised ALT and AST. These enzymes are:",
+ o:["Non-functional serum enzymes released from damaged cells","Functional plasma enzymes acting in coagulation","Proenzymes activated by HCl","Coenzymes","Allosteric inhibitors"], a:0,
+ x:"Non-functional serum enzymes (e.g. LDH, ALT, AST, CPK, amylase) normally act inside cells; their plasma levels rise with increased permeability, necrosis, inflammation or increased intracellular concentration.",
+ w:["","Functional examples: thrombin, plasmin.","Example: pepsinogen.","They are enzymes.","Not related."]},
+
+{id:"MAN-L16-16", lec:16, subj:"biochemistry", diff:"hard", slide:"p.1", case:true,
+ q:"After a carbohydrate-rich meal, insulin increases the amount of glucokinase in the liver. This regulation mechanism is:",
+ o:["Allosteric feedback regulation (fastest)","Enzyme induction (gene expression)","Proteolytic activation","Covalent dephosphorylation","Competitive inhibition"], a:1,
+ x:"Glucokinase acts as a blood-sugar sensor in liver and pancreas and is inducible by insulin (increased synthesis), unlike the constitutive hexokinases I–III.",
+ w:["Allosteric regulation changes activity, not amount.","","Not a proenzyme.","Not stated for glucokinase.","Not inhibition."]},
+
+/* ---------------- Lecture 17 additions ---------------- */
+{id:"MAN-L17-19", lec:17, subj:"histology", diff:"medium", slide:"2", case:true,
+ q:"A biopsy of skin from the palm shows a thick epidermis with no hair follicles or sebaceous glands. This is:",
+ o:["Thick skin","Thin skin","Scalp skin","Axillary skin","Mucous membrane"], a:0,
+ x:"Thick (non-hairy) skin: thick epidermis, no hair follicles, sebaceous glands or arrector pili; in palms, soles, tips and sides of fingers and toes.",
+ w:["","Thin skin has hair follicles.","Scalp is thin hairy skin.","Axilla is thin skin.","Not skin."]},
+
+{id:"MAN-L17-20", lec:17, subj:"histology", diff:"medium", slide:"8–9", case:true,
+ q:"A teenager notices body odor from his armpits starting at puberty. The glands responsible are:",
+ o:["Eccrine sweat glands","Apocrine sweat glands","Sebaceous glands","Ceruminous glands","Merkel cells"], a:1,
+ x:"Apocrine glands are found in specific areas of thin skin (axillary and perineal), start to function at puberty, and secrete a viscid protein-rich, initially odorless secretion; ducts usually open into hair follicles.",
+ w:["Eccrine glands are all over the skin and secrete watery sweat.","","Secrete sebum.","Not in this lecture.","Touch receptors."]},
+
+{id:"MAN-L17-21", lec:17, subj:"histology", diff:"medium", slide:"6", case:true,
+ q:"A patient's skin has patches that have lost their color. The cells that normally produce skin pigment are:",
+ o:["Langerhans cells","Merkel cells","Melanocytes","Keratinocytes of stratum corneum","Sebocytes"], a:2,
+ x:"Melanocytes, in the stratum basale, form melanin (skin color).",
+ w:["Antigen-presenting cells.","Touch receptors.","","Dead keratinized squames.","Sebaceous gland cells."]},
+
+{id:"MAN-L17-22", lec:17, subj:"histology", diff:"medium", slide:"8", case:true,
+ q:"During exercise on a hot day, sweat pours from all over the body to cool it. The glands mainly responsible are:",
+ o:["Apocrine sweat glands","Mammary glands","Sebaceous glands","Eccrine sweat glands","Ceruminous glands"], a:3,
+ x:"Eccrine sweat glands are the predominant type, all over thin and thick skin; they secrete watery sweat for thermoregulation.",
+ w:["Limited to axilla/perineum.","Not skin sweat glands.","Secrete sebum.","","Not stated."]},
+
+/* ---------------- Lecture 18 additions ---------------- */
+{id:"MAN-L18-19", lec:18, subj:"microbiology", diff:"medium", slide:"7", case:true,
+ q:"A new antifungal drug acts on ergosterol. Which fungal structure does it target?",
+ o:["Cell wall","Cell membrane","Nucleus","Glycogen stores","Septa"], a:1,
+ x:"Fungal cell: eukaryotic; cell wall of chitin and glucans; cell membrane contains ergosterol, a unique sterol; stores energy as glycogen.",
+ w:["The wall is chitin and glucans.","","The nucleus is membrane-bound.","Glycogen is the energy store.","Septa are cross-walls in hyphae."]},
+
+{id:"MAN-L18-20", lec:18, subj:"microbiology", diff:"medium", slide:"17", case:true,
+ q:"A mold grown from a patient's sample shows naked spores borne on specialized hyphae called conidiophores. The fungus most likely belongs to:",
+ o:["Zygomycota","Chytridiomycota","Ascomycota (e.g. Aspergillus)","Glomeromycota","Basidiomycota (mushrooms)"], a:2,
+ x:"Conidia: naked spores, not enclosed in a sac, borne on conidiophores; common in Ascomycota (e.g., Aspergillus, Penicillium).",
+ w:["Sporangiospores inside a sporangium.","Flagellated zoospores.","","Asexual only, arbuscules.","Asexual spores are less common."]},
+
+{id:"MAN-L18-21", lec:18, subj:"microbiology", diff:"medium", slide:"16, 25", case:true,
+ q:"Black, fuzzy growth appears on old bread; microscopy shows spores inside a sac held up on a stalk. The spores are:",
+ o:["Conidia","Zoospores","Basidiospores","Sporangiospores","Ascospores"], a:3,
+ x:"Sporangiospores are produced inside a sac (sporangium) held up by a sporangiophore; common in Zygomycota (e.g. black bread mold).",
+ w:["Naked spores on conidiophores.","Flagellated spores of chytrids.","Sexual spores on a basidium.","","Sexual spores in an ascus."]},
+
+{id:"MAN-L18-22", lec:18, subj:"microbiology", diff:"medium", slide:"18", case:true,
+ q:"Under stressful conditions, a fungus switches to forming spores that are more resistant to environmental changes. These spores are produced by:",
+ o:["Budding","Fragmentation","Binary fission","Apical growth","Sexual reproduction"], a:4,
+ x:"Sexual reproduction involves fusion of genetic material from two parents, creating genetic variation and sexual spores more resistant to environmental changes; it occurs in response to stress.",
+ w:["Asexual (yeasts).","Asexual.","Bacterial reproduction.","Hyphal growth from the tips.",""]},
+
+/* ---------------- Lecture 19 additions ---------------- */
+{id:"MAN-L19-24", lec:19, subj:"parasitology", diff:"medium", slide:"6", case:true,
+ q:"A woman presents with vaginal discharge, and microscopy shows Trichomonas vaginalis. According to the site of infection, it is a:",
+ o:["Intestinal parasite","Blood parasite","Urogenital parasite","Tissue parasite","Liver parasite"], a:2,
+ x:"Site of infection: intestinal (Giardia, E. histolytica), blood (Plasmodium, Babesia), tissue (Toxoplasma, Trichinella), urogenital (Trichomonas vaginalis), liver (Fasciola, Echinococcus).",
+ w:["Giardia, E. histolytica.","Plasmodium, Babesia.","","Toxoplasma, Trichinella.","Fasciola, Echinococcus."]},
+
+{id:"MAN-L19-25", lec:19, subj:"parasitology", diff:"medium", slide:"5", case:true,
+ q:"A child has perianal itching due to Enterobius vermicularis, which stays in the host for most or all of its life. It is a:",
+ o:["Temporary parasite","Ectoparasite","Facultative parasite","Permanent parasite","Vector"], a:3,
+ x:"Permanent parasites stay on or in the host for most or all of their life, e.g. Enterobius.",
+ w:["Visits mainly for feeding (mosquitoes).","Lives on the external surface.","Normally free-living (Acanthamoeba).","","Transmits other parasites."]},
+
+{id:"MAN-L19-26", lec:19, subj:"parasitology", diff:"medium", slide:"5", case:true,
+ q:"A child's scalp is infested with lice living on the external surface of the body. Lice are:",
+ o:["Endoparasites","Facultative parasites","Protozoa","Helminths","Ectoparasites"], a:4,
+ x:"Ectoparasites live on the external surface of the host (lice, ticks, mites); endoparasites live inside (Ascaris, Plasmodium, Taenia).",
+ w:["Live inside the body.","Normally free-living.","Unicellular organisms.","Worms.",""]},
+
+{id:"MAN-L19-27", lec:19, subj:"parasitology", diff:"medium", slide:"6", case:true,
+ q:"Ascaris lumbricoides completes its whole life cycle in a single human host. It is described as:",
+ o:["Monoxenous","Heteroxenous","Temporary","Facultative","Ectoparasitic"], a:0,
+ x:"Monoxenous parasites require one host (Ascaris lumbricoides); heteroxenous require two or more hosts (Plasmodium).",
+ w:["","Needs two or more hosts.","It lives inside the host permanently.","It is obligate.","It lives inside."]},
+
+/* ---------------- Lecture 20 additions ---------------- */
+{id:"MAN-L20-15", lec:20, subj:"community", diff:"easy", slide:"3",
+ q:"Man is responsible for the pollution of his environment through all of the following EXCEPT:",
+ o:["Natural plant life","Industrialization","Other human activities","Urbanization","Industrial waste discharge"], a:0,
+ x:"Man pollutes his environment through urbanization, industrialization and other human activities.",
+ w:["","True.","True.","True.","True — part of industrialization."]},
+
+{id:"MAN-L20-16", lec:20, subj:"community", diff:"medium", slide:"4",
+ q:"Much of man's ill-health can be traced to adverse environmental factors such as all of the following EXCEPT:",
+ o:["Water pollution","Adequate safe water supply","Poor housing conditions","Presence of animal reservoirs and insect vectors","Soil pollution"], a:1,
+ x:"Adverse environmental factors: water pollution, soil pollution, air pollution, poor housing conditions, presence of animal reservoirs and insect vectors.",
+ w:["Adverse factor.","","Adverse factor.","Adverse factor.","Adverse factor."]},
+
+{id:"MAN-L20-17", lec:20, subj:"community", diff:"medium", slide:"13", case:true,
+ q:"A man chooses to jog beside a busy highway every morning, increasing the polluted air he breathes. In the DPSEEA framework, his behavior mainly influences:",
+ o:["Drivers","Pressures","Exposure","State","Action"], a:2,
+ x:"Factors such as human behavioral and lifestyle choices influence individual Exposure to environmental challenges.",
+ w:["Social, demographic and economic developments.","Human activities exerting pressure.","","Changes in the environment itself.","Decisions to reduce effects."]},
+
+{id:"MAN-L20-18", lec:20, subj:"community", diff:"medium", slide:"16", case:true,
+ q:"During a diarrhea outbreak from contaminated river water, mobile clinics with ORS and antibiotics are set up to treat sick patients. This action is at which DPSEEA stage?",
+ o:["Driver/Pressure","State","Exposure","Effect","None"], a:3,
+ x:"Effect-stage action: mobile medical clinics stocked with ORS and antibiotics to treat sick patients.",
+ w:["Example: regulations on agricultural waste.","Example: river restoration, wetlands.","Example: water treatment plants, filters.","","It is an Effect-stage action."]},
+
+{id:"MAN-L20-19", lec:20, subj:"community", diff:"medium", slide:"18", case:true,
+ q:"A city mandates cool (reflective) roofs and plants urban forests to lower its baseline temperature. In the heatwave example, this is an action at the:",
+ o:["Drivers only","State stage","Exposure stage","Effect stage","Driver/Pressure stage"], a:4,
+ x:"Heatwave actions: Driver/Pressure — cool roofs, urban forests, green spaces; State — weather monitoring and early heat-emergency declaration; Exposure — cooling centers, rest breaks, SMS alerts; Effect — EMS rapid-cooling training, hospital surge capacity.",
+ w:["Not the stage named.","Example: weather monitoring networks.","Example: cooling centers.","Example: EMS rapid cooling.",""]},
 
 /*__NEXT__*/
 ]
