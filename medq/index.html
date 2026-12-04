@@ -167,7 +167,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 3
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-sm:10px;--radius:14px;
   --fast:.14s;--dur:.22s;--max:.3s;--ease:cubic-bezier(.2,.8,.2,1);--ring:0 0 0 3px rgba(59,91,219,.28)}
 :root[data-theme="dark"]{--ring:0 0 0 3px rgba(124,147,255,.35)}
-html,body{overscroll-behavior-y:none}
+/* only the page (html) stops the browser's own bounce; body must NOT have overscroll-behavior,
+   otherwise the mouse wheel can't pass from body to the page and nothing scrolls */
+html{overscroll-behavior-y:none}
+body{overflow-x:clip;overscroll-behavior:auto}
+body.dragging,body.dragging *{user-select:none!important;cursor:grabbing!important}
 body{line-height:1.55;transition:background-color var(--dur),color var(--dur)}
 h1{font-size:1.6rem;line-height:1.25;margin:0 0 var(--s3);letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:1.25rem;line-height:1.3;margin:var(--s5) 0 var(--s3);text-wrap:balance}
@@ -1591,10 +1595,9 @@ document.addEventListener("keydown", e=>{
   const el = document.activeElement;
   if((e.key==="Enter"||e.key===" ") && el && el.getAttribute("role")==="button" && el.tagName!=="BUTTON"){ e.preventDefault(); el.click(); }
 });
-// rubber band past the top / bottom edge (mouse wheel, trackpad and touch)
+// rubber band past the top / bottom edge (mouse wheel, trackpad, touch and mouse drag) + drag the page with the mouse
 (function(){
-  if(REDUCED) return;
-  const els = () => [$("#app"), document.querySelector("footer")];
+  const els = () => REDUCED ? [] : [$("#app"), document.querySelector("footer")];
   const atTop = () => window.scrollY <= 0;
   const atBot = () => Math.ceil(window.scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
   const damp = d => { const h = innerHeight * 0.22; return Math.sign(d) * h * (1 - 1/(Math.abs(d)/h*0.55 + 1)); };
@@ -1626,6 +1629,47 @@ document.addEventListener("keydown", e=>{
   }, {passive:false});
   const end = () => { if(edgeY!=null){ edgeY = null; apply(0, true); } lastY = null; };
   window.addEventListener("touchend", end, {passive:true}); window.addEventListener("touchcancel", end, {passive:true});
+
+  /* ---- hold the left mouse button on empty space and drag the page (with a little momentum when you let go) ---- */
+  const isControl = t => !t.closest || t.closest("button,a,input,select,textarea,label,[onclick],[role=button],[contenteditable],.opt,.chip,.kp,header,#bar,#modal,.qtext,.part-q,.explain,.model,.stem,.myans");
+  const maxY = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  let drag = null, fling = 0;
+  const stopFling = () => { cancelAnimationFrame(fling); fling = 0; };
+  window.addEventListener("pointerdown", e=>{
+    stopFling();
+    if(e.pointerType!=="mouse" || e.button!==0 || isControl(e.target)) return;
+    drag = {y:e.clientY, sy:window.scrollY, moved:false, v:0, t:performance.now(), ly:e.clientY, over:0};
+  });
+  window.addEventListener("pointermove", e=>{
+    if(!drag) return;
+    if(!(e.buttons & 1)){ drag = null; document.body.classList.remove("dragging"); return; }
+    const dy = e.clientY - drag.y;
+    if(!drag.moved){ if(Math.abs(dy) < 5) return; drag.moved = true; document.body.classList.add("dragging"); try{ getSelection().removeAllRanges(); }catch(_){} }
+    const now = performance.now(), vy = (e.clientY - drag.ly) / Math.max(1, now - drag.t);
+    drag.v = 0.7*vy + 0.3*drag.v; drag.t = now; drag.ly = e.clientY;
+    const target = drag.sy - dy, max = maxY();
+    if(target < 0){ window.scrollTo(0, 0); drag.over = -target; apply(damp(-target)); }
+    else if(target > max){ window.scrollTo(0, max); drag.over = target - max; apply(damp(max - target)); }
+    else { if(drag.over){ drag.over = 0; apply(0); } window.scrollTo(0, target); }
+    e.preventDefault();
+  });
+  const endDrag = () => {
+    if(!drag) return; const d = drag; drag = null;
+    document.body.classList.remove("dragging");
+    if(!d.moved) return;
+    // swallow the click that follows a drag so it doesn't open whatever was under the mouse
+    const eat = ev => { ev.stopPropagation(); ev.preventDefault(); };
+    window.addEventListener("click", eat, {capture:true, once:true}); setTimeout(()=>window.removeEventListener("click", eat, true), 0);
+    if(d.over){ apply(0, true); return; }
+    let v = -d.v * 16;                       // px per frame
+    if(Math.abs(v) < 1.5 || REDUCED || performance.now() - d.t > 80) return;
+    const step = () => { v *= 0.93; const y = window.scrollY + v;
+      if(y <= 0 || y >= maxY() || Math.abs(v) < 0.4){ window.scrollTo(0, Math.min(maxY(), Math.max(0, y))); fling = 0; return; }
+      window.scrollTo(0, y); fling = requestAnimationFrame(step); };
+    fling = requestAnimationFrame(step);
+  };
+  window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
+  window.addEventListener("wheel", stopFling, {passive:true});
 })();
 
 loadBanks().then(()=>{
