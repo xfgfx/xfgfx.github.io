@@ -348,6 +348,15 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 #gate .g-btn:active{transform:scale(.97)}
 #gate .g-btn:focus-visible{outline:3px solid #9fb4ff;outline-offset:3px}
 #gate .g-btn:disabled{opacity:.6;cursor:progress}
+#gate .g-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,360px);margin:0 auto 20px;padding:4px;border-radius:14px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#gate .g-tabs button{position:relative;z-index:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:rgba(214,224,255,.7);font:600 .92rem/1 inherit;font-family:inherit;cursor:pointer;transition:color .2s}
+#gate .g-tabs button.on{color:#0b1430}
+#gate .g-tabs button:focus-visible{outline:2px solid #9fb4ff;outline-offset:2px}
+#gate .g-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(80,120,255,.35);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#gate .g-tabs.up .g-ind{transform:translateX(100%)}
+#gate #g-title,#gate #g-text{transition:opacity .14s ease,filter .14s ease}
+#gate .swap{opacity:0;filter:blur(3px)}
 #gate #g-msg{min-height:1.3em;margin-top:14px;font-size:.85rem;color:rgba(214,224,255,.8)}
 #gate #g-msg.bad{color:#ff9b9b}
 #gate.out{opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
@@ -401,7 +410,7 @@ try{ if(!(JSON.parse(localStorage.getItem("mcqseq.~sync"))||{}).uid) document.do
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.3";
+const APP_VERSION = "1.4";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -1763,6 +1772,12 @@ loadBanks().then(()=>{
 (function(){
   const FB = {apiKey:"AIzaSyBLXV-lEtlmWvN2pvujAMlPzAu9AeXDgFM", authDomain:"medq-2a10d.firebaseapp.com", projectId:"medq-2a10d",
     storageBucket:"medq-2a10d.firebasestorage.app", messagingSenderId:"78833919286", appId:"1:78833919286:web:3731306bd0179f723f7f97"};
+  // iPad / iPhone / Safari block the storage Google sign-in needs when it runs on another site (medq-2a10d.firebaseapp.com),
+  // so there the sign-in helper is served from MedQ's own site (xfgfx.github.io/__/auth/…, copied from Firebase) with a full-page redirect.
+  const UA = navigator.userAgent || "";
+  const APPLE = /iPad|iPhone|iPod/.test(UA) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1);
+  const SAFARI = APPLE || (/Safari\//.test(UA) && !/Chrome|Chromium|Edg\/|OPR|Firefox/.test(UA));
+  if(SAFARI && location.hostname === "xfgfx.github.io") FB.authDomain = "xfgfx.github.io";
   const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const SITE = "https://xfgfx.github.io/medq/";
   const WEB = /^https?:$/.test(location.protocol);
@@ -1879,8 +1894,9 @@ loadBanks().then(()=>{
         if(!(window.firebase && f==="firebase-app-compat.js") && !await loadScript(SDK + f)) { loading = null; throw new Error("offline"); }
       if(!firebase.apps.length) firebase.initializeApp(FB);
       auth = firebase.auth(); db = firebase.firestore();
-      const doneRedirect = () => { if(meta.redirect){ delete meta.redirect; saveMeta(); } };
-      auth.getRedirectResult().then(doneRedirect, e => { doneRedirect(); if(!quiet(e)) toast(errText(e)); });
+      const mode = meta.redirect;
+      const doneRedirect = r => { if(meta.redirect){ delete meta.redirect; saveMeta(); } if(r && r.user) welcome(r, mode); };
+      auth.getRedirectResult().then(doneRedirect, e => { doneRedirect(); if(!quiet(e)) showMsg(errText(e), true); });
       auth.onAuthStateChanged(onUser);
       return true;
     })();
@@ -1893,7 +1909,7 @@ loadBanks().then(()=>{
     if(!user){ if(meta.uid){ delete meta.uid; saveMeta(); } setState("off"); showGate(); return; }
     if(meta.uid !== user.uid){ meta.uid = user.uid; meta.email = user.email || ""; meta.dirty = {}; firstSnap = true; }
     meta.email = user.email || meta.email || ""; meta.name = user.displayName || meta.name || ""; saveMeta();
-    hideGate();
+    hideGate(); try{ localStorage.setItem("medq.hasAccount", "1"); }catch(e){}
     setState("connecting"); listen();
     if(VIEW.name==="home" && !$("#modal").innerHTML && BANKS.length) renderView(window.scrollY, 0);   // hide the backup reminder
   }
@@ -1973,10 +1989,11 @@ loadBanks().then(()=>{
       <div class="g-rise"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical Practice</small></div></div>
       <div class="g-earth"><svg class="g-clouds" aria-hidden="true"><filter id="g-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 1  0 0 0 2.2 -1.15"/></filter><rect width="100%" height="100%" filter="url(#g-noise)"/></svg></div>
       <div class="g-panel">
-        <h1 id="g-title">${WEB ? "Sign in to start" : "MedQ lives online now"}</h1>
-        <p>${WEB ? "Your whole progress — answers, mistakes, stars and results — is saved to your Google account and waits for you on every device you sign in on. Only you can see it."
-                 : "Open MedQ on the web to sign in. Any progress saved in this copy comes with you."}</p>
-        ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span>Continue with Google</span></button>`
+        ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
+            <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
+        <h1 id="g-title">${WEB ? "" : "MedQ lives online now"}</h1>
+        <p id="g-text">${WEB ? "" : "Open MedQ on the web to sign in. Any progress saved in this copy comes with you."}</p>
+        ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span id="g-btn-t"></span></button>`
               : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
         <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
       </div>`;
@@ -1986,6 +2003,7 @@ loadBanks().then(()=>{
       s.push(`${x.toFixed(2)}vw ${y.toFixed(2)}vh 0 ${r}px rgba(255,255,255,${a})`); } return s.join(","); };
     g.querySelector(".g-stars").style.boxShadow = sky(170, 70);
     g.querySelector(".g-twinkle").style.boxShadow = sky(40, 60);
+    if(WEB) gateMode(known() ? "in" : "up", true);
     void g.offsetWidth; g.classList.add("in");     // start the opening animation (works even in a background tab)
     setTimeout(()=>{ const b = $("#g-google"); if(b) b.focus({preventScroll:true}); }, 900);
   }
@@ -1994,18 +2012,47 @@ loadBanks().then(()=>{
     if(!g) return;
     g.classList.add("out"); setTimeout(()=>g.remove(), REDUCED ? 0 : 650);
   }
+  /* Sign in  = an account made before (on any device).  Create account = first time.  Both are one tap with Google;
+     Google tells us whether the account is new, so picking the "wrong" tab still works. */
+  const KNOWN = "medq.hasAccount";                 // this device has seen a MedQ account before (kept after sign-out)
+  const known = () => { try{ return !!localStorage.getItem(KNOWN); }catch(e){ return false; } };
+  let gMode = "in";
+  function gateMode(m, instant){
+    gMode = m === "up" ? "up" : "in";
+    const g = $("#gate"); if(!g) return;
+    const T = gMode === "in"
+      ? {h:"Welcome back", p:"Sign in with the Google account you used before — your progress is waiting for you, right where you left it.", b:"Sign in with Google"}
+      : {h:"Create your account", p:"One tap with Google, no password to remember. Your progress is saved to your account and follows you to every device. Only you can see it.", b:"Create account with Google"};
+    const set = () => { $("#g-title").textContent = T.h; $("#g-text").textContent = T.p; $("#g-btn-t").textContent = T.b; };
+    for(const x of ["in","up"]){ const t = $("#g-tab-"+x); t.setAttribute("aria-selected", String(x===gMode)); t.classList.toggle("on", x===gMode); }
+    g.querySelector(".g-tabs").classList.toggle("up", gMode==="up");
+    if(!instant) showMsg("");
+    if(instant || REDUCED) return set();
+    const box = [$("#g-title"), $("#g-text")]; box.forEach(e=>e.classList.add("swap"));
+    setTimeout(()=>{ set(); box.forEach(e=>e.classList.remove("swap")); }, 140);
+  }
+  function welcome(r, mode){
+    try{ localStorage.setItem(KNOWN, "1"); }catch(e){}
+    const isNew = !!(r && r.additionalUserInfo && r.additionalUserInfo.isNewUser);
+    const first = ((r && r.user && r.user.displayName) || "").split(" ")[0];
+    setTimeout(()=>toast(isNew ? "Welcome to MedQ" + (first ? ", " + first : "") + " — your account is ready"
+      : mode === "up" ? "You already have an account — you're signed in" : "Welcome back" + (first ? ", " + first : "")), 500);
+  }
   async function google(){
     showMsg("");
     const b = $("#g-google"); if(b) b.disabled = true;
     try{
       if(!await start()) return showMsg(errText({message:"offline"}), true);
       const prov = new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
-      try{ await auth.signInWithPopup(prov); }
+      const redirect = async () => { meta.redirect = gMode; saveMeta(); showMsg("Opening Google…"); await auth.signInWithRedirect(prov); };
+      if(APPLE) return await redirect();         // iPad / iPhone (also the home-screen app): stay in the same window
+      try{ welcome(await auth.signInWithPopup(prov), gMode); }
       catch(e){
-        if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code||"")){ try{ meta.redirect = 1; saveMeta(); showMsg("Opening Google…"); await auth.signInWithRedirect(prov); return; }catch(e2){ e = e2; } }
+        if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code||"")){ try{ return await redirect(); }catch(e2){ e = e2; } }
         if(!quiet(e)) showMsg(errText(e), true);
       }
-    } finally { if(b) b.disabled = false; }
+    } catch(e){ showMsg(errText(e), true); }
+    finally { if(b) b.disabled = false; }
   }
   async function signOut(){
     if(Object.keys(meta.dirty).length){
@@ -2073,7 +2120,7 @@ loadBanks().then(()=>{
     toast(changed.length ? "Progress from your desktop copy was added here" : "Nothing new to add — this app already has that progress");
   }
 
-  window.SYNC = {google, signOut, syncNow, moveToWeb, signedIn: () => !!(user || meta.uid), _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
+  window.SYNC = {google, gateMode, signOut, syncNow, moveToWeb, signedIn: () => !!(user || meta.uid), _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
   if(WEB){
     takeMoved();
     if(meta.uid || meta.redirect) start(); // signed in before on this device (or coming back from Google): reconnect quietly
