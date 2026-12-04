@@ -283,6 +283,18 @@ header.top .navbtns{padding-right:6px;margin-right:6px;border-right:1px solid va
 header.top{transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),box-shadow var(--dur);will-change:transform}
 header.top.scrolled{box-shadow:0 4px 16px rgba(16,24,40,.06)}
 header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
+/* account & sync */
+#acctBtn{position:relative}
+#acctBtn .dot{position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg);transition:background-color var(--dur)}
+#acctBtn .dot.busy{background:var(--warn)} #acctBtn .dot.err{background:var(--bad)}
+.acct-or{display:flex;align-items:center;gap:var(--s3);margin:var(--s4) 0 0;color:var(--muted);font-size:.85em}
+.acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acct-status{display:flex;align-items:center;gap:8px;margin-top:6px}
+.acct-status i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.acct-status i.busy{background:var(--warn)} .acct-status i.err{background:var(--bad)}
+#ac-msg:empty{display:none} #ac-msg{margin-top:10px}
+.btn.google{display:inline-flex;align-items:center;gap:10px;justify-content:center}
+@media (max-width:420px){ header.top .in{gap:2px} header.top .icon-btn{min-width:40px} }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -318,6 +330,7 @@ header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events
   <button class="icon-btn" title="Backup / Import / Export" aria-label="Backup, import and export" onclick="go('data')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button>
   <button class="icon-btn" title="Settings" aria-label="Settings" onclick="go('settings')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <button class="icon-btn" title="Light / dark" aria-label="Light / dark" onclick="toggleTheme()" id="themeBtn"></button>
+  <button class="icon-btn" title="Account &amp; sync" aria-label="Account and sync" onclick="openAccount()" id="acctBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i class="dot" hidden></i></button>
 </div></header>
 <main class="wrap" id="app"></main>
 <div id="bar"></div>
@@ -329,7 +342,7 @@ header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.1";
+const APP_VERSION = "1.2";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -607,7 +620,7 @@ function reminderBanner(){
   const firstUse = LS.get("firstUse", null) || (LS.set("firstUse", Date.now()), Date.now());
   const days = (Date.now() - (last || firstUse)) / 864e5;
   const snooze = LS.get("snoozeUntil", 0);
-  if(days < 7 || Date.now() < snooze) return "";
+  if(days < 7 || Date.now() < snooze || (window.SYNC && SYNC.signedIn())) return "";   // signed in = already saved in the cloud
   return `<div class="banner warn"><b>&#x1F4BE; Weekly backup:</b> <span style="flex:1">Export your progress so you never lose it${last?" (last export "+Math.floor(days)+" days ago)":""}.</span>
     <button class="btn sm pri" onclick="exportProgress()">Export now</button><button class="btn sm ghost" onclick="LS.set('snoozeUntil',Date.now()+3*864e5);go('home')">Later</button></div>`;
 }
@@ -1677,6 +1690,341 @@ loadBanks().then(()=>{
   if(st && st.medq){ NAV.i = st.i; VIEW = Object.assign({name:st.name}, st.params||{}); renderView(st.scroll||0, 0); }
   else { NAV.i = 0; setNavMax(0); VIEW = {name:"home"}; try{ history.replaceState(navEntry(0), ""); }catch(e){} renderView(0, 0); }
 });
+</script>
+<script>
+"use strict";
+/* ============================== ACCOUNT & SYNC (Firebase) ==============================
+   Signing in keeps the WHOLE progress of the app in the person's own private space in the cloud:
+   Firestore  users/{uid}/keys/{key}  — one document per saved item (prog.MAN, eprog.MAN, settings, edits.MAN, …)
+     {v: the saved JSON text, t: time of the last change, b: time of the last reset, d: true if deleted}
+   The database rules allow ONLY the signed-in owner (request.auth.uid == uid) to read or write it.
+   Merging: answers/stars/flags (prog.* / eprog.*) merge question by question — the newest change wins —
+   and results history is combined; everything else: the newest change wins.
+   Nothing is loaded from Google unless the person has signed in on this device. */
+(function(){
+  const FB = {apiKey:"AIzaSyBLXV-lEtlmWvN2pvujAMlPzAu9AeXDgFM", authDomain:"medq-2a10d.firebaseapp.com", projectId:"medq-2a10d",
+    storageBucket:"medq-2a10d.firebasestorage.app", messagingSenderId:"78833919286", appId:"1:78833919286:web:3731306bd0179f723f7f97"};
+  const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const SITE = "https://xfgfx.github.io/medq/";
+  const WEB = /^https?:$/.test(location.protocol);
+  const META_KEY = P + "~sync";
+  // kept on this device only: sync bookkeeping, the running session, the last results screen, backup reminders
+  const LOCAL_ONLY = /^(~|session$|esession$|lastResult$|elastResult$|lastExport$|snoozeUntil$)/;
+  const syncable = k => !LOCAL_ONLY.test(k);
+  const isProg = k => /^e?prog\./.test(k);
+  const raw = k => { try{ return localStorage.getItem(P+k); }catch(e){ return null; } };
+  const putRaw = (k, s) => { try{ if(s==null) localStorage.removeItem(P+k); else localStorage.setItem(P+k, s); return true; }catch(e){ return false; } };
+
+  let meta = {}; try{ meta = JSON.parse(localStorage.getItem(META_KEY)) || {}; }catch(e){}
+  meta.mt = meta.mt || {}; meta.b = meta.b || {}; meta.dirty = meta.dirty || {};
+  const saveMeta = () => { try{ localStorage.setItem(META_KEY, JSON.stringify(meta)); }catch(e){} };
+
+  /* ---------- notice every change the app saves ---------- */
+  const sig = e => { if(!e) return ""; const c = Object.assign({}, e); delete c.u; return JSON.stringify(c); };
+  function stamp(k, v){   // give every changed question a change time "u" so devices can merge question by question
+    if(!v || !v.q) return;
+    let old = null; try{ old = JSON.parse(raw(k)); }catch(e){}
+    const oq = (old && old.q) || {}, now = Date.now();
+    for(const id in v.q){ const e = v.q[id]; if(e && typeof e==="object" && sig(e) !== sig(oq[id])) e.u = now; }
+  }
+  function touch(k){ meta.mt[k] = Date.now(); meta.dirty[k] = 1; saveMeta(); schedulePush(); }
+  const _set = LS.set, _del = LS.del;
+  LS.set = function(k, v){
+    if(syncable(k) && isProg(k)) stamp(k, v);
+    const ok = _set.call(LS, k, v);
+    if(ok && syncable(k)) touch(k);
+    return ok;
+  };
+  LS.del = function(k){
+    const had = raw(k) != null; _del.call(LS, k);
+    if(had && syncable(k)){ meta.b[k] = Date.now(); touch(k); }   // a reset: older answers from other devices must not come back
+  };
+
+  /* ---------- merging ---------- */
+  const when = e => e ? (e.u || e.t || 0) : -1;
+  function mergeProg(L, R, B){
+    if(!L && !R) return null;
+    const out = {q:{}, hist:[]};
+    for(const o of [L, R]) if(o) for(const f in o) if(f!=="q" && f!=="hist"){
+      if(typeof o[f]==="number") out[f] = Math.max(out[f]||0, o[f]); else if(out[f]===undefined) out[f] = o[f]; }
+    const lq = (L && L.q) || {}, rq = (R && R.q) || {};
+    for(const id of [...new Set(Object.keys(lq).concat(Object.keys(rq)))].sort()){
+      const a = lq[id], b = rq[id], w = !a ? b : !b ? a : (when(b) > when(a) ? b : a);
+      if(w && when(w) >= B) out.q[id] = w;
+    }
+    const seen = new Map();
+    for(const o of [L, R]) if(o) for(const h of (o.hist||[])) if(h && (h.date||0) >= B && !seen.has(h.date)) seen.set(h.date, h);
+    out.hist = [...seen.values()].sort((a,b)=>b.date-a.date).slice(0, 50);
+    return out;
+  }
+  const parse = s => { try{ return s==null ? null : JSON.parse(s); }catch(e){ return null; } };
+  // apply one document from the cloud; returns true when this device's data changed
+  function applyRemote(k, d){
+    if(!syncable(k) || !d) return false;
+    const lt = meta.mt[k] || 0, lraw = raw(k), rt = d.t || 0;
+    if(isProg(k)){
+      const B = Math.max(meta.b[k]||0, d.b||0); meta.b[k] = B;
+      const R = d.d ? null : parse(d.v), L = parse(lraw);
+      const M = mergeProg(L, R, B), ms = M ? JSON.stringify(M) : null;
+      const lc = L ? JSON.stringify(mergeProg(L, null, B)) : null, rc = R ? JSON.stringify(mergeProg(R, null, B)) : null;
+      let changed = false;
+      if(ms !== lc || (ms===null) !== (lraw===null)){ if(putRaw(k, ms)) changed = true; }
+      meta.mt[k] = Math.max(lt, rt);
+      if(ms !== rc){ meta.dirty[k] = 1; meta.mt[k] = Math.max(Date.now(), meta.mt[k]); }   // the cloud is missing something from here
+      else if(rt >= lt) delete meta.dirty[k];
+      return changed;
+    }
+    if(rt > lt){
+      const nv = d.d ? null : d.v, changed = nv !== lraw;
+      if(changed) putRaw(k, nv);
+      meta.mt[k] = rt; meta.b[k] = Math.max(meta.b[k]||0, d.b||0); delete meta.dirty[k];
+      return changed;
+    }
+    if(lt > rt) meta.dirty[k] = 1;
+    return false;
+  }
+
+  /* ---------- after data arrives from another device: reload what the app keeps in memory ---------- */
+  function refresh(keys){
+    if(!keys.length) return;
+    for(const k of keys){ if(k.startsWith("prog.")) delete PROG[k.slice(5)]; else if(k.startsWith("eprog.")) delete EPROG[k.slice(6)]; }
+    if(keys.includes("settings")){ S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {})); applySettings(); }
+    if(keys.some(k=>/^(edits\.|imported)/.test(k)) && typeof buildBanks==="function" && BANKS.length){ buildBanks(); buildEBanks(); }
+    if(!BANKS.length) return;                                     // first screen not drawn yet: it will use the new data
+    const busy = VIEW.name==="quiz" || VIEW.name==="equiz" || $("#modal").innerHTML || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+    if(!busy) renderView(window.scrollY, 0);
+  }
+
+  /* ---------- Firebase ---------- */
+  let auth = null, db = null, user = null, unsub = null, pushT = null, pushing = false, firstSnap = true, loading = null;
+  const st = {state: meta.uid ? "connecting" : "off", msg:"", last: meta.last || 0};
+  function setState(s, msg){ st.state = s; st.msg = msg || ""; paintDot(); if($("#acctModal")) paintAccount(); }
+  function paintDot(){
+    const dot = document.querySelector("#acctBtn .dot"); if(!dot) return;
+    dot.hidden = !user; dot.className = "dot" + (st.state==="error" ? " err" : (st.state==="saving" || st.state==="connecting" || st.state==="offline") ? " busy" : "");
+    const b = $("#acctBtn"); if(b) b.title = user ? "Account & sync — " + label() : "Account & sync";
+  }
+  function label(){
+    if(st.state==="error") return st.msg || "Sync problem";
+    if(!navigator.onLine || st.state==="offline") return "Offline — your changes are kept and will sync when you're back online";
+    if(st.state==="connecting") return "Connecting…";
+    if(Object.keys(meta.dirty).length || st.state==="saving") return "Saving your latest changes…";
+    return "Synced" + (st.last ? " · " + ago(st.last) : "");
+  }
+  function ago(t){ const s = (Date.now()-t)/1000; return s < 45 ? "just now" : s < 3600 ? Math.round(s/60)+" min ago" : s < 86400 ? Math.round(s/3600)+" h ago" : new Date(t).toLocaleDateString(); }
+
+  function load(){
+    if(loading) return loading;
+    loading = (async () => {
+      for(const f of ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"])
+        if(!(window.firebase && f==="firebase-app-compat.js") && !await loadScript(SDK + f)) { loading = null; throw new Error("offline"); }
+      if(!firebase.apps.length) firebase.initializeApp(FB);
+      auth = firebase.auth(); db = firebase.firestore();
+      const doneRedirect = () => { if(meta.redirect){ delete meta.redirect; saveMeta(); } };
+      auth.getRedirectResult().then(doneRedirect, e => { doneRedirect(); if(!quiet(e)) toast(errText(e)); });
+      auth.onAuthStateChanged(onUser);
+      return true;
+    })();
+    return loading;
+  }
+  function col(){ return db.collection("users").doc(user.uid).collection("keys"); }
+  function onUser(u){
+    if(unsub){ unsub(); unsub = null; }
+    user = u || null; if(meta.redirect){ delete meta.redirect; saveMeta(); }
+    if(!user){ if(meta.uid){ delete meta.uid; saveMeta(); } setState("off"); return; }
+    if(meta.uid !== user.uid){ meta.uid = user.uid; meta.email = user.email || ""; meta.dirty = {}; firstSnap = true; }
+    meta.email = user.email || meta.email || ""; saveMeta();
+    setState("connecting"); listen();
+    if(VIEW.name==="home" && !$("#modal").innerHTML && BANKS.length) renderView(window.scrollY, 0);   // hide the backup reminder
+  }
+  function listen(){
+    firstSnap = true;
+    unsub = col().onSnapshot(snap => {
+      const changed = [], seen = new Set();
+      for(const ch of snap.docChanges()){
+        seen.add(ch.doc.id);
+        if(ch.doc.metadata.hasPendingWrites) continue;          // our own write coming back
+        if(ch.type==="removed") continue;
+        if(applyRemote(ch.doc.id, ch.doc.data())) changed.push(ch.doc.id);
+      }
+      if(firstSnap){                                             // first time: send up whatever the cloud doesn't have yet
+        firstSnap = false;
+        const all = new Set(snap.docs.map(d=>d.id));
+        for(const k of LS.keys()) if(syncable(k) && !all.has(k)){ meta.dirty[k] = 1; if(!meta.mt[k]) meta.mt[k] = Date.now(); }
+      }
+      st.last = meta.last = Date.now(); saveMeta();
+      refresh(changed);
+      if(changed.length && !snap.metadata.fromCache) toast("Progress updated from your other device");
+      setState(Object.keys(meta.dirty).length ? "saving" : "ok");
+      if(Object.keys(meta.dirty).length) push();
+    }, e => { unsub = null; setState("error", errText(e)); });
+  }
+  function schedulePush(){ if(!user) return; clearTimeout(pushT); pushT = setTimeout(push, 2500); if(st.state==="ok") setState("saving"); }
+  async function push(){
+    if(!user || !db) return;
+    if(pushing){ schedulePush(); return; }
+    const ks = Object.keys(meta.dirty); if(!ks.length){ setState(unsub ? "ok" : st.state); return; }
+    pushing = true; setState("saving");
+    const sent = {};
+    try{
+      let batch = db.batch(), n = 0; const commits = [];
+      for(const k of ks){
+        const v = raw(k), t = meta.mt[k] || Date.now(); sent[k] = t;
+        if(v && v.length > 900000){ delete meta.dirty[k]; continue; }   // over Firestore's 1 MB limit (should never happen)
+        batch.set(col().doc(k), v==null ? {d:true, v:null, t, b:meta.b[k]||0} : {d:false, v, t, b:meta.b[k]||0});
+        if(++n === 400){ commits.push(batch.commit()); batch = db.batch(); n = 0; }
+      }
+      if(n) commits.push(batch.commit());
+      await Promise.all(commits);
+      for(const k in sent) if(meta.mt[k] === sent[k] || !meta.mt[k]) delete meta.dirty[k];
+      st.last = meta.last = Date.now(); saveMeta();
+      setState(Object.keys(meta.dirty).length ? "saving" : "ok");
+    }catch(e){ setState("error", errText(e)); }
+    finally{ pushing = false; if(Object.keys(meta.dirty).length && st.state!=="error") schedulePush(); }
+  }
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden" && user){ clearTimeout(pushT); push(); } });
+  window.addEventListener("online", ()=>{ if(meta.uid && !auth) start(); else if(user){ if(!unsub) listen(); push(); } else paintDot(); });
+  window.addEventListener("offline", ()=>{ if(user) setState("offline"); });
+
+  function errText(e){
+    const c = (e && e.code) || "", m = (e && e.message) || "";
+    if(/configuration-not-found|operation-not-allowed/.test(c) || /CONFIGURATION_NOT_FOUND/.test(m)) return "This sign-in method isn't switched on yet in Firebase (Authentication → Sign-in method).";
+    if(/unauthorized-domain/.test(c)) return "This website address isn't allowed yet (Firebase → Authentication → Settings → Authorized domains).";
+    if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "Wrong email or password.";
+    if(/email-already-in-use/.test(c)) return "An account with this email already exists — use Sign in.";
+    if(/weak-password/.test(c)) return "The password must be at least 6 characters.";
+    if(/invalid-email|missing-email/.test(c)) return "Please enter a valid email address.";
+    if(/missing-password/.test(c)) return "Please enter your password.";
+    if(/network-request-failed|unavailable/.test(c) || m==="offline") return "No internet connection — try again when you're online.";
+    if(/too-many-requests/.test(c)) return "Too many tries. Wait a few minutes and try again.";
+    if(/permission-denied/.test(c)) return "The cloud database refused access (its security rules aren't set yet).";
+    if(/not-found/.test(c)) return "The cloud database hasn't been created yet.";
+    return "Something went wrong" + (c ? " (" + c + ")" : "") + ".";
+  }
+
+  /* ---------- account window ---------- */
+  function showMsg(text, bad){ const m = $("#ac-msg"); if(m){ m.textContent = text || ""; m.style.color = bad ? "var(--bad)" : "var(--ok)"; } else if(text) toast(text); }
+  const quiet = e => /popup-closed-by-user|cancelled-popup-request|user-cancelled/.test((e && e.code)||"");
+  async function start(){ try{ await load(); return true; }catch(e){ setState("offline"); return false; } }
+  async function google(){
+    showMsg("");
+    if(!await start()) return showMsg(errText({message:"offline"}), true);
+    const prov = new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
+    try{ await auth.signInWithPopup(prov); }
+    catch(e){
+      if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code||"")){ try{ meta.redirect = 1; saveMeta(); await auth.signInWithRedirect(prov); return; }catch(e2){ e = e2; } }
+      if(!quiet(e)) showMsg(errText(e), true);
+    }
+  }
+  async function email(mode){
+    const em = ($("#ac-em")||{}).value||"", pw = ($("#ac-pw")||{}).value||"";
+    showMsg("");
+    if(!await start()) return showMsg(errText({message:"offline"}), true);
+    try{
+      if(mode==="up") await auth.createUserWithEmailAndPassword(em.trim(), pw);
+      else await auth.signInWithEmailAndPassword(em.trim(), pw);
+    }catch(e){ showMsg(errText(e), true); }
+  }
+  async function resetPw(){
+    const em = (($("#ac-em")||{}).value||"").trim();
+    if(!em) return showMsg("Type your email above first, then tap “Forgot password?” again.", true);
+    if(!await start()) return showMsg(errText({message:"offline"}), true);
+    try{ await auth.sendPasswordResetEmail(em); showMsg("A password-reset link was sent to " + em + " (check spam too)."); }
+    catch(e){ showMsg(errText(e), true); }
+  }
+  async function signOut(removeHere){
+    if(Object.keys(meta.dirty).length){
+      await push();
+      if(Object.keys(meta.dirty).length && !confirm("Some of your latest changes haven't reached the cloud yet (no internet?). Sign out anyway? They would be lost" + (removeHere ? "." : " from your account (they stay on this device)."))) return;
+    }
+    if(removeHere && !confirm("Sign out and remove your progress from THIS device?\n\nIt stays safe in your account and comes back when you sign in again.")) return;
+    try{ if(unsub){ unsub(); unsub = null; } await auth.signOut(); }catch(e){}
+    if(removeHere){
+      for(const k of LS.keys()) if(k !== "~sync") putRaw(k, null);
+      for(const k in PROG) delete PROG[k]; for(const k in EPROG) delete EPROG[k];
+      S = Object.assign({}, DEFAULT_SETTINGS); applySettings(); buildBanks(); buildEBanks();
+    }
+    meta = {mt:{}, b:{}, dirty:{}}; saveMeta(); user = null; setState("off");
+    closeModal(); go("home"); toast(removeHere ? "Signed out — progress removed from this device" : "Signed out");
+  }
+  function syncNow(){ if(!user) return; if(!unsub) listen(); push(); toast("Syncing…"); }
+
+  function paintAccount(){
+    const box = $("#acctBody"); if(!box) return;
+    if(!WEB){
+      box.innerHTML = `<p>Sign-in works in the <b>MedQ website app</b> (this copy is a file saved on the computer, which Google doesn't allow for sign-in).</p>
+        <p class="muted small">Open <b>${SITE}</b>, sign in there, and install it as an app (Edge: <b>⋯ → Apps → Install this site as an app</b>; phone: <b>Share → Add to Home Screen</b>). It works offline too.</p>
+        <label class="f">Have progress in this copy?</label>
+        <p class="muted small" style="margin-top:0">Bring it along: this opens the website with everything from this copy and adds it there (merged, nothing is lost).</p>
+        <div class="row"><button class="btn pri" onclick="SYNC.moveToWeb()">Open the website with my progress</button><button class="btn" onclick="window.open('${SITE}','_blank')">Just open the website</button></div>`;
+      return;
+    }
+    if(!user){
+      box.innerHTML = `<p>Sign in to keep your <b>whole progress</b> — answers, mistakes, stars, flags, results, your question edits and settings — the same on your laptop, phone and iPad. Start on one, carry on from the same spot on another.</p>
+        <p class="muted small">Private: your progress is saved under your account only. Other people can't see it, and it appears only on the devices where you sign in. Without signing in, everything stays on this device as before.</p>
+        <div class="row" style="margin-top:14px"><button class="btn pri google" onclick="SYNC.google()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.9v2.4h3A9 9 0 0 0 21 12.2Z"/><path d="M12 21a8.9 8.9 0 0 0 6.2-2.3l-3-2.4a5.6 5.6 0 0 1-8.4-2.9H3.7v2.5A9 9 0 0 0 12 21Z"/><path d="M6.8 13.4a5.4 5.4 0 0 1 0-3.5V7.4H3.7a9 9 0 0 0 0 8.1Z"/><path d="M12 6.6c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9 9 0 0 0 3.7 7.4l3.1 2.5A5.4 5.4 0 0 1 12 6.6Z"/></svg>Continue with Google</button></div>
+        <div class="acct-or">or with email</div>
+        <div class="field"><label class="f sub" for="ac-em">Email</label><input id="ac-em" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field"><label class="f sub" for="ac-pw">Password <span class="muted">(6+ characters)</span></label><input id="ac-pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')SYNC.email('in')"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" onclick="SYNC.email('in')">Sign in</button><button class="btn" onclick="SYNC.email('up')">Create account</button><span class="sp" style="flex:1"></span><button class="btn sm ghost" onclick="SYNC.resetPw()">Forgot password?</button></div>
+        <div id="ac-msg" class="small"></div>`;
+      return;
+    }
+    const cls = st.state==="error" ? "err" : (st.state==="ok" && !Object.keys(meta.dirty).length && navigator.onLine) ? "" : "busy";
+    box.innerHTML = `<label class="f" style="margin-top:0">Signed in as</label><div style="font-weight:600;word-break:break-all">${esc(user.email || meta.email || "your account")}</div>
+      <div class="acct-status small"><i class="${cls}"></i><span>${esc(label())}</span></div>
+      <p class="muted small">Everything you do here is saved to your account and shows up on every device where you sign in with it. Only you can see it.</p>
+      <div class="row"><button class="btn" onclick="SYNC.syncNow()">Sync now</button></div>
+      <div class="row" style="margin-top:22px;padding-top:14px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Sign out</span>
+        <button class="btn danger" onclick="SYNC.signOut(false)">Sign out</button><span class="vsep"></span><button class="btn danger" onclick="SYNC.signOut(true)">Sign out &amp; remove from this device</button></div>
+      <div id="ac-msg" class="small"></div>`;
+  }
+  window.openAccount = function(){
+    $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card" id="acctModal" style="max-width:520px">
+      <div class="row"><h2 style="margin:0;flex:1">Account &amp; sync</h2><button class="icon-btn" aria-label="Close" onclick="closeModal()">&#x2715;</button></div>
+      <div id="acctBody"></div>
+      <div class="mfoot"><button class="btn" onclick="closeModal()">Close</button><span class="sp"></span></div></div></div>`;
+    paintAccount();
+    if(user && navigator.onLine && !unsub) listen();
+  };
+
+  /* ---------- moving progress from the desktop file copy to the website ---------- */
+  const b64u = bytes => { let s = ""; for(let i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+  const unb64u = str => { const s = atob(str.replace(/-/g,"+").replace(/_/g,"/")); const a = new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a; };
+  async function gz(text, inflate){
+    const cs = inflate ? new DecompressionStream("gzip") : new CompressionStream("gzip");
+    const data = inflate ? text : new TextEncoder().encode(text);
+    const buf = await new Response(new Blob([data]).stream().pipeThrough(cs)).arrayBuffer();
+    return inflate ? new TextDecoder().decode(buf) : new Uint8Array(buf);
+  }
+  async function moveToWeb(){
+    const data = {}; for(const k of LS.keys()) if(syncable(k)) data[k] = raw(k);
+    if(!Object.keys(data).length) return window.open(SITE, "_blank");
+    try{ window.open(SITE + "#medq-move=" + b64u(await gz(JSON.stringify(data))), "_blank"); toast("Opened the website with your progress"); }
+    catch(e){ alert("This browser can't hand the progress over directly. Use Backup → Export progress here, then Import progress on the website."); }
+  }
+  async function takeMoved(){
+    const m = /#medq-move=([\w-]+)/.exec(location.hash); if(!m) return;
+    try{ history.replaceState(history.state, "", location.pathname + location.search); }catch(e){}
+    let data; try{ data = JSON.parse(await gz(unb64u(m[1]), true)); }catch(e){ return toast("Could not read the progress that was handed over"); }
+    const changed = [];
+    for(const k in data){
+      if(!syncable(k) || data[k]==null) continue;
+      const cur = raw(k);
+      if(isProg(k)){ const M = mergeProg(parse(cur), parse(data[k]), meta.b[k]||0), s = JSON.stringify(M); if(s !== cur){ LS.set(k, M); changed.push(k); } }
+      else if(cur==null){ LS.set(k, parse(data[k])); changed.push(k); }
+    }
+    refresh(changed);
+    toast(changed.length ? "Progress from your desktop copy was added here" : "Nothing new to add — this app already has that progress");
+  }
+
+  window.SYNC = {google, email, resetPw, signOut, syncNow, moveToWeb, signedIn: () => !!user, _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
+  if(WEB){
+    takeMoved();
+    if(meta.uid || meta.redirect) start(); // signed in before on this device (or coming back from Google): reconnect quietly
+  }
+  paintDot();
+})();
 </script>
 <script>
 (function(){
