@@ -1,6 +1,6 @@
 /* MedQ offline support: always get the newest version from the internet first (so new questions and
    design changes show up straight away on phones and installed apps), and fall back to the saved copy when offline. */
-const CACHE = "medq-202612041420";
+const CACHE = "medq-202612041424";
 const CORE = ["./", "index.html", "logo.svg", "icon.svg", "manifest.webmanifest",
   "banks/index.js", "banks/essays-MAN.js", "banks/past-MAN.js", "banks/questions-MAN.js"];
 

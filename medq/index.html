@@ -364,7 +364,13 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 @media (prefers-reduced-motion:reduce){ #gate *,#gate{transition:none!important;animation:none!important} }
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
-document.documentElement.classList.add("gated");   /* the space intro covers the app from the first frame */</script>
+/* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
+   sessionStorage lives as long as this app window/tab: coming back from the background or an auto-update reload keeps it,
+   closing the app and opening it again clears it, so the intro plays once per launch. */
+(function(){ var fresh = true, signed = false;
+  try{ fresh = !sessionStorage.getItem("medq.launched"); }catch(e){}
+  try{ signed = !!(JSON.parse(localStorage.getItem("mcqseq.~sync"))||{}).uid; }catch(e){}
+  if(fresh || !signed) document.documentElement.classList.add("gated"); })();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#3b5bdb">
@@ -411,7 +417,7 @@ document.documentElement.classList.add("gated");   /* the space intro covers the
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.6";
+const APP_VERSION = "1.7";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -2139,7 +2145,10 @@ loadBanks().then(()=>{
     takeMoved();
     if(meta.uid || meta.redirect) start(); // signed in before on this device (or coming back from Google): reconnect quietly
   }
-  showGate(true);                         // every start: space intro, then the app (signed in) or Sign in / Create account
+  { let fresh = true; try{ fresh = !sessionStorage.getItem("medq.launched"); sessionStorage.setItem("medq.launched", "1"); }catch(e){}
+    if(fresh) showGate(true);               // a fresh launch: space intro, then the app (signed in) or Sign in / Create account
+    else if(!meta.uid) showGate(false);     // same session (back from the background / reload): no intro; sign-in only if needed
+  }
   paintDot();
 })();
 </script>
