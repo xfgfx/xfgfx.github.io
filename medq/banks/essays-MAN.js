@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.7", updated: "2026-12-17",
+version: "2.8", updated: "2026-12-17",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -1684,6 +1684,87 @@ questions: [
         ["Sudan IV / Oil Red O stain fat orange-red",1]]},
   {q:"Name the protein accumulation seen in hepatocytes in chronic alcohol abuse.",
    key:[["Mallory bodies (alcoholic hyaline): aggregated intermediate filaments in hepatocytes",1]]}]},
+
+/* ================= Week 7 ================= */
+
+/* ---------------- Lecture 50: Regulation of body temperature ---------------- */
+{id:"MAN-E50-01", lec:50, subj:"physiology", diff:"medium", slide:"7–11",
+ q:"Mention the sources of heat gain and describe the routes of heat loss from the body.",
+ key:[["Heat gain: BMR, specific dynamic action of food (proteins), muscular activity, thyroxine, sympathetic stimulation",1],
+      ["Skin 85%, lungs 14% (evaporation, warming expired air), urine and feces 1%",1],
+      ["Radiation: no contact, surroundings colder; 60%. Conduction: contact; 4%",1],
+      ["Convection: air currents; 15%",1],
+      ["Evaporation: 1 g water = 0.58 Kcal; sweat + insensible loss 600-700 mL/day; ~20%; necessary at very high air temperature",1]]},
+
+{id:"MAN-E50-02", lec:50, subj:"physiology", diff:"medium", slide:"13–15",
+ q:"Explain the role of the hypothalamus in thermoregulation.",
+ key:[["Hypothalamus is the body's thermostat; set-point 37 ºC",1],
+      ["Anterior hypothalamic-preoptic area: many heat-sensitive neurons and one third as many cold-sensitive neurons (sensors)",1],
+      ["Heat-sensitive neurons fire more when temperature rises; cold-sensitive when it falls",1],
+      ["Posterior hypothalamus (bilaterally at mammillary bodies) receives peripheral and anterior signals",1],
+      ["Integrates them to control heat producing and heat conserving reactions",1]]},
+
+{id:"MAN-E50-03", lec:50, subj:"physiology", diff:"medium", slide:"16–17",
+ q:"Describe the body mechanisms on exposure to hot weather.",
+ key:[["Skin vasodilatation: ↑ skin blood flow and temperature, ↑ gradient → ↑ heat loss by conduction, convection, radiation (about 8 folds)",1],
+      ["Sweating: center anterior hypothalamus → spinal cord → sympathetic cholinergic fibers",1],
+      ["Sweat is a diluted salt solution; evaporation depends on relative humidity (little on hot humid days)",1],
+      ["Decreased heat production: strong inhibition of heat producing mechanisms",1]]},
+
+{id:"MAN-E50-04", lec:50, subj:"physiology", diff:"medium", slide:"18–22",
+ q:"Describe the body mechanisms on exposure to cold weather.",
+ key:[["Skin vasoconstriction: ↓ skin blood flow and temperature, ↓ gradient → ↓ heat loss",1],
+      ["Pilo erection (sympathetic, erector pili); not important in humans",1],
+      ["Shivering: posterior hypothalamus primary motor center facilitates anterior horn cells; heat 2-5 times normal",1],
+      ["Catecholamines: immediate ↑ metabolism; thyroxine via TRH → TSH (several weeks)",1],
+      ["Glucocorticoids via CRH → ACTH: utilization of proteins and fat",1]]},
+
+{id:"MAN-E50-C1", lec:50, subj:"physiology", diff:"medium", slide:"4–5, 23", case:true,
+ q:"A mother measures her child's oral temperature at 38.5 ºC in the evening. Give the normal body temperature and its normal variations, define fever and list its causes.",
+ key:[["Normal oral temperature in young adults in the morning 37 ºC (98.6 ºF), range 36.3–37.1 ºC",1],
+      ["Circadian fluctuation 0.5–0.7 ºC: lowest about 6:00 AM, highest in the evenings; lowest in sleep, rises with activity; rise at ovulation in women",1],
+      ["Fever: elevation of core temperature when the hypothalamic set point is raised above 37 ºC",1],
+      ["Causes: bacterial diseases, brain injury, malignant tumors, sustained exercise",1]]},
+
+/* ---------------- Lecture 51: Mechanism of cell injury ---------------- */
+{id:"MAN-E51-01", lec:51, subj:"pathology", diff:"easy", slide:"4",
+ q:"Enumerate the causes of cell injury with examples.",
+ key:[["Hypoxia and ischemia: most common cause; ischemia is the most common cause of hypoxia",1],
+      ["Chemical agents and drugs: hypertonic glucose or salt, insecticides, poisons, recreational drugs",1],
+      ["Infectious agents: viruses, bacteria, fungi, protozoans; immunologic reactions (autoimmune)",1],
+      ["Genetic abnormalities: Down syndrome, inborn errors of metabolism",1],
+      ["Nutritional imbalances (protein–calorie, vitamins, obesity); physical agents (trauma, temperature extremes, radiation)",1]]},
+
+{id:"MAN-E51-02", lec:51, subj:"pathology", diff:"medium", slide:"6–7",
+ q:"Describe the morphology of reversible cell injury (gross, light and electron microscopy).",
+ key:[["Main correlates: cellular swelling (earliest manifestation) and fatty change",1],
+      ["Gross: pallor, increased turgor, increased organ weight; LM: clear cytoplasmic vacuoles; eosinophilic cytoplasm (loss of RNA)",1],
+      ["Fatty change: triglyceride lipid vacuoles in organs of lipid metabolism (liver)",1],
+      ["EM: membrane blebbing, blunting/distortion of microvilli; mitochondrial swelling with amorphous densities",1],
+      ["EM: ER dilation; chromatin clumping; myelin figures",1]]},
+
+{id:"MAN-E51-03", lec:51, subj:"pathology", diff:"medium", slide:"10–11",
+ q:"Mention the consequences of mitochondrial damage and the effects of ATP depletion on cellular systems.",
+ key:[["Consequences: ATP depletion; incomplete oxidative phosphorylation → ROS; cytochrome C leakage → apoptosis",1],
+      ["↓ Na+,K+-ATPase → Na+ in, K+ out → water accumulation → cell swelling, ER dilation",1],
+      ["↑ anaerobic glycolysis → lactic acid → ↓ intracellular pH",1],
+      ["Ribosome detachment from RER → ↓ protein synthesis, misfolding",1],
+      ["Irreversible damage to mitochondrial and lysosomal membranes → necrosis",1]]},
+
+{id:"MAN-E51-04", lec:51, subj:"pathology", diff:"medium", slide:"14–17",
+ q:"Define free radicals and oxidative stress, and explain how ROS and calcium cause cell injury.",
+ key:[["Free radicals: single unpaired electron in outer orbit; extremely unstable, react readily",1],
+      ["ROS: oxygen-derived, produced normally in mitochondrial respiration, removed by scavengers; excess = oxidative stress (cell injury, cancer, aging, Alzheimer)",1],
+      ["ROS: lipid peroxidation → membrane damage; protein crosslinking; DNA damage (aging, malignancy)",1],
+      ["Ca2+ normally very low in cytosol; ischemia and toxins raise it",1],
+      ["Ca2+ opens mitochondrial permeability transition pore → ATP failure; activates phospholipases, proteases, endonucleases, ATPases",1]]},
+
+{id:"MAN-E51-C1", lec:51, subj:"pathology", diff:"medium", slide:"5, 8, 10–11", case:true,
+ q:"A patient's coronary artery is blocked for 20 minutes and then reopened; some heart cells recover while others die. Distinguish reversible injury from cell death, and explain how ischemia injures the cells.",
+ key:[["Reversible injury: early or mild alterations, correctable if the stimulus is removed",1],
+      ["Cell death: point of no return from persistent or excessive injury; necrosis (accidental) or apoptosis (regulated)",1],
+      ["Ischemia → hypoxia → ↓ oxidative phosphorylation → ATP depletion",1],
+      ["↓ Na+ pump → swelling; lactic acid → ↓ pH; ribosome detachment; eventually membrane damage → necrosis",1]]},
 
 /*__NEXT__*/
 ]
