@@ -645,6 +645,53 @@ header.top{will-change:transform}
 }
 /* signed in: the name above the building, then straight into the app */
 #gate.solo{padding-bottom:calc(var(--scene) + 32px)}
+/* ================= UI v7 (2026-12-17): one scene — the college skeleton rises, MedQ appears with it, the sign-in sits above ================= */
+#gate{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 16px 0!important;place-items:initial}
+#gate .g-col{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:auto}
+#gate.solo .g-col{margin-bottom:auto}
+#gate.solo{padding-bottom:24px!important}
+#gate.solo .g-panel{display:none}
+/* sign-in: centred above the name; its space is kept while hidden, so nothing moves when it appears */
+#gate .g-panel{width:100%;max-width:400px;margin:0 auto 40px;text-align:center}
+#gate #g-text{margin-left:auto;margin-right:auto;max-width:360px}
+/* the name joins the scene as the building completes */
+#gate .g-crest{display:flex;align-items:center;gap:12px;margin-bottom:16px;opacity:0;transform:translate3d(0,8px,0)}
+#gate.in .g-crest{animation:gCrest .35s var(--ease) .72s forwards}
+#gate .g-crest .g-logo{width:44px;height:44px;flex:none}
+#gate .g-crest .g-logo svg{width:100%;height:100%}
+#gate .g-crest .g-name b{display:block;font-size:1.6rem;font-weight:600;line-height:1}
+#gate .g-crest .g-name b span{color:var(--logo-q)}
+#gate .g-crest .g-name small{display:block;margin-top:4px;font-size:.85rem;color:var(--muted)}
+@keyframes gCrest{to{opacity:1;transform:none}}
+/* the scene itself */
+#gate .g-scene{position:relative!important;left:auto;right:auto;bottom:auto;width:min(100%,1100px);height:auto!important;display:block;overflow:visible;z-index:0}
+#gate .gb{display:block;width:100%;height:auto;max-width:none;max-height:42svh;overflow:visible}
+/* plain skeleton: white shapes, fine neutral lines (white lines in dark mode) — no colour */
+#gate .gb .w{fill:var(--card);stroke:color-mix(in srgb,var(--text) 34%,transparent);stroke-width:1.25;vector-effect:non-scaling-stroke}
+#gate .gb .win{fill:color-mix(in srgb,var(--text) 6%,var(--card));stroke:color-mix(in srgb,var(--text) 20%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+#gate .gb .ln{fill:none;stroke:color-mix(in srgb,var(--text) 34%,transparent);stroke-width:1.25;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#gate .gb .gnd{stroke:color-mix(in srgb,var(--text) 40%,transparent)}
+#gate .gb .tx{fill:color-mix(in srgb,var(--text) 45%,transparent);font-size:13px;font-weight:500}
+/* the build, from the ground up: transform / opacity / dash only */
+#gate .gb .gnd{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(0)}
+#gate .gb .r{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+#gate .gb .f{opacity:0;transform:translate3d(0,4px,0)}
+#gate .gb .dr{stroke-dasharray:1;stroke-dashoffset:1}
+#gate.in .gb .gnd{animation:gbGround .32s var(--ease) forwards}
+#gate.in .gb .r{animation:gbRise .48s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb .f{animation:gbUp .26s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb .dr{animation:gbDraw .36s var(--ease) var(--d,0ms) forwards}
+@keyframes gbGround{to{transform:scaleX(1)}}
+@keyframes gbRise{to{transform:scaleY(1)}}
+@keyframes gbUp{to{opacity:1;transform:none}}
+@keyframes gbDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  #gate .gb .gnd,#gate .gb .r,#gate .gb .f{transform:none;opacity:1} #gate .gb .dr{stroke-dashoffset:0} #gate .g-crest{opacity:1;transform:none}
+}
+/* when loading is done the whole scene fades away as one */
+#gate.out{opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+#gate{overflow-x:hidden}
+@media (max-width:600px){ #gate .g-scene{width:150%;max-width:none;margin:0 -25%} }
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -2101,7 +2148,7 @@ document.addEventListener("keydown", e=>{
   window.addEventListener("wheel", stopFling, {passive:true});
 })();
 
-loadBanks().then(()=>{
+window.MEDQ_READY = loadBanks().then(()=>{
   const st = history.state;
   if(st && st.medq){ NAV.i = st.i; VIEW = Object.assign({name:st.name}, st.params||{}); renderView(st.scroll||0, 0); }
   else { NAV.i = 0; setNavMax(0); VIEW = {name:"home"}; try{ history.replaceState(navEntry(0), ""); }catch(e){} renderView(0, 0); }
@@ -2339,53 +2386,47 @@ loadBanks().then(()=>{
       <div class="g-opt"><span class="l">c</span>Increases the speed of conduction</div>
       <div class="g-note">Because the ganglia are in or near the organ, each preganglionic fibre diverges little, so the effects stay local.</div>
     </div>`;
-  /* the College of Medicine, Jouf University: front elevation drawn in lines; it builds itself from the ground up on the intro */
-  const GATE_BUILDING = `<svg class="gb" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <g class="gb-fill" style="--d:380ms">
-      <rect x="60" y="150" width="240" height="190"/><rect x="300" y="80" width="80" height="260"/><rect x="292" y="64" width="96" height="16"/>
-      <rect x="380" y="140" width="90" height="200"/><rect x="470" y="60" width="80" height="280"/><rect x="462" y="44" width="96" height="16"/>
-      <rect x="550" y="120" width="250" height="220"/><rect x="800" y="110" width="340" height="230"/><rect x="1040" y="94" width="80" height="16"/>
-    </g>
-    <path class="gb-l gb-ground" pathLength="1" style="--d:0ms" d="M-600 340H1800"/>
-    <path class="gb-l gb-road" pathLength="1" style="--d:60ms" d="M-600 354Q600 344 1800 358"/>
-    <path class="gb-l" pathLength="1" style="--d:120ms" d="M60 340V150H300V340M60 180H300"/>
-    <path class="gb-l" pathLength="1" style="--d:180ms" d="M300 340V80H380V340M292 80V64H388V80Z"/>
-    <path class="gb-l" pathLength="1" style="--d:240ms" d="M380 140H470"/>
-    <path class="gb-l" pathLength="1" style="--d:260ms" d="M470 340V60H550V340M462 60V44H558V60Z"/>
-    <path class="gb-l" pathLength="1" style="--d:320ms" d="M550 340V120H800V340"/>
-    <path class="gb-l" pathLength="1" style="--d:380ms" d="M800 340V110H1140V340M1040 110V94H1120V110"/>
-    <g class="gb-wins">
-      <rect class="gb-win" style="--d:560ms" x="80" y="195" width="18" height="24"/><rect class="gb-win" style="--d:575ms" x="110" y="195" width="18" height="24"/>
-      <rect class="gb-win" style="--d:590ms" x="150" y="195" width="18" height="24"/><rect class="gb-win" style="--d:605ms" x="180" y="195" width="18" height="24"/>
-      <rect class="gb-win" style="--d:620ms" x="220" y="195" width="18" height="24"/><rect class="gb-win" style="--d:635ms" x="250" y="195" width="18" height="24"/>
-      <rect class="gb-win" style="--d:600ms" x="95" y="250" width="30" height="30"/><rect class="gb-win" style="--d:620ms" x="165" y="250" width="30" height="30"/><rect class="gb-win" style="--d:640ms" x="235" y="250" width="30" height="30"/>
-      <rect class="gb-win" style="--d:620ms" x="325" y="100" width="30" height="40"/><rect class="gb-win" style="--d:640ms" x="325" y="160" width="30" height="40"/><rect class="gb-win" style="--d:660ms" x="325" y="220" width="30" height="40"/><rect class="gb-win" style="--d:680ms" x="322" y="282" width="36" height="58"/>
-      <rect class="gb-win" style="--d:650ms" x="392" y="160" width="12" height="24"/><rect class="gb-win" style="--d:660ms" x="412" y="160" width="12" height="24"/><rect class="gb-win" style="--d:670ms" x="432" y="160" width="12" height="24"/><rect class="gb-win" style="--d:680ms" x="452" y="160" width="12" height="24"/>
-      <rect class="gb-win" style="--d:700ms" x="403" y="258" width="44" height="82"/>
-      <rect class="gb-win" style="--d:660ms" x="495" y="80" width="30" height="40"/><rect class="gb-win" style="--d:680ms" x="495" y="140" width="30" height="40"/><rect class="gb-win" style="--d:700ms" x="495" y="200" width="30" height="40"/><rect class="gb-win" style="--d:720ms" x="495" y="260" width="30" height="40"/>
-      <rect class="gb-win" style="--d:700ms" x="595" y="168" width="24" height="44"/><rect class="gb-win" style="--d:715ms" x="657" y="168" width="24" height="44"/><rect class="gb-win" style="--d:730ms" x="719" y="168" width="24" height="44"/>
-      <rect class="gb-win" style="--d:715ms" x="595" y="240" width="24" height="44"/><rect class="gb-win" style="--d:730ms" x="657" y="240" width="24" height="44"/><rect class="gb-win" style="--d:745ms" x="719" y="240" width="24" height="44"/>
-      <rect class="gb-win" style="--d:720ms" x="830" y="150" width="16" height="20"/><rect class="gb-win" style="--d:730ms" x="870" y="150" width="16" height="20"/><rect class="gb-win" style="--d:740ms" x="910" y="150" width="16" height="20"/><rect class="gb-win" style="--d:750ms" x="950" y="150" width="16" height="20"/>
-      <rect class="gb-win" style="--d:740ms" x="830" y="215" width="16" height="20"/><rect class="gb-win" style="--d:750ms" x="870" y="215" width="16" height="20"/><rect class="gb-win" style="--d:760ms" x="910" y="215" width="16" height="20"/><rect class="gb-win" style="--d:770ms" x="950" y="215" width="16" height="20"/>
-      <rect class="gb-win" style="--d:760ms" x="830" y="280" width="40" height="24"/><rect class="gb-win" style="--d:770ms" x="910" y="280" width="16" height="20"/><rect class="gb-win" style="--d:780ms" x="950" y="280" width="16" height="20"/>
-      <rect class="gb-win" style="--d:740ms" x="988" y="135" width="10" height="195"/><rect class="gb-win" style="--d:750ms" x="1014" y="135" width="10" height="195"/>
-      <rect class="gb-win" style="--d:770ms" x="1060" y="150" width="16" height="20"/><rect class="gb-win" style="--d:780ms" x="1100" y="150" width="16" height="20"/>
-      <rect class="gb-win" style="--d:790ms" x="1060" y="215" width="16" height="20"/><rect class="gb-win" style="--d:800ms" x="1100" y="215" width="16" height="20"/>
-      <rect class="gb-win" style="--d:810ms" x="1084" y="282" width="36" height="58"/>
-    </g>
-    <g class="gb-acc">
-      <path class="gb-l gb-beam" pathLength="1" style="--d:420ms" d="M60 235H300M60 290H300"/>
-      <path class="gb-l gb-beam" pathLength="1" style="--d:460ms" d="M380 250Q425 205 470 250"/>
-      <path class="gb-l gb-beam" pathLength="1" style="--d:480ms" d="M550 150H800M550 225H800M550 295H800"/>
-      <rect class="gb-col" style="--d:300ms" x="70" y="235" width="8" height="105"/><rect class="gb-col" style="--d:330ms" x="140" y="235" width="8" height="105"/>
-      <rect class="gb-col" style="--d:360ms" x="210" y="235" width="8" height="105"/><rect class="gb-col" style="--d:390ms" x="280" y="235" width="8" height="105"/>
-      <rect class="gb-col" style="--d:400ms" x="572" y="150" width="9" height="190"/><rect class="gb-col" style="--d:430ms" x="634" y="150" width="9" height="190"/>
-      <rect class="gb-col" style="--d:460ms" x="696" y="150" width="9" height="190"/><rect class="gb-col" style="--d:490ms" x="758" y="150" width="9" height="190"/>
-    </g>
-    <path class="gb-l gb-lamp" pathLength="1" style="--d:640ms" d="M790 340V240Q790 222 772 214M766 212H779"/>
-    <path class="gb-l gb-lamp" pathLength="1" style="--d:700ms" d="M1165 340V230Q1165 212 1183 206M1178 204H1191"/>
-    <text class="gb-txt" style="--d:820ms" x="180" y="171" text-anchor="middle">College of Medicine</text>
-    <text class="gb-txt" style="--d:860ms" x="675" y="142" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
+  /* the College of Medicine, Jouf University, as a plain white skeleton: it rises from the ground while MedQ loads, and stays under the sign-in */
+  const GATE_BUILDING = `<svg class="gb" viewBox="0 0 1200 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path class="ln gnd" d="M-600 340H1800"/>
+    <rect class="w r" style="--d:80ms" x="60" y="150" width="240" height="190"/>
+    <rect class="w r" style="--d:120ms" x="300" y="80" width="80" height="260"/>
+    <rect class="w r" style="--d:160ms" x="380" y="140" width="90" height="200"/>
+    <rect class="w r" style="--d:140ms" x="470" y="60" width="80" height="280"/>
+    <rect class="w r" style="--d:180ms" x="550" y="120" width="250" height="220"/>
+    <rect class="w r" style="--d:100ms" x="800" y="110" width="340" height="230"/>
+    <rect class="w r" style="--d:200ms" x="70" y="235" width="8" height="105"/><rect class="w r" style="--d:215ms" x="140" y="235" width="8" height="105"/>
+    <rect class="w r" style="--d:230ms" x="210" y="235" width="8" height="105"/><rect class="w r" style="--d:245ms" x="280" y="235" width="8" height="105"/>
+    <rect class="w r" style="--d:260ms" x="572" y="150" width="9" height="190"/><rect class="w r" style="--d:275ms" x="634" y="150" width="9" height="190"/>
+    <rect class="w r" style="--d:290ms" x="696" y="150" width="9" height="190"/><rect class="w r" style="--d:305ms" x="758" y="150" width="9" height="190"/>
+    <rect class="w f" style="--d:420ms" x="60" y="288" width="240" height="4"/><rect class="w f" style="--d:420ms" x="550" y="293" width="250" height="4"/>
+    <rect class="w f" style="--d:500ms" x="60" y="233" width="240" height="4"/><rect class="w f" style="--d:500ms" x="550" y="223" width="250" height="4"/>
+    <rect class="w f" style="--d:580ms" x="550" y="148" width="250" height="4"/>
+    <path class="ln dr" pathLength="1" style="--d:470ms" d="M380 250Q425 205 470 250"/>
+    <rect class="win f" style="--d:520ms" x="322" y="282" width="36" height="58"/><rect class="win f" style="--d:520ms" x="403" y="258" width="44" height="82"/>
+    <rect class="win f" style="--d:520ms" x="1084" y="282" width="36" height="58"/><rect class="win f" style="--d:520ms" x="830" y="280" width="40" height="24"/>
+    <rect class="win f" style="--d:540ms" x="910" y="280" width="16" height="20"/><rect class="win f" style="--d:540ms" x="950" y="280" width="16" height="20"/>
+    <rect class="win f" style="--d:560ms" x="988" y="135" width="10" height="195"/><rect class="win f" style="--d:560ms" x="1014" y="135" width="10" height="195"/>
+    <rect class="win f" style="--d:580ms" x="95" y="250" width="30" height="30"/><rect class="win f" style="--d:580ms" x="165" y="250" width="30" height="30"/><rect class="win f" style="--d:580ms" x="235" y="250" width="30" height="30"/>
+    <rect class="win f" style="--d:580ms" x="495" y="260" width="30" height="40"/>
+    <rect class="win f" style="--d:600ms" x="595" y="240" width="24" height="44"/><rect class="win f" style="--d:600ms" x="657" y="240" width="24" height="44"/><rect class="win f" style="--d:600ms" x="719" y="240" width="24" height="44"/>
+    <rect class="win f" style="--d:620ms" x="325" y="220" width="30" height="40"/><rect class="win f" style="--d:620ms" x="495" y="200" width="30" height="40"/>
+    <rect class="win f" style="--d:640ms" x="830" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="870" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="910" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="950" y="215" width="16" height="20"/>
+    <rect class="win f" style="--d:640ms" x="1060" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="1100" y="215" width="16" height="20"/>
+    <rect class="win f" style="--d:660ms" x="80" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="110" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="150" y="195" width="18" height="24"/>
+    <rect class="win f" style="--d:660ms" x="180" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="220" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="250" y="195" width="18" height="24"/>
+    <rect class="win f" style="--d:680ms" x="595" y="168" width="24" height="44"/><rect class="win f" style="--d:680ms" x="657" y="168" width="24" height="44"/><rect class="win f" style="--d:680ms" x="719" y="168" width="24" height="44"/>
+    <rect class="win f" style="--d:700ms" x="325" y="160" width="30" height="40"/><rect class="win f" style="--d:700ms" x="495" y="140" width="30" height="40"/>
+    <rect class="win f" style="--d:700ms" x="392" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="412" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="432" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="452" y="160" width="12" height="24"/>
+    <rect class="win f" style="--d:720ms" x="830" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="870" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="910" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="950" y="150" width="16" height="20"/>
+    <rect class="win f" style="--d:720ms" x="1060" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="1100" y="150" width="16" height="20"/>
+    <rect class="win f" style="--d:760ms" x="325" y="100" width="30" height="40"/><rect class="win f" style="--d:780ms" x="495" y="80" width="30" height="40"/>
+    <rect class="w f" style="--d:640ms" x="60" y="150" width="240" height="30"/><rect class="w f" style="--d:620ms" x="550" y="120" width="250" height="30"/>
+    <rect class="w r" style="--d:560ms" x="292" y="64" width="96" height="16"/><rect class="w r" style="--d:600ms" x="462" y="44" width="96" height="16"/><rect class="w r" style="--d:540ms" x="1040" y="94" width="80" height="16"/>
+    <path class="ln dr" pathLength="1" style="--d:600ms" d="M30 340V240Q30 222 48 214M42 212H55"/>
+    <path class="ln dr" pathLength="1" style="--d:640ms" d="M1165 340V230Q1165 212 1183 206M1178 204H1191"/>
+    <text class="tx f" style="--d:760ms" x="180" y="170" text-anchor="middle">College of Medicine</text>
+    <text class="tx f" style="--d:780ms" x="675" y="140" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
   </svg>`;
   function showGate(intro){
     if($("#gate")) return;
@@ -2394,9 +2435,7 @@ loadBanks().then(()=>{
     const g = document.createElement("div"); g.id = "gate";
     if(intro && meta.uid) g.classList.add("solo");   // signed in: only the name, centred, then straight into the app
     g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
-    g.innerHTML = `<div class="g-scene" aria-hidden="true">${GATE_BUILDING}</div><div class="g-wrap">
-      <div class="g-main">
-        <div class="g-brand"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical practice</small></div></div>
+    g.innerHTML = `<div class="g-col">
         <div class="g-panel">
           ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
               <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
@@ -2406,9 +2445,9 @@ loadBanks().then(()=>{
                 : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
           <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
         </div>
-      </div>
-      <div class="g-show" aria-hidden="true">${GATE_PREVIEW}</div>
-    </div>`;
+        <div class="g-crest"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical practice</small></div></div>
+        <div class="g-scene" aria-hidden="true">${GATE_BUILDING}</div>
+      </div>`;
     document.body.appendChild(g);
     if(WEB) gateMode(known() ? "in" : "up", true);
     void g.offsetWidth; g.classList.add("in");     // start the opening animation (works even in a background tab)
@@ -2417,7 +2456,7 @@ loadBanks().then(()=>{
     const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
     g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
     window.addEventListener("keydown", next);
-    setTimeout(next, REDUCED ? 200 : (meta.uid ? 1150 : 700));   // the college builds (~1 s); new visitors get the sign-in as it finishes
+    Promise.all([new Promise(r=>setTimeout(r, REDUCED ? 150 : (meta.uid ? 950 : 700))), meta.uid ? (window.MEDQ_READY || Promise.resolve()).catch(()=>{}) : null]).then(next);   // signed in: the college rises while MedQ loads and fades once both are done; new visitors get the sign-in as it completes
   }
   function askSignIn(){
     const g = $("#gate"); if(!g) return;
