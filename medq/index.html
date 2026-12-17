@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedQ — Medical Practice</title>
 <meta name="description" content="MedQ — MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
-<meta name="theme-color" content="#F5F7F7">
+<meta name="theme-color" content="#ECEEEC">
 <link rel="canonical" href="https://xfgfx.github.io/medq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedQ">
@@ -692,6 +692,53 @@ header.top{will-change:transform}
 #gate.out{opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 #gate{overflow-x:hidden}
 @media (max-width:600px){ #gate .g-scene{width:150%;max-width:none;margin:0 -25%} }
+/* ================= UI v8 (2026-12-17): Soft surgical (no glare), wider rail, full-height college intro ================= */
+/* Soft surgical: sage-grey page and soft off-white cards (no pure white), softer ink; deep teal, slate navy, bone; muted artery red */
+:root[data-palette="surgical"]{
+  --bg:#ECEEEC;--card:#F5F6F4;--card2:#E6E9E6;--text:#1E2422;--muted:#5B6662;--line:#D9DDD9;
+  --pri:#1F5F59;--pri2:#DCE4E1;--on-pri:#F5F6F4;
+  --seq:#344B66;--seq-bg:#E1E6EC;--seq-ink:#344B66;
+  --past:#7C6A4A;--c-saq:#344B66;--c-meq:#2B3F57;--case:#1F5F59;--case-bg:#DCE4E1;
+  --ok:#3F7A5A;--okbg:#E3EDE6;--bad:#A23B31;--badbg:#F2E2DF;--warn:#7C6A4A;--warnbg:#EFE9DC;--star:#A57A2A;
+  --logo-m:#1F5F59;--logo-q:#344B66;--shc:30 40 38}
+:root[data-palette="surgical"][data-theme="dark"]{
+  --bg:#16191B;--card:#1D2124;--card2:#252A2D;--text:#D6DBDC;--muted:#8E979A;--line:#2C3236;
+  --pri:#6DB3A9;--pri2:#1E2C2A;--on-pri:#16191B;
+  --seq:#8AA4C2;--seq-bg:#1E2632;--seq-ink:#A9BED6;
+  --past:#BFAE85;--c-saq:#8AA4C2;--c-meq:#A9BED6;--case:#6DB3A9;--case-bg:#1E2C2A;
+  --ok:#5FA77D;--okbg:#1B2B22;--bad:#E07B70;--badbg:#331D1B;--warn:#BFAE85;--warnbg:#2B271C;--star:#D4B060;
+  --logo-m:#6DB3A9;--logo-q:#8AA4C2;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .4)}
+
+/* left bar: a little larger, labels from 1520 px, a line under Home and after Past years */
+.rail{padding:8px;gap:4px}
+.rail button{min-height:48px;padding:0 14px;font-size:.95rem;gap:12px}
+.rail button .ico{width:22px;height:22px}
+.rail .rail-sep{margin:6px 10px}
+@media (min-width:1520px){ .rail{width:232px} .rail button span{display:inline} }
+
+/* intro + sign-in: one full-height scene */
+#gate{display:block!important;padding:0!important;overflow:hidden!important}
+#gate .g-scene{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;max-width:none!important;display:block}
+#gate .gb{display:block;width:100%!important;height:100%!important;max-height:none!important;overflow:visible}
+#gate .gb-name{font-size:30px;font-weight:600;fill:var(--text)}
+#gate .gb-q{fill:var(--logo-q)}
+#gate .gb-sub{font-size:15px;font-weight:400;fill:var(--muted)}
+#gate .gb .tx{font-size:15px}
+/* slower, deliberate build: each part has its own length (--t) */
+#gate.in .gb .r{animation:gbRise var(--t,.6s) var(--ease) var(--d,0ms) forwards}
+#gate.in .gb .f{animation:gbUp .3s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb .dr{animation:gbDraw var(--t,.5s) var(--ease) var(--d,0ms) forwards}
+#gate.in .gb .gnd{animation:gbGround .4s var(--ease) forwards}
+/* the sign-in stands in the entrance */
+#gate .g-door{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:2;pointer-events:none}
+#gate .g-panel{pointer-events:auto;width:clamp(300px,calc(var(--s,1) * 340px),380px);max-width:calc(100vw - 32px);margin:0!important;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgb(var(--shc) / .08)}
+#gate .g-panel .g-tabs{margin-bottom:16px}
+#gate #g-title{font-size:1.15rem;text-wrap:balance}
+#gate #g-text{font-size:.92rem;margin-bottom:16px}
+#gate.solo .g-door{display:none}
+@media (max-width:600px){ #gate .g-scene{width:auto!important;margin:0!important} }
+@media (prefers-reduced-motion:reduce){ #gate .gb .r,#gate .gb .f,#gate .gb .gnd{transform:none;opacity:1;animation:none} #gate .gb .dr{stroke-dashoffset:0;animation:none} }
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -703,7 +750,7 @@ header.top{will-change:transform}
   if(fresh || !signed) document.documentElement.classList.add("gated"); })();
 /* colour style + light/dark before the first paint (no flash) */
 (function(){ var d = document.documentElement, s = {}; try{ s = JSON.parse(localStorage.getItem("mcqseq.settings")) || {}; }catch(e){}
-  d.setAttribute("data-palette", (s.paletteSet && s.palette) || "clinical"); var th = s.theme || "auto";
+  d.setAttribute("data-palette", (s.paletteSet && s.palette) || "surgical"); var th = s.theme || "auto";
   if(th === "auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; d.setAttribute("data-theme", th); })();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -782,7 +829,7 @@ const LS = {
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(P)) out.push(k.slice(P.length)); } }catch(e){} return out; }
 };
 
-const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", palette:"clinical", weighted:true, ecount:5, eMinPerMark:1};
+const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", palette:"surgical", weighted:true, ecount:5, eMinPerMark:1};
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 function saveSettings(){ LS.set("settings", S); applySettings(); }
 const ICON_SUN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -792,7 +839,7 @@ function applySettings(){
   let th = S.theme;
   if(th==="auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", th);
-  document.documentElement.setAttribute("data-palette", (S.paletteSet && S.palette) || "clinical");
+  document.documentElement.setAttribute("data-palette", (S.paletteSet && S.palette) || "surgical");
   const mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#FAF7F2");
   const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? ICON_SUN : ICON_MOON;
 }
@@ -1455,8 +1502,8 @@ function renderSettings(){
    <label class="f">Smart practice (show my mistakes &amp; new questions more often)</label>${seg("weighted",[[true,"On"],[false,"Off"]])}
    <label class="f">Font size: ${S.font}px</label><input type="range" min="14" max="24" value="${S.font}" style="width:100%;max-width:320px" oninput="S.font=+this.value;saveSettings();this.previousElementSibling.textContent='Font size: '+this.value+'px'">
    <label class="f">Theme</label>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}
-   <label class="f">Colour style</label><div class="seg">${[["clinical","Clinical white"],["warm","Warm"],["classic","Classic blue"]].map(([v,l])=>`<button class="${(S.paletteSet?S.palette:"clinical")===v?'on':''}" onclick="S.palette='${v}';S.paletteSet=true;saveSettings();renderSettings()">${l}</button>`).join("")}</div>
-   <div class="muted small">Clinical white is the default. Warm and Classic blue are the earlier looks. All three work in light and dark.</div>
+   <label class="f">Colour style</label><div class="seg">${[["surgical","Soft surgical"],["clinical","Clinical white"],["warm","Warm"],["classic","Classic blue"]].map(([v,l])=>`<button class="${(S.paletteSet?S.palette:"surgical")===v?'on':''}" onclick="S.palette='${v}';S.paletteSet=true;saveSettings();renderSettings()">${l}</button>`).join("")}</div>
+   <div class="muted small">Soft surgical is the default and has no glare. The others are the earlier looks. All work in light and dark.</div>
    <div class="row" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Danger zone</span><button class="btn danger" onclick="if(confirm('Reset settings to default?')){S=Object.assign({},DEFAULT_SETTINGS);saveSettings();renderSettings()}">Reset settings</button></div>
   </div>`;
 }
@@ -2386,47 +2433,75 @@ window.MEDQ_READY = loadBanks().then(()=>{
       <div class="g-opt"><span class="l">c</span>Increases the speed of conduction</div>
       <div class="g-note">Because the ganglia are in or near the organ, each preganglionic fibre diverges little, so the effects stay local.</div>
     </div>`;
-  /* the College of Medicine, Jouf University, as a plain white skeleton: it rises from the ground while MedQ loads, and stays under the sign-in */
-  const GATE_BUILDING = `<svg class="gb" viewBox="0 0 1200 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <path class="ln gnd" d="M-600 340H1800"/>
-    <rect class="w r" style="--d:80ms" x="60" y="150" width="240" height="190"/>
-    <rect class="w r" style="--d:120ms" x="300" y="80" width="80" height="260"/>
-    <rect class="w r" style="--d:160ms" x="380" y="140" width="90" height="200"/>
-    <rect class="w r" style="--d:140ms" x="470" y="60" width="80" height="280"/>
-    <rect class="w r" style="--d:180ms" x="550" y="120" width="250" height="220"/>
-    <rect class="w r" style="--d:100ms" x="800" y="110" width="340" height="230"/>
-    <rect class="w r" style="--d:200ms" x="70" y="235" width="8" height="105"/><rect class="w r" style="--d:215ms" x="140" y="235" width="8" height="105"/>
-    <rect class="w r" style="--d:230ms" x="210" y="235" width="8" height="105"/><rect class="w r" style="--d:245ms" x="280" y="235" width="8" height="105"/>
-    <rect class="w r" style="--d:260ms" x="572" y="150" width="9" height="190"/><rect class="w r" style="--d:275ms" x="634" y="150" width="9" height="190"/>
-    <rect class="w r" style="--d:290ms" x="696" y="150" width="9" height="190"/><rect class="w r" style="--d:305ms" x="758" y="150" width="9" height="190"/>
-    <rect class="w f" style="--d:420ms" x="60" y="288" width="240" height="4"/><rect class="w f" style="--d:420ms" x="550" y="293" width="250" height="4"/>
-    <rect class="w f" style="--d:500ms" x="60" y="233" width="240" height="4"/><rect class="w f" style="--d:500ms" x="550" y="223" width="250" height="4"/>
-    <rect class="w f" style="--d:580ms" x="550" y="148" width="250" height="4"/>
-    <path class="ln dr" pathLength="1" style="--d:470ms" d="M380 250Q425 205 470 250"/>
-    <rect class="win f" style="--d:520ms" x="322" y="282" width="36" height="58"/><rect class="win f" style="--d:520ms" x="403" y="258" width="44" height="82"/>
-    <rect class="win f" style="--d:520ms" x="1084" y="282" width="36" height="58"/><rect class="win f" style="--d:520ms" x="830" y="280" width="40" height="24"/>
-    <rect class="win f" style="--d:540ms" x="910" y="280" width="16" height="20"/><rect class="win f" style="--d:540ms" x="950" y="280" width="16" height="20"/>
-    <rect class="win f" style="--d:560ms" x="988" y="135" width="10" height="195"/><rect class="win f" style="--d:560ms" x="1014" y="135" width="10" height="195"/>
-    <rect class="win f" style="--d:580ms" x="95" y="250" width="30" height="30"/><rect class="win f" style="--d:580ms" x="165" y="250" width="30" height="30"/><rect class="win f" style="--d:580ms" x="235" y="250" width="30" height="30"/>
-    <rect class="win f" style="--d:580ms" x="495" y="260" width="30" height="40"/>
-    <rect class="win f" style="--d:600ms" x="595" y="240" width="24" height="44"/><rect class="win f" style="--d:600ms" x="657" y="240" width="24" height="44"/><rect class="win f" style="--d:600ms" x="719" y="240" width="24" height="44"/>
-    <rect class="win f" style="--d:620ms" x="325" y="220" width="30" height="40"/><rect class="win f" style="--d:620ms" x="495" y="200" width="30" height="40"/>
-    <rect class="win f" style="--d:640ms" x="830" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="870" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="910" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="950" y="215" width="16" height="20"/>
-    <rect class="win f" style="--d:640ms" x="1060" y="215" width="16" height="20"/><rect class="win f" style="--d:640ms" x="1100" y="215" width="16" height="20"/>
-    <rect class="win f" style="--d:660ms" x="80" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="110" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="150" y="195" width="18" height="24"/>
-    <rect class="win f" style="--d:660ms" x="180" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="220" y="195" width="18" height="24"/><rect class="win f" style="--d:660ms" x="250" y="195" width="18" height="24"/>
-    <rect class="win f" style="--d:680ms" x="595" y="168" width="24" height="44"/><rect class="win f" style="--d:680ms" x="657" y="168" width="24" height="44"/><rect class="win f" style="--d:680ms" x="719" y="168" width="24" height="44"/>
-    <rect class="win f" style="--d:700ms" x="325" y="160" width="30" height="40"/><rect class="win f" style="--d:700ms" x="495" y="140" width="30" height="40"/>
-    <rect class="win f" style="--d:700ms" x="392" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="412" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="432" y="160" width="12" height="24"/><rect class="win f" style="--d:700ms" x="452" y="160" width="12" height="24"/>
-    <rect class="win f" style="--d:720ms" x="830" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="870" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="910" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="950" y="150" width="16" height="20"/>
-    <rect class="win f" style="--d:720ms" x="1060" y="150" width="16" height="20"/><rect class="win f" style="--d:720ms" x="1100" y="150" width="16" height="20"/>
-    <rect class="win f" style="--d:760ms" x="325" y="100" width="30" height="40"/><rect class="win f" style="--d:780ms" x="495" y="80" width="30" height="40"/>
-    <rect class="w f" style="--d:640ms" x="60" y="150" width="240" height="30"/><rect class="w f" style="--d:620ms" x="550" y="120" width="250" height="30"/>
-    <rect class="w r" style="--d:560ms" x="292" y="64" width="96" height="16"/><rect class="w r" style="--d:600ms" x="462" y="44" width="96" height="16"/><rect class="w r" style="--d:540ms" x="1040" y="94" width="80" height="16"/>
-    <path class="ln dr" pathLength="1" style="--d:600ms" d="M30 340V240Q30 222 48 214M42 212H55"/>
-    <path class="ln dr" pathLength="1" style="--d:640ms" d="M1165 340V230Q1165 212 1183 206M1178 204H1191"/>
-    <text class="tx f" style="--d:760ms" x="180" y="170" text-anchor="middle">College of Medicine</text>
-    <text class="tx f" style="--d:780ms" x="675" y="140" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
+  /* the College of Medicine, Jouf University, as a plain skeleton that fills the screen: equal columns, equal tall windows;
+     it rises from the ground while MedQ loads, MedQ appears on its band, and the sign-in stands in its entrance */
+  const gateBuilding = mark => `<svg class="gb" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path class="ln gnd" d="M-2400 880H3600"/>
+    <rect class="w r" style="--d:200ms;--t:.7s" x="60" y="420" width="270" height="460"/>
+    <rect class="w r" style="--d:200ms;--t:.7s" x="870" y="420" width="270" height="460"/>
+    <rect class="w r" style="--d:300ms;--t:.75s" x="420" y="260" width="360" height="620"/>
+    <rect class="w r" style="--d:380ms;--t:.8s" x="330" y="150" width="90" height="730"/>
+    <rect class="w r" style="--d:380ms;--t:.8s" x="780" y="150" width="90" height="730"/>
+    <rect class="w r" style="--d:700ms;--t:.45s" x="60" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:770ms;--t:.45s" x="123.5" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:840ms;--t:.45s" x="187" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:910ms;--t:.45s" x="250.5" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:980ms;--t:.45s" x="314" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:1050ms;--t:.45s" x="870" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:1120ms;--t:.45s" x="933.5" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:1190ms;--t:.45s" x="997" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:1260ms;--t:.45s" x="1060.5" y="718" width="16" height="162"/>
+    <rect class="w r" style="--d:1330ms;--t:.45s" x="1124" y="718" width="16" height="162"/>
+    <rect class="w f" style="--d:1100ms" x="60" y="704" width="270" height="14"/>
+    <rect class="w f" style="--d:1100ms" x="870" y="704" width="270" height="14"/>
+    <rect class="w f" style="--d:1150ms" x="50" y="390" width="290" height="30"/>
+    <rect class="w f" style="--d:1150ms" x="860" y="390" width="290" height="30"/>
+    <rect class="win f" style="--d:1200ms" x="87" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="148" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="208" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="269" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="897" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="958" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="1018" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1200ms" x="1079" y="620" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="87" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="148" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="208" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="269" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="897" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="958" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="1018" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1350ms" x="1079" y="535" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="87" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="148" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="208" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="269" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="897" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="958" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="1018" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1500ms" x="1079" y="450" width="34" height="64"/>
+    <rect class="win f" style="--d:1250ms" x="358" y="700" width="34" height="64"/>
+    <rect class="win f" style="--d:1250ms" x="808" y="700" width="34" height="64"/>
+    <rect class="win f" style="--d:1400ms" x="358" y="600" width="34" height="64"/>
+    <rect class="win f" style="--d:1400ms" x="808" y="600" width="34" height="64"/>
+    <rect class="win f" style="--d:1550ms" x="358" y="500" width="34" height="64"/>
+    <rect class="win f" style="--d:1550ms" x="808" y="500" width="34" height="64"/>
+    <rect class="win f" style="--d:1700ms" x="358" y="400" width="34" height="64"/>
+    <rect class="win f" style="--d:1700ms" x="808" y="400" width="34" height="64"/>
+    <rect class="win f" style="--d:1850ms" x="358" y="300" width="34" height="64"/>
+    <rect class="win f" style="--d:1850ms" x="808" y="300" width="34" height="64"/>
+    <rect class="win f" style="--d:2000ms" x="358" y="200" width="34" height="64"/>
+    <rect class="win f" style="--d:2000ms" x="808" y="200" width="34" height="64"/>
+    <path class="win f" style="--d:1400ms" d="M432 880V440Q600 370 768 440V880Z"/>
+    <path class="ln dr" pathLength="1" style="--d:1300ms;--t:.7s" d="M432 880V440Q600 370 768 440V880"/>
+    <rect class="w f" style="--d:1600ms" x="420" y="300" width="360" height="52"/>
+    <rect class="w r" style="--d:2050ms;--t:.35s" x="320" y="132" width="110" height="18"/>
+    <rect class="w r" style="--d:2050ms;--t:.35s" x="770" y="132" width="110" height="18"/>
+    <text class="tx f" style="--d:2150ms" x="195" y="411" text-anchor="middle">College of Medicine</text>
+    <text class="tx f" style="--d:2200ms" x="1005" y="411" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
+    <g class="f" style="--d:2150ms">${(mark||"").replace('<svg class="mark"', '<svg x="538" y="306" width="40" height="40"')}</g>
+    <text class="gb-name f" style="--d:2150ms" x="588" y="337">Med<tspan class="gb-q">Q</tspan></text>
+    <text class="gb-sub f" style="--d:2250ms" x="600" y="378" text-anchor="middle">Medical practice</text>
   </svg>`;
   function showGate(intro){
     if($("#gate")) return;
@@ -2435,8 +2510,8 @@ window.MEDQ_READY = loadBanks().then(()=>{
     const g = document.createElement("div"); g.id = "gate";
     if(intro && meta.uid) g.classList.add("solo");   // signed in: only the name, centred, then straight into the app
     g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
-    g.innerHTML = `<div class="g-col">
-        <div class="g-panel">
+    g.innerHTML = `<div class="g-scene" aria-hidden="true">${gateBuilding(mark)}</div>
+      <div class="g-door"><div class="g-panel">
           ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
               <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
           <h1 id="g-title">${WEB ? "" : "Open MedQ on the web"}</h1>
@@ -2444,11 +2519,19 @@ window.MEDQ_READY = loadBanks().then(()=>{
           ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span id="g-btn-t"></span></button>`
                 : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
           <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
-        </div>
-        <div class="g-crest"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical practice</small></div></div>
-        <div class="g-scene" aria-hidden="true">${GATE_BUILDING}</div>
-      </div>`;
+      </div></div>`;
     document.body.appendChild(g);
+    // fit the facade to the screen: whole building on wide screens, the towers and entrance on tall ones; the sign-in stands in the entrance
+    { const sv = g.querySelector(".gb"), door = g.querySelector(".g-door"), panel = g.querySelector(".g-panel");
+      const fit = () => {
+        if(!g.isConnected){ removeEventListener("resize", fit); return; }
+        const W = innerWidth, H = innerHeight, vb = W/H >= 1 ? [0,0,1200,900] : [380,0,440,900];
+        sv.setAttribute("viewBox", vb.join(" "));
+        const s = Math.min(W/vb[2], H/vb[3]);
+        g.style.setProperty("--s", s.toFixed(4));
+        door.style.bottom = Math.max(s*260 - (panel.offsetHeight||340)/2, 16) + "px";
+      };
+      fit(); addEventListener("resize", fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(panel); }   // re-place the card when its text changes
     if(WEB) gateMode(known() ? "in" : "up", true);
     void g.offsetWidth; g.classList.add("in");     // start the opening animation (works even in a background tab)
     if(!intro) return askSignIn();
@@ -2456,7 +2539,7 @@ window.MEDQ_READY = loadBanks().then(()=>{
     const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
     g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
     window.addEventListener("keydown", next);
-    Promise.all([new Promise(r=>setTimeout(r, REDUCED ? 150 : (meta.uid ? 950 : 700))), meta.uid ? (window.MEDQ_READY || Promise.resolve()).catch(()=>{}) : null]).then(next);   // signed in: the college rises while MedQ loads and fades once both are done; new visitors get the sign-in as it completes
+    Promise.all([new Promise(r=>setTimeout(r, REDUCED ? 150 : (meta.uid ? 2500 : 2050))), meta.uid ? (window.MEDQ_READY || Promise.resolve()).catch(()=>{}) : null]).then(next);   // signed in: the college rises while MedQ loads and fades once both are done; new visitors get the sign-in as it completes
   }
   function askSignIn(){
     const g = $("#gate"); if(!g) return;
@@ -2605,6 +2688,7 @@ function paintRail(){
   const v = VIEW.name, id = VIEW.id;
   const items = [
     ["Home", ICO.home, "go('home')", v==="home"],
+    "sep",
     main && ["MCQ", ICO.mcq, `go('block',{id:'${main.id}'})`, v==="block" && id===main.id],
     emain && ["SEQ / MEQ", ICO.seq, `go('eblock',{id:'${emain.id}'})`, v==="eblock" && id===emain.id],
     past && ["Past years", ICO.past, `go('${BANKS.some(b=>b.id===past.id)?"block":"eblock"}',{id:'${past.id}'})`, (v==="block"||v==="eblock") && id===past.id],
