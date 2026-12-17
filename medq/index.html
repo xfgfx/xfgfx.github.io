@@ -44,10 +44,10 @@ a{color:var(--pri)}
 .wrap{max-width:980px;margin:0 auto;padding:16px 16px 40px}
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.brand{font-weight:600;font-size:1.1rem;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .brand .mark{width:40px;height:40px;flex:none}
 .wordmark{display:flex;flex-direction:column;line-height:1}
-.wordmark b{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}
+.wordmark b{font-size:1.35rem;font-weight:600;letter-spacing:-.5px}
 .wordmark b span{color:var(--logo-q)}
 .wordmark small{font-size:.62rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
 .sp{flex:1}
@@ -73,7 +73,7 @@ html,body{overflow-x:hidden}
 .badge.gray{background:var(--card2);color:var(--muted)}
 .badge.ok{background:var(--okbg);color:var(--ok)} .badge.bad{background:var(--badbg);color:var(--bad)} .badge.warn{background:var(--warnbg);color:var(--warn)}
 .ring{flex:none}
-.ring text{font-size:15px;font-weight:700;fill:var(--text)}
+.ring text{font-size:15px;font-weight:600;fill:var(--text)}
 .legend{display:flex;gap:12px;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .list .item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
@@ -102,12 +102,12 @@ textarea{min-height:80px;resize:vertical}
 .qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .progress{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
 .progress>div{height:100%;background:var(--pri);transition:.3s}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--card2)}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--card2)}
 .timer.low{background:var(--badbg);color:var(--bad)}
 .qtext{font-size:1.18rem;font-weight:600;margin:6px 0 16px;white-space:pre-wrap}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:1.02rem;transition:.12s}
 .opt:hover:not(:disabled){border-color:var(--pri)}
-.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:600;font-size:.9rem}
 .opt.sel{border-color:var(--pri);background:var(--pri2)}
 .opt.right{border-color:var(--ok);background:var(--okbg)} .opt.right .l{background:var(--ok);color:#fff}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)} .opt.wrong .l{background:var(--bad);color:#fff}
@@ -125,10 +125,10 @@ textarea{min-height:80px;resize:vertical}
 .toggle-on{color:var(--star)}
 .flag-on{color:var(--bad)}
 /* results */
-.big{font-size:2.6rem;font-weight:800;line-height:1}
+.big{font-size:2.6rem;font-weight:600;line-height:1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{background:var(--card2);border-radius:12px;padding:12px}
-.stat .v{font-size:1.4rem;font-weight:700}
+.stat .v{font-size:1.4rem;font-weight:600}
 .bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
 .bar>div{height:100%}
 table.t{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -149,7 +149,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 3
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .track-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
 .track-head h2{margin:0;font-size:1.25rem}
-.track-tag{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--pri);color:#fff}
+.track-tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pri);color:#fff}
 .track-tag.seq{background:#8b5cf6}
 .track-tag.past{background:#d97706}
 .pastx{border:1px solid rgba(217,119,6,.35);background:rgba(217,119,6,.08);border-radius:8px;padding:8px 12px;margin:0 0 12px}.pastx-h{font-weight:600;color:#d97706;display:flex;align-items:center;gap:6px;font-size:.92em}.pastx-l{margin-top:2px}.pastx-r{margin-top:4px;font-size:.85em;color:var(--muted)}.pastw{font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:12px 0 2px;text-transform:uppercase}
@@ -168,7 +168,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 3
 .kp input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
 .kp .m{flex:none;font-size:.8rem;color:var(--muted);margin-left:auto;padding-left:8px}
 .kp.on span.t{color:var(--ok);font-weight:600}
-.scoreline{font-weight:700;margin-top:8px}
+.scoreline{font-weight:600;margin-top:8px}
 .myans{white-space:pre-wrap;background:var(--card2);border-radius:10px;padding:10px;font-size:.92rem;margin:6px 0}
 @media (max-width:600px){
   .wrap{padding:12px 12px 30px}
@@ -307,79 +307,14 @@ header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events
 #acctBtn .dot.busy{background:var(--warn)} #acctBtn .dot.err{background:var(--bad)}
 .acct-who{display:flex;align-items:center;gap:12px;margin-top:14px}
 .acct-who img,.acct-ini{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
-.acct-ini{display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700;font-size:1.1rem}
+.acct-ini{display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:600;font-size:1.1rem}
 .acct-status{display:flex;align-items:center;gap:8px;margin-top:14px}
 .acct-status i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
 .acct-status i.busy{background:var(--warn)} .acct-status i.err{background:var(--bad)}
 #ac-msg:empty{display:none} #ac-msg{margin-top:10px}
 @media (max-width:420px){ header.top .in{gap:2px} header.top .icon-btn{min-width:40px} }
 
-/* ---------- sign-in screen: night sky, half Earth lit from behind, MedQ rising over the horizon ---------- */
-html.gated,html.gated body{background:#02040b!important;overflow:hidden!important}
-html.gated body>*:not(#gate){visibility:hidden!important}
-#gate{--hz:57vh;position:fixed;inset:0;z-index:1000;overflow:hidden;color:#e8eeff;isolation:isolate;
-  background:radial-gradient(120% 80% at 50% var(--hz),#0b1a3d 0%,#060d22 35%,#02040b 75%);
-  font-family:inherit;-webkit-user-select:none;user-select:none}
-@media (max-height:620px){ #gate{--hz:50vh} }
-#gate .g-stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;opacity:0;transition:opacity 1.2s ease .1s}
-#gate.in .g-stars{opacity:1}
-#gate.in .g-twinkle{animation:gTwinkle 3.2s ease-in-out 1.2s infinite alternate}
-@keyframes gTwinkle{from{opacity:1}to{opacity:.25}}
-/* the light behind the planet */
-#gate .g-sun{position:absolute;left:50%;top:var(--hz);width:120vmax;height:46vmax;transform:translate(-50%,-50%) scale(.55);opacity:0;z-index:1;
-  background:radial-gradient(closest-side,rgba(255,250,235,.95) 0%,rgba(255,214,150,.55) 9%,rgba(120,160,255,.35) 30%,rgba(70,90,255,.12) 58%,transparent 100%);
-  transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity 1.4s ease}
-#gate.in .g-sun{transform:translate(-50%,-50%) scale(1);opacity:1;animation:gGlow 5s ease-in-out 1.8s infinite alternate}
-@keyframes gGlow{from{filter:brightness(1)}to{filter:brightness(1.18)}}
-#gate .g-flare{position:absolute;left:50%;top:var(--hz);width:0;height:2px;transform:translate(-50%,-50%);z-index:3;opacity:0;border-radius:2px;
-  background:linear-gradient(90deg,rgba(190,220,255,0) 0%,rgba(190,220,255,.06) 8%,rgba(190,220,255,.2) 15%,rgba(190,220,255,.45) 22%,rgba(190,220,255,.8) 30%,rgba(235,244,255,.95) 40%,#fff 50%,rgba(235,244,255,.95) 60%,rgba(190,220,255,.8) 70%,rgba(190,220,255,.45) 78%,rgba(190,220,255,.2) 85%,rgba(190,220,255,.06) 92%,rgba(190,220,255,0) 100%);filter:blur(.6px);
-  transition:width 1.3s cubic-bezier(.16,1,.3,1) .2s,opacity .8s ease .2s}
-#gate.in .g-flare{width:min(34vw,340px);opacity:.85}
-/* MedQ — sits BEHIND the planet, so it rises out from behind the horizon */
-#gate .g-rise{position:absolute;left:0;right:0;bottom:calc(100% - var(--hz) + 30px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
-  transform:translateY(calc(100% + 30px));transition:transform 1.5s cubic-bezier(.16,1,.3,1) .45s}
-#gate.in .g-rise{transform:none}
-#gate .g-logo{width:clamp(84px,13vh,124px);width:clamp(84px,13svh,124px);aspect-ratio:1;filter:drop-shadow(0 0 22px rgba(140,170,255,.55)) drop-shadow(0 0 2px rgba(255,255,255,.6))}
-#gate .g-logo svg{width:100%;height:100%;--logo-m:#a9b8ff;--logo-q:#c7b2ff}
-#gate .g-name{text-align:center;line-height:1.05;text-shadow:0 0 24px rgba(120,150,255,.6)}
-#gate .g-name b{display:block;font-size:clamp(2rem,6vh,2.9rem);font-size:clamp(2rem,6svh,2.9rem);letter-spacing:.02em;color:#f4f6ff}
-#gate .g-name b span{color:#c7b2ff}
-#gate .g-name small{display:block;margin-top:4px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(214,224,255,.7)}
-/* the planet: night side, bright rim of atmosphere lit from behind */
-#gate .g-earth{position:absolute;left:50%;top:var(--hz);width:max(180vw,1400px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);z-index:3;overflow:hidden;
-  background:radial-gradient(circle at 50% 0%,#14336b 0%,#0b1f47 6%,#061230 16%,#030817 34%,#01030a 60%);
-  box-shadow:0 0 2px 1px rgba(225,240,255,.95),0 -6px 18px rgba(130,190,255,.75),0 -22px 70px rgba(70,130,255,.5),0 -60px 160px rgba(60,90,255,.25),
-    inset 0 3px 4px rgba(210,235,255,.85),inset 0 22px 60px rgba(70,140,255,.45),inset 0 80px 160px rgba(40,80,200,.25)}
-#gate .g-clouds{position:absolute;inset:0;width:100%;height:100%;opacity:.28;mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 0%,rgba(0,0,0,.6) 12%,transparent 30%);mask-image:radial-gradient(circle at 50% 0%,#000 0%,rgba(0,0,0,.6) 12%,transparent 30%)}
-/* text and the Google button on the dark side of the planet */
-#gate .g-panel{position:absolute;left:0;right:0;bottom:0;top:var(--hz);z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding:24px 20px max(28px,env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .6s ease .1s,transform .6s cubic-bezier(.16,1,.3,1) .1s}
-#gate.ask .g-panel{opacity:1;transform:none;pointer-events:auto}
-#gate:not(.ask){cursor:pointer}
-#gate .g-panel h1{margin:0 0 8px;font-size:clamp(1.25rem,3.2vh,1.6rem);font-size:clamp(1.25rem,3.2svh,1.6rem);font-weight:700;color:#f4f6ff}
-#gate .g-panel p{margin:0 auto 22px;max-width:420px;font-size:.92rem;line-height:1.5;color:rgba(214,224,255,.72)}
-#gate .g-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);min-height:52px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;
-  background:#fff;color:#1f1f1f;font:600 1rem/1 inherit;font-family:inherit;box-shadow:0 8px 30px rgba(60,110,255,.35),0 0 0 1px rgba(255,255,255,.4);
-  transition:transform var(--fast,.12s) var(--ease,ease),box-shadow .2s,opacity .2s}
-#gate .g-btn svg{width:20px;height:20px;flex:none}
-#gate .g-btn:hover{box-shadow:0 10px 38px rgba(80,130,255,.5),0 0 0 1px #fff}
-#gate .g-btn:active{transform:scale(.97)}
-#gate .g-btn:focus-visible{outline:3px solid #9fb4ff;outline-offset:3px}
-#gate .g-btn:disabled{opacity:.6;cursor:progress}
-#gate .g-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,360px);margin:0 auto 20px;padding:4px;border-radius:14px;
-  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#gate .g-tabs button{position:relative;z-index:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:rgba(214,224,255,.7);font:600 .92rem/1 inherit;font-family:inherit;cursor:pointer;transition:color .2s}
-#gate .g-tabs button.on{color:#0b1430}
-#gate .g-tabs button:focus-visible{outline:2px solid #9fb4ff;outline-offset:2px}
-#gate .g-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(80,120,255,.35);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
-#gate .g-tabs.up .g-ind{transform:translateX(100%)}
-#gate #g-title,#gate #g-text{transition:opacity .14s ease,filter .14s ease}
-#gate .swap{opacity:0;filter:blur(3px)}
-#gate #g-msg{min-height:1.3em;margin-top:14px;font-size:.85rem;color:rgba(214,224,255,.8)}
-#gate #g-msg.bad{color:#ff9b9b}
-#gate.out{opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
-@media (prefers-reduced-motion:reduce){ #gate *,#gate{transition:none!important;animation:none!important} }
+
 /* ================= UI v3 (2026-12-17): warm palette (default) + classic option, desktop side panels, polish rules ================= */
 /* palette roles shared by both styles (classic = the original blue / purple / orange look) */
 :root{--shc:16 24 40;--on-pri:#fff;--seq:#8b5cf6;--seq-bg:#ede9fe;--seq-ink:#6d28d9;--past:#d97706;--c-saq:#059669;--c-meq:#c2410c;--case:#c2410c;--case-bg:#fff1e6;
@@ -436,10 +371,6 @@ mark,.hl{background:color-mix(in srgb,var(--star) 28%,transparent);color:inherit
 @keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes modalIn{from{transform:scale(.96) translateY(8px)}to{transform:none}}
 .blockcard{transition:transform var(--fast) var(--ease),border-color var(--dur),background-color var(--dur)}
-#gate .swap{filter:none}
-#gate #g-title,#gate #g-text{transition:opacity .14s ease}
-/* mobile: small-viewport units so the sign-in screen doesn't jump when the browser bar moves */
-@supports (height:1svh){ #gate{--hz:57svh} @media (max-height:620px){ #gate{--hz:50svh} } }
 /* line icons (replace the old emoji and symbol characters) */
 i[class^="i-"]{display:inline-block;width:1.05em;height:1.05em;flex:none;vertical-align:-.17em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .icon-btn i[class^="i-"]{width:21px;height:21px;vertical-align:middle}
@@ -490,14 +421,141 @@ input[type=range],.opted input[type=radio]{accent-color:var(--pri)}
 @media (min-width:1640px){ .rail{width:212px} .rail button span{display:inline} }
 .side .card{margin:0}
 .side-h{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.side-big{font-size:2rem;font-weight:700;line-height:1.1;margin-bottom:2px}
+.side-big{font-size:2rem;font-weight:600;line-height:1.1;margin-bottom:2px}
 .side-sep{height:1px;background:var(--line);margin:12px 0}
-.side-act .btn{width:100%;margin-top:14px}
+.side-act .btn{width:100%;margin-top:16px;padding-left:12px;padding-right:12px;overflow:hidden}
 .wk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
 .side-h+.wk{border-top:0}
 .wk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
 .wk-p{flex:none;font-size:.8rem;font-weight:600;color:var(--bad);font-variant-numeric:tabular-nums}
 .wk:hover .wk-n{color:var(--pri)}
+/* ================= UI v4 — unslop polish (2026-12-17) =================
+   Direction: studious, exact, a little warm. World: a student's desk the night before an exam.
+   Moments: the answer feedback (a margin note) and the past-year "Asked in" box. Signature: the exam-year stamp.
+   Polish pass based on unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+/* type: two weights (400/500) and 600 for rare emphasis; no uppercase tracked labels */
+b,strong{font-weight:600}
+h1,h2,h3,.wordmark b,.big,.stat .v,.side-big,.scoreline{font-weight:600}
+.btn,.chip,.seg button,.more-toggle,.rail button,.track-tag,.badge,.opt .l,.timer{font-weight:500}
+.qtext,.part-q{font-weight:500}
+.wordmark small,.side-h,.pastw{text-transform:none;letter-spacing:0}
+.wordmark small{font-size:.7rem;font-weight:500}
+.side-h,.pastw{font-size:.82rem;font-weight:500;color:var(--muted)}
+/* section labels: a small coloured dot and the name, not a filled pill */
+.track-tag{background:none!important;color:var(--muted)!important;padding:0;border-radius:0;font-size:.85rem;display:inline-flex;align-items:center;gap:8px}
+.track-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pri);flex:none}
+.track-tag.seq::before{background:var(--seq)} .track-tag.past::before{background:var(--past)}
+.track-tag[style]::before{background:var(--tc)}
+.tagline .track-tag{font-size:.8rem}
+/* meta becomes quiet text: versions, counts, difficulty, subject */
+.ver{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums slashed-zero}
+.btn .badge,.chip .badge{background:none!important;color:inherit;padding:0 0 0 2px;font-weight:400;font-variant-numeric:tabular-nums;opacity:1}
+.btn:not(.pri) .badge{color:var(--muted)} .btn:not(.pri) .badge.bad{color:var(--bad)}
+.tagline{gap:8px}
+.tagline .badge{background:none!important;padding:0;border-radius:0;color:var(--muted)!important;font-weight:400;font-size:.85rem}
+.tagline .badge+.badge::before,.tagline .track-tag+.badge::before{content:"·";margin-right:8px;color:var(--line)}
+.tagline .badge[style]{color:var(--case)!important}
+/* filters are small rounded rectangles, not pills */
+.chip{border-radius:var(--r-in)}
+/* quiet banners: a plain raised row; the one action in it carries the colour */
+.banner.info{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+.banner.info b{color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.banner.info b i{color:var(--pri)}
+.banner.info>span{color:var(--muted)}
+/* progress: one figure (% answered) over a thin bar (answered, and the correct part of it) instead of a ring on every card */
+.prog{flex:none;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.prog b{font-size:1.15rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums slashed-zero}
+.prog.sm b{font-size:.95rem}
+.pbar{position:relative;display:block;height:4px;border-radius:2px;background:var(--card2);overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.pbar .pa{background:color-mix(in srgb,var(--pri) 40%,var(--card2))}
+.pbar .pc{background:var(--ok)}
+/* spacing on the 4 px grid */
+header.top .in{padding:12px 16px}
+.btn{padding:12px 16px} .btn.sm{padding:8px 12px}
+.chip{padding:8px 12px}
+.opt{padding:12px 16px}
+.explain,.model,.stem{padding:12px 16px}
+.qtext{margin:8px 0 16px}
+.timer{padding:4px 12px}
+.row{gap:12px} .qnav{gap:8px} .blockcard{gap:16px} .track-head{gap:12px}
+.kp{padding:8px 4px} .myans{padding:12px}
+#acctBtn .dot{right:8px;top:8px;width:8px;height:8px}
+label.f{margin:16px 0 8px}
+@media (max-width:600px){ :root{--pad:12px} }
+/* the answer moment: the explanation reads like a teacher's note in the margin */
+.explain{background:var(--card);border:0;border-left:2px solid var(--pri);border-radius:0;padding:4px 0 4px 16px;margin-top:12px}
+.explain.ok{border-left-color:var(--ok)} .explain.bad{border-left-color:var(--bad)}
+/* the signature: exam-year stamps */
+.stamp{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid color-mix(in srgb,var(--past) 55%,transparent);border-radius:4px;
+  color:var(--past);font-size:.8rem;font-weight:500;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums slashed-zero}
+.pastx{background:var(--card);border-color:var(--line)}
+.pastx-h{color:var(--text);font-weight:500}
+.pastx-h .ico{color:var(--past);width:18px;height:18px}
+.pastx-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* motion: quick colour changes, no bounce or lift; one easing curve */
+.pulse{animation:none}
+.blockcard:hover{transform:none}
+@keyframes xfade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.btn.pri:hover:not(:disabled){box-shadow:0 2px 6px color-mix(in srgb,var(--pri) 22%,transparent)}
+
+/* ---------- sign-in: calm and warm (replaces the space scene) ---------- */
+html.gated,html.gated body{background:var(--bg)!important;overflow:hidden!important}
+html.gated body>*:not(#gate){visibility:hidden!important}
+#gate{position:fixed;inset:0;z-index:1000;overflow:auto;display:grid;place-items:center;background:var(--bg);color:var(--text);
+  padding:32px 24px max(32px,env(safe-area-inset-bottom));font-family:inherit;transition:opacity .3s var(--ease)}
+#gate .g-wrap{width:min(100%,1040px);display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center}
+#gate .g-main{width:100%;max-width:400px;justify-self:center}
+#gate .g-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+#gate.in .g-brand{opacity:1;transform:none}
+#gate .g-logo{width:48px;height:48px;flex:none}
+#gate .g-logo svg{width:100%;height:100%}
+#gate .g-name b{display:block;font-size:1.75rem;font-weight:600;line-height:1}
+#gate .g-name b span{color:var(--logo-q)}
+#gate .g-name small{display:block;margin-top:4px;font-size:.85rem;color:var(--muted)}
+#gate .g-panel,#gate .g-show{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+#gate.ask .g-panel,#gate.ask .g-show{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s}
+#gate.ask .g-show{transition-delay:.08s}
+#gate .g-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:24px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+#gate .g-tabs button{position:relative;z-index:1;min-height:40px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .16s var(--ease)}
+#gate .g-tabs button.on{color:var(--text)}
+#gate .g-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:8px;background:var(--card);box-shadow:0 1px 2px rgb(var(--shc) / .08),inset 0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+#gate .g-tabs.up .g-ind{transform:translateX(100%)}
+#gate #g-title{margin:0 0 8px;font-size:1.5rem;font-weight:600;line-height:1.25}
+#gate #g-text{margin:0 0 24px;color:var(--muted);line-height:1.55}
+#gate #g-title,#gate #g-text{transition:opacity .14s var(--ease)}
+#gate .swap{opacity:0}
+#gate .g-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--text);font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgb(var(--shc) / .06);
+  transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease)}
+#gate .g-btn:hover{border-color:color-mix(in srgb,var(--text) 24%,transparent)}
+#gate .g-btn:active{transform:scale(.98)}
+#gate .g-btn svg{width:18px;height:18px;flex:none}
+#gate .g-btn:disabled{opacity:.6;cursor:progress}
+#gate #g-msg{min-height:1.4em;margin-top:12px;font-size:.88rem;color:var(--muted)}
+#gate #g-msg.bad{color:var(--bad)}
+#gate.out{opacity:0;pointer-events:none}
+#gate.solo .g-panel,#gate.solo .g-show{display:none} #gate.solo .g-wrap{grid-template-columns:minmax(0,1fr)!important;justify-items:center} #gate.solo .g-main{width:auto} #gate.solo .g-brand{margin:0}
+#gate:not(.ask){cursor:pointer}
+/* the product preview: a real past-year question with its exam stamps and the margin note */
+#gate .g-show{display:none}
+@media (min-width:900px){
+  #gate .g-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:64px}
+  #gate .g-show{display:block}
+}
+#gate .g-q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgb(var(--shc) / .06)}
+#gate .g-q-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+#gate .g-q-asked{font-size:.85rem;color:var(--muted);margin-right:4px}
+#gate .g-q-lec{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+#gate .g-q-text{font-size:1.1rem;font-weight:500;line-height:1.45;margin-bottom:16px}
+#gate .g-opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;font-size:.95rem}
+#gate .g-opt .l{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:.8rem;font-weight:500}
+#gate .g-opt.ok{border-color:var(--ok);background:var(--okbg)}
+#gate .g-opt.ok .l{background:var(--ok);color:var(--on-pri)}
+#gate .g-ok{margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-size:.85rem;font-weight:500;white-space:nowrap}
+#gate .g-note{margin-top:16px;padding:4px 0 4px 16px;border-left:2px solid var(--ok);color:var(--muted);font-size:.92rem;line-height:1.55}
+@media (prefers-reduced-motion:reduce){ #gate,#gate *{transition:none!important;animation:none!important} }
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -536,7 +594,7 @@ input[type=range],.opted input[type=radio]{accent-color:var(--pri)}
         <rect x="13" y="-3.2" width="2.2" height="6.4" fill="#cbd5e1"/><rect x="15.2" y="-3.2" width="3.4" height="6.4" rx="1.2" fill="#f472b6"/>
       </g>
     </svg>
-    <div class="wordmark"><b>Med<span>Q</span></b><small>Medical Practice</small></div>
+    <div class="wordmark"><b>Med<span>Q</span></b><small>Medical practice</small></div>
   </div>
   <div class="sp"></div>
   <button class="icon-btn hide-sm" title="Review my mistakes" aria-label="Review my mistakes" onclick="openSetup({block:'all'},'review')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -598,7 +656,9 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;
 
 // a text that starts with a quote mark: the mark hangs outside the text edge
 function hang(s){ s = String(s==null?"":s); return /^[\x22\x27“‘«„]/.test(s) ? '<span class="hq">'+esc(s[0])+'</span>'+esc(s.slice(1)) : esc(s); }
-function srcNote(q){ return esc(String((q && q.src) || "").replace(/^★\s*/, "")); }
+function srcNote(q){ let s = String((q && q.src) || "").replace(/^★\s*/, "");
+  if(/^[^:]*asked \d+×/i.test(s)){ const i = s.indexOf(" — "); s = i >= 0 ? s.slice(i + 3) : ""; }   // the exams are already in the "Asked in" box
+  return esc(s); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function fmtTime(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0"); }
@@ -615,16 +675,11 @@ function pickFile(accept, cb){
   inp.click();
 }
 function ring(answered, correct, size){
-  // outer = % answered (blue), inner = % correct of answered (green)
-  size = size||64; const c=size/2, r1=c-4, r2=c-11, C1=2*Math.PI*r1, C2=2*Math.PI*r2;
-  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-   <circle cx="${c}" cy="${c}" r="${r1}" fill="none" stroke="var(--card2)" stroke-width="6"/>
-   <circle cx="${c}" cy="${c}" r="${r1}" fill="none" stroke="var(--pri)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C1*answered/100} ${C1}" transform="rotate(-90 ${c} ${c})"/>
-   <circle cx="${c}" cy="${c}" r="${r2}" fill="none" stroke="var(--card2)" stroke-width="5"/>
-   <circle cx="${c}" cy="${c}" r="${r2}" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C2*correct/100} ${C2}" transform="rotate(-90 ${c} ${c})"/>
-   <text x="${c}" y="${c+5}" text-anchor="middle" style="font-size:${size>60?14:11}px">${answered}%</text></svg>`;
+  // progress figure: the number is % answered; the thin bar shows answered (accent tint) and the correct part of it (green)
+  size = size||64;
+  return `<div class="prog${size<56?' sm':''}" style="width:${size}px" role="img" aria-label="${answered}% answered, ${correct}% correct"><b>${answered}%</b><span class="pbar"><i class="pa" style="width:${answered}%"></i><i class="pc" style="width:${correct}%"></i></span></div>`;
 }
-const LEGEND = `<div class="legend"><span><i style="background:var(--pri)"></i>answered</span><span><i style="background:var(--ok)"></i>correct</span></div>`;
+const LEGEND = `<div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>answered</span><span><i style="background:var(--ok)"></i>correct</span></div>`;
 
 /* ============================== bank loading ============================== */
 window.QBANKS = window.QBANKS || [];
@@ -691,11 +746,11 @@ function pastExamBox(b, q){
   if(!b.past) return "";
   const ex = q.asked || [q.exam], rel = srcExams(b, q.src).filter(n=>!ex.includes(n));
   return `<div class="pastx"><div class="pastx-h">${CAL_ICO} Asked in ${ex.length>1 ? ex.length+" exams" : "the exam"}</div>
-    <div class="pastx-l">${ex.map(n=>esc(examTitle(b, n))).join(" · ")}</div>${rel.length?`<div class="pastx-r">Same idea also came in: ${rel.map(n=>esc(examTitle(b, n))).join(" · ")}</div>`:""}</div>`;
+    <div class="pastx-l">${ex.map(n=>`<span class="stamp">${esc(examTitle(b, n))}</span>`).join("")}</div>${rel.length?`<div class="pastx-r">Same idea also came in: ${rel.map(n=>esc(examTitle(b, n))).join(" · ")}</div>`:""}</div>`;
 }
 function srcText(b, q){
   const l = lecInfo(b, q.lec);
-  if(b.past) return `Source: ${esc(b.short)} past exam — ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(" · ")}${q.lec?` · Week ${l.week} · Lecture ${q.lec} (${esc(l.title)})`:""}${q.src?" · "+srcNote(q):""}`;
+  if(b.past) return `Source: ${esc(b.short)} past exam — ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(" · ")}${q.lec?` · Week ${l.week} · Lecture ${q.lec} (${esc(l.title)})`:""}${srcNote(q)?" · "+srcNote(q):""}`;
   return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"—")}`;
 }
 function tagText(b, q){
@@ -868,19 +923,19 @@ function reminderBanner(){
   const days = (Date.now() - (last || firstUse)) / 864e5;
   const snooze = LS.get("snoozeUntil", 0);
   if(days < 7 || Date.now() < snooze || (window.SYNC && SYNC.signedIn())) return "";   // signed in = already saved in the cloud
-  return `<div class="banner warn"><b><i class=i-save></i> Weekly backup:</b> <span style="flex:1">Export your progress so you never lose it${last?" (last export "+Math.floor(days)+" days ago)":""}.</span>
+  return `<div class="banner warn"><b><i class=i-save></i> Weekly backup</b> <span style="flex:1">Export your progress so you never lose it${last?" (last export "+Math.floor(days)+" days ago)":""}.</span>
     <button class="btn sm pri" onclick="exportProgress()">Export now</button><button class="btn sm ghost" onclick="LS.set('snoozeUntil',Date.now()+3*864e5);go('home')">Later</button></div>`;
 }
 function renderHome(){
   let h = reminderBanner();
   const resume = LS.get("session", null);
   if(resume && resume.items && resume.idx < resume.items.length && !resume.done){
-    h += `<div class="banner info"><b><i class=i-play></i> Unfinished MCQ session:</b><span style="flex:1">${esc(scopeLabel(resume.scope))} — ${resume.mode} — question ${resume.idx+1}/${resume.items.length}</span>
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished MCQ session</b><span style="flex:1">${esc(scopeLabel(resume.scope))} — ${resume.mode} — question ${resume.idx+1}/${resume.items.length}</span>
       <button class="btn sm pri" onclick="resumeSession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('session');go('home')}">Discard</button></div>`;
   }
   const eres = LS.get("esession", null);
   if(eres && eres.items && eres.items.length){
-    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session:</b><span style="flex:1">${esc(eScopeLabel(eres.scope))} — ${eres.mode}${eres.phase==='mark'?' (marking)':''} — question ${eres.idx+1}/${eres.items.length}</span>
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session</b><span style="flex:1">${esc(eScopeLabel(eres.scope))} — ${eres.mode}${eres.phase==='mark'?' (marking)':''} — question ${eres.idx+1}/${eres.items.length}</span>
       <button class="btn sm pri" onclick="resumeESession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('esession');go('home')}">Discard</button></div>`;
   }
   h += `<div class="tracks"><section>${mcqColumn()}</section><section>${essayColumn()}</section></div>`;
@@ -890,7 +945,7 @@ function renderHome(){
 function pastSection(){
   const mb = BANKS.filter(b=>b.past), eb = EB.filter(b=>b.past);
   const ids = [...new Set(mb.map(b=>b.id).concat(eb.map(b=>b.id)))];
-  let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">PAST YEARS</span><h2>Past years questions</h2></div>`;
+  let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">Past years</span><h2>Past years questions</h2></div>`;
   if(!ids.length) return h + `<div class="card empty"><i class=i-book></i> No past-year questions yet.<br><span class="small">They will appear here by block → exam (Mid / Final, year) → week → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
   const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length, mrep = all.filter(q=>(q.rep||1)>1).length;
   const eall = eb.flatMap(b=>b.qs), saq = eall.filter(q=>q.type!=="MEQ"), meq = eall.filter(q=>q.type==="MEQ");
@@ -900,14 +955,14 @@ function pastSection(){
   h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:14px;cursor:pointer" onclick="togglePast()">
      ${ring(sm.pa, sm.pc, 60)}
      <div style="flex:1;min-width:200px"><b>Past years exams</b>
-       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ — no repeats (repeated questions marked <i class=i-star-on></i>)</div>
-       <div class="muted small">${esc(exams.join(" · "))}</div></div>
-     <button class="btn ${open?'':'pri'}" onclick="event.stopPropagation();togglePast()">${open?"Hide sections <i class=i-chev-u></i>":"Show sections <i class=i-chev-d></i>"}</button>
+       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ from ${exams.length} exams, each question once</div>
+       <div class="muted small">${exams.length ? esc(exams[0])+" to "+esc(exams[exams.length-1]) : ""}</div></div>
+     <button class="btn" onclick="event.stopPropagation();togglePast()">${open?"Hide sections <i class=i-chev-u></i>":"Show sections <i class=i-chev-d></i>"}</button>
    </div></div>`;
   if(open){
     const blk = ids.length===1 ? ids[0] : "all";
     const sub = (title, tag, color, n, info, btns) => `<div class="card" style="margin:0">
-       <div class="row" style="gap:8px"><span class="badge" style="background:${color};color:var(--on-pri)">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
+       <div class="row" style="gap:8px"><span class="track-tag" style="--tc:${color}">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
        <div class="muted small" style="margin:6px 0 8px">${info}</div><div class="row" style="gap:6px;flex-wrap:wrap">${btns}</div></div>`;
     const esc1 = (o) => JSON.stringify(o).replace(/"/g,"'");
     const eBtns = (type, list) => { const wk = list.filter(eIsMistake).length, rp = list.filter(q=>(q.rep||1)>1).length, pr = esc1({type:[type]});
@@ -947,7 +1002,7 @@ function mcqColumn(){
   for(const b of BANKS.filter(b=>!b.past)){
     const s = summarize(b.qs), mis = b.qs.filter(isMistake).length;
     h += `<div class="card blockcard" onclick="go('block',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
-      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="badge">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
+      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
       <div class="muted small">${s.n} MCQs · ${s.pc}% correct${mis?` · <span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
@@ -959,7 +1014,7 @@ function essayColumn(){
   let h = `<div class="track-head"><span class="track-tag seq">SEQ · MEQ</span><h2>Written questions</h2></div>
    <div class="card" style="margin-bottom:12px"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
      <div class="muted small">${nS} SEQ · ${nM} MEQ · ${sm.ans} attempted · avg score ${sm.avg}%</div>
-     <div class="legend"><span><i style="background:var(--pri)"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
+     <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:10px">
        <button class="btn pri" onclick="openESetup({block:'all'},'practice')"><i class=i-play></i> Practice</button>
        <button class="btn" onclick="openESetup({block:'all'},'exam')"><i class=i-timer></i> Exam</button>
@@ -970,7 +1025,7 @@ function essayColumn(){
   for(const b of EB.filter(b=>!b.past)){
     const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
     h += `<div class="card blockcard" onclick="go('eblock',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
-      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="badge" style="background:var(--seq-bg);color:var(--seq-ink)">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
+      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
       <div class="muted small">${b.qs.length} questions · avg ${s.avg}%${mis?` · <span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
@@ -984,7 +1039,7 @@ function renderBlock(){
   const subs = [...new Set(b.qs.map(q=>q.subj))].sort();
   let h = `<div class="row small muted" style="margin-bottom:6px"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}${b.past?" · MCQ":""}</div>
    <div class="card" style="margin-bottom:16px"><div class="row">${ring(s.pa,s.pc,80)}
-     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px">${b.past?'<span class="track-tag past">PAST · MCQ</span>':''}<h1 style="margin:0">${esc(b.name)}</h1><span class="badge">Bank v${esc(b.version)}</span></div>
+     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px">${b.past?'<span class="track-tag past">Past · MCQ</span>':''}<h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
      <div class="muted small">${s.n} questions · ${s.ans} answered · ${s.cor} correct${b.updated?" · updated "+esc(b.updated):""}</div>${LEGEND}</div></div>
      <div class="row" style="margin-top:12px">
        <button class="btn pri" onclick="openSetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
@@ -1108,7 +1163,7 @@ function renderQuiz(){
      <div class="progress"><div style="width:${pct(done,SES.items.length)}%"></div></div>
      <span class="timer" id="timer">0:00</span></div>
    <div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">Past</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span>${q.custom?'<span class="badge gray">my question</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
@@ -1150,7 +1205,7 @@ function startTimer(){
   const tick = () => {
     const el = $("#timer"); if(!el || !SES) return;
     const e = (Date.now()-SES.start)/1000;
-    if(SES.limit){ const left = SES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up!"); finish(true); } }
+    if(SES.limit){ const left = SES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up"); finish(true); } }
     else el.textContent = fmtTime(e);
   };
   tick(); TIMER = setInterval(tick, 1000);
@@ -1224,7 +1279,7 @@ function renderReviewList(){
   r.items.forEach((x,i)=>{ const q=QMAP[x.id]; if(!q) return; const b=bank(q.block);
     h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${i+1}. ${tagText(b,q)} · ${b.past?srcNote(q):"slide "+esc(q.slide||"—")} · ${x.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">wrong</span>'}</div>
      <div style="font-weight:600;margin:4px 0 8px">${esc(q.q)}</div>
-     ${q.o.map((o,oi)=>`<div class="small" style="padding:3px 0;${oi===q.a?'color:var(--ok);font-weight:700':oi===x.pick?'color:var(--bad);text-decoration:line-through':''}">${LETTERS[oi]}) ${esc(o)}</div>`).join("")}
+     ${q.o.map((o,oi)=>`<div class="small" style="padding:3px 0;${oi===q.a?'color:var(--ok);font-weight:600':oi===x.pick?'color:var(--bad);text-decoration:line-through':''}">${LETTERS[oi]}) ${esc(o)}</div>`).join("")}
      <div class="explain small" style="margin-top:8px">${esc(q.x)}${!x.ok && x.pick!=null && q.w && q.w[x.pick] ? "<br><b>Your choice:</b> "+esc(q.w[x.pick]):""}</div></div>`; });
   $("#app").innerHTML = h;
 }
@@ -1253,7 +1308,7 @@ function renderSettings(){
 
 /* ============================== DATA: backup / import / export ============================== */
 function renderData(){
-  const blocks = BANKS.map(b=>{ const p=prog(b.id); const n=Object.keys(p.q).length; return `<tr><td><b>${esc(b.short)}</b> <span class="badge">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${n} tracked</td>
+  const blocks = BANKS.map(b=>{ const p=prog(b.id); const n=Object.keys(p.q).length; return `<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${n} tracked</td>
     <td style="text-align:right;white-space:nowrap"><span class="row" style="flex-wrap:nowrap;justify-content:flex-end;gap:8px"><button class="btn sm" onclick="exportBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep"></span><button class="btn sm danger" onclick="resetBlock('${b.id}')">Reset progress</button></span>${b.imported?` <button class="btn sm danger" onclick="removeImported('${b.id}')">Remove</button>`:""}</td></tr>`; }).join("");
   const last = LS.get("lastExport", 0);
   $("#app").innerHTML = `<h1>Backup, import &amp; export</h1>
@@ -1264,7 +1319,7 @@ function renderData(){
     <div class="row" style="margin-bottom:10px"><button class="btn pri" onclick="importBank()"><i class=i-upload></i> Import question bank</button></div>
     ${LS.get("importedPBanks",[]).length?`<h3 style="margin-top:6px">Imported past-years banks</h3><table class="t">${LS.get("importedPBanks",[]).map(p=>`<tr><td><b>${esc(p.short||p.id)}</b> past <span class="badge">v${esc(p.version||"1.0")}</span></td><td>${(p.questions||[]).length} MCQ · ${(p.essays||[]).length} SEQ/MEQ</td><td style="text-align:right"><button class="btn sm danger" onclick="LS.set('importedPBanks',LS.get('importedPBanks',[]).filter(x=>x.id!=='${p.id}'));buildBanks();buildEBanks();renderData()">Remove</button></td></tr>`).join("")}</table>`:""}
     <h3 style="margin-top:6px">MCQ banks</h3><table class="t">${blocks || "<tr><td class='muted'>No banks</td></tr>"}</table>
-    <h3 style="margin-top:16px">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="badge">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
+    <h3 style="margin-top:16px">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
       <td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span><button class="btn sm danger" onclick="if(confirm('Reset ALL SEQ/MEQ progress for ${b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
 }
 function exportProgress(){
@@ -1529,9 +1584,9 @@ function renderEBlock(){
   const nS = b.qs.filter(q=>q.type==="SEQ").length, nM = b.qs.length-nS;
   let h = `<div class="row small muted" style="margin-bottom:6px"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)} · SEQ/MEQ</div>
    <div class="card" style="margin-bottom:16px"><div class="row">${ring(s.pa,s.pc,80)}
-     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px"><span class="track-tag ${b.past?'past':'seq'}">${b.past?'PAST · ':''}SEQ · MEQ</span><h1 style="margin:0">${esc(b.name)}</h1><span class="badge" style="background:var(--seq-bg);color:var(--seq-ink)">Bank v${esc(b.version)}</span></div>
+     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px"><span class="track-tag ${b.past?'past':'seq'}">${b.past?'Past · ':''}SEQ · MEQ</span><h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
      <div class="muted small">${nS} SEQ · ${nM} MEQ · ${s.ans} attempted · average score ${s.avg}%</div>
-     <div class="legend"><span><i style="background:var(--pri)"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
+     <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:12px">
        <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
        <button class="btn" onclick="openESetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
@@ -1660,7 +1715,7 @@ function renderEQuiz(){
      <span class="timer" id="etimer">${marking?"marking":"0:00"}</span></div>`;
   if(marking) h += `<div class="banner info" style="margin-bottom:12px"><i class=i-check></i> Tick each key point your answer covered. Be honest — this is your score.</div>`;
   h += `<div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">Past</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span><span class="badge gray">${q.marks} marks</span>
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
@@ -1713,7 +1768,7 @@ function eStartTimer(){
     const el = $("#etimer"); if(!el || !ESES) return;
     const e = (Date.now()-ESES.start)/1000;
     if(ESES.limit && ESES.phase==="write"){ const left = ESES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60);
-      if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up! Now mark your answers."); eSubmit(true); } }
+      if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up. Now mark your answers"); eSubmit(true); } }
     else el.textContent = fmtTime(e);
   };
   tick(); TIMER = setInterval(tick, 1000);
@@ -1832,14 +1887,14 @@ function afterPaint(){
 function flash(el, cls){ if(REDUCED) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener("animationend", ()=>el.classList.remove(cls), {once:true}); }
 function animateEnter(dir){
   const app = $("#app"); if(REDUCED || !dir || !app.animate) { LAST_TAP = null; return; }
-  const ease = "cubic-bezier(.2,.8,.2,1)";
+  const ease = "cubic-bezier(.22,1,.36,1)";
   if(dir===1 && LAST_TAP && Date.now()-LAST_TAP.t < 1500){
     // the page grows out of the element you tapped
     const r = LAST_TAP.r, a = app.getBoundingClientRect();
     const top = Math.max(0, r.top-a.top), left = Math.max(0, r.left-a.left), right = Math.max(0, a.right-r.right), bottom = Math.max(0, a.height-(r.bottom-a.top));
-    app.animate([{clipPath:`inset(${top}px ${right}px ${bottom}px ${left}px round 14px)`, opacity:.35},{clipPath:"inset(0px 0px 0px 0px round 0px)", opacity:1}], {duration:280, easing:ease});
+    app.animate([{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none"}], {duration:240, easing:ease});
   } else {
-    app.animate([{opacity:0, transform:`translateX(${dir<0?-14:14}px)`},{opacity:1, transform:"none"}], {duration:220, easing:ease});
+    app.animate([{opacity:0, transform:`translateX(${dir<0?-8:8}px)`},{opacity:1, transform:"none"}], {duration:220, easing:ease});
   }
   LAST_TAP = null;
 }
@@ -2166,31 +2221,39 @@ loadBanks().then(()=>{
   const G_LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
   /* showGate(true)  = app start: the space intro plays, then → the app (signed in) or → Sign in / Create account (not signed in)
      showGate(false) = straight to Sign in / Create account (after signing out) */
+  /* the sign-in screen shows the product: a real past-year question with its exam stamps and the note that explains it */
+  const GATE_PREVIEW = `<div class="g-q">
+      <div class="g-q-top"><span class="g-q-asked">Asked in</span><span class="stamp">Mid 2025-2026</span><span class="stamp">Mid 2024-2025</span><span class="stamp">Mid 2022-2023</span></div>
+      <div class="g-q-lec">Week 4 · L36 Parasympathetic nervous system</div>
+      <div class="g-q-text">Parasympathetic terminal ganglia lie near or inside the wall of the organ. This:</div>
+      <div class="g-opt"><span class="l">a</span>Allows widespread mass discharge</div>
+      <div class="g-opt ok"><span class="l">b</span>Limits divergence and gives localized parasympathetic effects<span class="g-ok"><i class=i-check></i> Correct</span></div>
+      <div class="g-opt"><span class="l">c</span>Increases the speed of conduction</div>
+      <div class="g-note">Because the ganglia are in or near the organ, each preganglionic fibre diverges little, so the effects stay local.</div>
+    </div>`;
   function showGate(intro){
     if($("#gate")) return;
     document.documentElement.classList.add("gated");
     const mark = (document.querySelector(".brand .mark")||{}).outerHTML || "";
     const g = document.createElement("div"); g.id = "gate";
+    if(intro && meta.uid) g.classList.add("solo");   // signed in: only the name, centred, then straight into the app
     g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
-    g.innerHTML = `<div class="g-stars"></div><div class="g-stars g-twinkle"></div>
-      <div class="g-sun"></div><div class="g-flare"></div>
-      <div class="g-rise"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical Practice</small></div></div>
-      <div class="g-earth"><svg class="g-clouds" aria-hidden="true"><filter id="g-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .011" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 1  0 0 0 2.2 -1.15"/></filter><rect width="100%" height="100%" filter="url(#g-noise)"/></svg></div>
-      <div class="g-panel">
-        ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
-            <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
-        <h1 id="g-title">${WEB ? "" : "MedQ lives online now"}</h1>
-        <p id="g-text">${WEB ? "" : "Open MedQ on the web to sign in. Any progress saved in this copy comes with you."}</p>
-        ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span id="g-btn-t"></span></button>`
-              : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
-        <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
-      </div>`;
+    g.innerHTML = `<div class="g-wrap">
+      <div class="g-main">
+        <div class="g-brand"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical practice</small></div></div>
+        <div class="g-panel">
+          ${WEB ? `<div class="g-tabs" role="tablist" aria-label="Sign in or create an account">
+              <button role="tab" id="g-tab-in" onclick="SYNC.gateMode('in')">Sign in</button><button role="tab" id="g-tab-up" onclick="SYNC.gateMode('up')">Create account</button><i class="g-ind"></i></div>` : ""}
+          <h1 id="g-title">${WEB ? "" : "Open MedQ on the web"}</h1>
+          <p id="g-text">${WEB ? "" : "Sign-in works on the website. Any progress saved in this copy comes with you."}</p>
+          ${WEB ? `<button class="g-btn" id="g-google" onclick="SYNC.google()">${G_LOGO}<span id="g-btn-t"></span></button>`
+                : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
+          <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
+        </div>
+      </div>
+      <div class="g-show" aria-hidden="true">${GATE_PREVIEW}</div>
+    </div>`;
     document.body.appendChild(g);
-    // star field: one element with many tiny shadows per layer (cheap to draw)
-    const sky = (n, max) => { const s = []; for(let i=0;i<n;i++){ const x = Math.random()*100, y = Math.random()*max, a = (.25 + Math.random()*.75).toFixed(2), r = Math.random() < .12 ? 1 : 0;
-      s.push(`${x.toFixed(2)}vw ${y.toFixed(2)}vh 0 ${r}px rgba(255,255,255,${a})`); } return s.join(","); };
-    g.querySelector(".g-stars").style.boxShadow = sky(170, 70);
-    g.querySelector(".g-twinkle").style.boxShadow = sky(40, 60);
     if(WEB) gateMode(known() ? "in" : "up", true);
     void g.offsetWidth; g.classList.add("in");     // start the opening animation (works even in a background tab)
     if(!intro) return askSignIn();
@@ -2198,7 +2261,7 @@ loadBanks().then(()=>{
     const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
     g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
     window.addEventListener("keydown", next);
-    setTimeout(next, REDUCED ? 700 : 2700);         // the logo finishes rising at ~2 s, a short hold, then on
+    setTimeout(next, REDUCED ? 500 : 1500);         // the name fades in (0.4 s), a short hold, then on
   }
   function askSignIn(){
     const g = $("#gate"); if(!g) return;
@@ -2208,7 +2271,7 @@ loadBanks().then(()=>{
   function hideGate(){
     const g = $("#gate"); document.documentElement.classList.remove("gated");
     if(!g) return;
-    g.classList.add("out"); setTimeout(()=>g.remove(), REDUCED ? 0 : 650);
+    g.classList.add("out"); setTimeout(()=>g.remove(), REDUCED ? 0 : 320);
   }
   /* Sign in  = an account made before (on any device).  Create account = first time.  Both are one tap with Google;
      Google tells us whether the account is new, so picking the "wrong" tab still works. */
@@ -2219,8 +2282,8 @@ loadBanks().then(()=>{
     gMode = m === "up" ? "up" : "in";
     const g = $("#gate"); if(!g) return;
     const T = gMode === "in"
-      ? {h:"Welcome back", p:"Sign in with the Google account you used before — your progress is waiting for you, right where you left it.", b:"Sign in with Google"}
-      : {h:"Create your account", p:"One tap with Google, no password to remember. Your progress is saved to your account and follows you to every device. Only you can see it.", b:"Create account with Google"};
+      ? {h:"Sign in to MedQ", p:"Use the Google account you signed in with before. Your progress is where you left it.", b:"Sign in with Google"}
+      : {h:"Create your MedQ account", p:"One tap with Google, no password to remember. Your progress is saved to your account, follows you to every device, and only you can see it.", b:"Create account with Google"};
     const set = () => { $("#g-title").textContent = T.h; $("#g-text").textContent = T.p; $("#g-btn-t").textContent = T.b; };
     for(const x of ["in","up"]){ const t = $("#g-tab-"+x); t.setAttribute("aria-selected", String(x===gMode)); t.classList.toggle("on", x===gMode); }
     g.querySelector(".g-tabs").classList.toggle("up", gMode==="up");
@@ -2376,10 +2439,10 @@ function paintSide(){
   const mis = all.filter(isMistake).length;
   const resume = LS.get("session", null), eres = LS.get("esession", null);
   let cont;
-  if(resume && resume.items && resume.idx < resume.items.length && !resume.done) cont = `<button class="btn pri" onclick="resumeSession()"><i class=i-play></i> Resume MCQ session</button>`;
-  else if(eres && eres.items && eres.items.length) cont = `<button class="btn pri" onclick="resumeESession()"><i class=i-play></i> Resume SEQ/MEQ session</button>`;
-  else if(mis) cont = `<button class="btn pri" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Review ${mis} mistake${mis===1?"":"s"}</button>`;
-  else cont = `<button class="btn pri" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Start practice</button>`;
+  if(resume && resume.items && resume.idx < resume.items.length && !resume.done) cont = `<button class="btn" onclick="resumeSession()"><i class=i-play></i> Resume MCQ</button>`;
+  else if(eres && eres.items && eres.items.length) cont = `<button class="btn" onclick="resumeESession()"><i class=i-play></i> Resume SEQ/MEQ</button>`;
+  else if(mis) cont = `<button class="btn" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Review ${mis} mistake${mis===1?"":"s"}</button>`;
+  else cont = `<button class="btn" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Start practice</button>`;
   el.innerHTML = `<div class="card"><div class="side-h">Today</div>
       <div class="side-big">${today + eToday}</div>
       <div class="muted small">${today} MCQ${eToday?` · ${eToday} SEQ/MEQ`:""} answered today${today?` · ${pct(todayOk, today)}% correct`:""}</div>
