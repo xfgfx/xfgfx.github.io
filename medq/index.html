@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedQ — Medical Practice</title>
 <meta name="description" content="MedQ — MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#F5F7F7">
 <link rel="canonical" href="https://xfgfx.github.io/medq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedQ">
@@ -599,6 +599,52 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 .week .lecs>.in{overflow:visible}
 @keyframes lecIn{from{opacity:0;transform:translate3d(0,-4px,0)}to{opacity:1;transform:none}}
 header.top{will-change:transform}
+/* ================= Clinical white (default from 2026-12-17) — hospital white, scrub teal, navy; atlas touches: artery red for wrong, bone for past exams ================= */
+:root[data-palette="clinical"]{
+  --bg:#F5F7F7;--card:#FFFFFF;--card2:#EEF2F2;--text:#0E1416;--muted:#56616A;--line:#DFE5E5;
+  --pri:#0F766E;--pri2:#E3F1EF;--on-pri:#fff;
+  --seq:#1E3A5F;--seq-bg:#E6EDF5;--seq-ink:#1E3A5F;
+  --past:#7A6A45;--c-saq:#1E3A5F;--c-meq:#2B4A70;--case:#0F766E;--case-bg:#E3F1EF;
+  --ok:#15803D;--okbg:#E8F5EC;--bad:#B42318;--badbg:#FBE9E7;--warn:#8A6514;--warnbg:#F7EFDD;--star:#B7791F;
+  --logo-m:#0F766E;--logo-q:#1E3A5F;--shc:15 40 45}
+:root[data-palette="clinical"][data-theme="dark"]{
+  --bg:#0B0F10;--card:#121819;--card2:#1A2224;--text:#E6EDED;--muted:#9AA7AB;--line:#263133;
+  --pri:#2DD4BF;--pri2:#0F2A28;--on-pri:#0B0F10;
+  --seq:#8FB3D9;--seq-bg:#172434;--seq-ink:#B8D0EA;
+  --past:#CDBE97;--c-saq:#8FB3D9;--c-meq:#B8D0EA;--case:#5EEAD4;--case-bg:#0F2A28;
+  --ok:#4ADE80;--okbg:#12261A;--bad:#F2706A;--badbg:#34181A;--warn:#E2B76B;--warnbg:#2E2512;--star:#E8B54E;
+  --logo-m:#2DD4BF;--logo-q:#8FB3D9;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .45)}
+/* ================= UI v6 (2026-12-17): the College of Medicine builds itself on the intro ================= */
+/* the drawing sits along the bottom of the sign-in screen; content is centred in the space above it */
+#gate{--scene:clamp(120px,30svh,300px);padding-bottom:calc(var(--scene) + 16px)}
+#gate .g-scene{position:fixed;left:0;right:0;bottom:0;height:var(--scene);z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+#gate .g-wrap{position:relative;z-index:1}
+#gate .gb{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
+/* lines: ink at reading weight, the terracotta-style colonnade in the accent */
+#gate .gb-l{fill:none;stroke:color-mix(in srgb,var(--text) 55%,transparent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#gate .gb-road{stroke:color-mix(in srgb,var(--text) 18%,transparent)}
+#gate .gb-beam{stroke:var(--past);stroke-width:2.5}
+#gate .gb-lamp{stroke:color-mix(in srgb,var(--text) 45%,transparent)}
+#gate .gb-fill rect{fill:var(--card)}
+#gate .gb-win{fill:color-mix(in srgb,var(--text) 10%,var(--card));stroke:color-mix(in srgb,var(--text) 30%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+#gate .gb-col{fill:var(--past)}
+#gate .gb-txt{fill:color-mix(in srgb,var(--text) 70%,transparent);font-size:14px;font-weight:500;letter-spacing:0}
+/* the build: lines draw, columns rise from the ground, walls and windows fade in, the names come last (about 1 s, transform/opacity/dash only) */
+#gate .gb-l{stroke-dasharray:1;stroke-dashoffset:1}
+#gate .gb-col{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+#gate .gb-fill,#gate .gb-win,#gate .gb-txt{opacity:0}
+#gate.in .gb-l{animation:gbDraw .5s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb-col{animation:gbRise .42s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb-fill{animation:gbFade .4s var(--ease) var(--d,0ms) forwards}
+#gate.in .gb-win,#gate.in .gb-txt{animation:gbFade .26s var(--ease) var(--d,0ms) forwards}
+@keyframes gbDraw{to{stroke-dashoffset:0}}
+@keyframes gbRise{to{transform:scaleY(1)}}
+@keyframes gbFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  #gate .gb-l{stroke-dashoffset:0} #gate .gb-col{transform:none} #gate .gb-fill,#gate .gb-win,#gate .gb-txt{opacity:1}
+}
+/* signed in: the name above the building, then straight into the app */
+#gate.solo{padding-bottom:calc(var(--scene) + 32px)}
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -610,7 +656,7 @@ header.top{will-change:transform}
   if(fresh || !signed) document.documentElement.classList.add("gated"); })();
 /* colour style + light/dark before the first paint (no flash) */
 (function(){ var d = document.documentElement, s = {}; try{ s = JSON.parse(localStorage.getItem("mcqseq.settings")) || {}; }catch(e){}
-  d.setAttribute("data-palette", s.palette || "warm"); var th = s.theme || "auto";
+  d.setAttribute("data-palette", (s.paletteSet && s.palette) || "clinical"); var th = s.theme || "auto";
   if(th === "auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; d.setAttribute("data-theme", th); })();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -689,7 +735,7 @@ const LS = {
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(P)) out.push(k.slice(P.length)); } }catch(e){} return out; }
 };
 
-const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", palette:"warm", weighted:true, ecount:5, eMinPerMark:1};
+const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", palette:"clinical", weighted:true, ecount:5, eMinPerMark:1};
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 function saveSettings(){ LS.set("settings", S); applySettings(); }
 const ICON_SUN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -699,7 +745,7 @@ function applySettings(){
   let th = S.theme;
   if(th==="auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", th);
-  document.documentElement.setAttribute("data-palette", S.palette || "warm");
+  document.documentElement.setAttribute("data-palette", (S.paletteSet && S.palette) || "clinical");
   const mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#FAF7F2");
   const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? ICON_SUN : ICON_MOON;
 }
@@ -1362,8 +1408,8 @@ function renderSettings(){
    <label class="f">Smart practice (show my mistakes &amp; new questions more often)</label>${seg("weighted",[[true,"On"],[false,"Off"]])}
    <label class="f">Font size: ${S.font}px</label><input type="range" min="14" max="24" value="${S.font}" style="width:100%;max-width:320px" oninput="S.font=+this.value;saveSettings();this.previousElementSibling.textContent='Font size: '+this.value+'px'">
    <label class="f">Theme</label>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}
-   <label class="f">Colour style</label>${seg("palette",[["warm","Warm"],["classic","Classic blue"]])}
-   <div class="muted small">Warm is the default. Classic blue is the original MedQ look. Both work in light and dark.</div>
+   <label class="f">Colour style</label><div class="seg">${[["clinical","Clinical white"],["warm","Warm"],["classic","Classic blue"]].map(([v,l])=>`<button class="${(S.paletteSet?S.palette:"clinical")===v?'on':''}" onclick="S.palette='${v}';S.paletteSet=true;saveSettings();renderSettings()">${l}</button>`).join("")}</div>
+   <div class="muted small">Clinical white is the default. Warm and Classic blue are the earlier looks. All three work in light and dark.</div>
    <div class="row" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Danger zone</span><button class="btn danger" onclick="if(confirm('Reset settings to default?')){S=Object.assign({},DEFAULT_SETTINGS);saveSettings();renderSettings()}">Reset settings</button></div>
   </div>`;
 }
@@ -2293,6 +2339,54 @@ loadBanks().then(()=>{
       <div class="g-opt"><span class="l">c</span>Increases the speed of conduction</div>
       <div class="g-note">Because the ganglia are in or near the organ, each preganglionic fibre diverges little, so the effects stay local.</div>
     </div>`;
+  /* the College of Medicine, Jouf University: front elevation drawn in lines; it builds itself from the ground up on the intro */
+  const GATE_BUILDING = `<svg class="gb" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g class="gb-fill" style="--d:380ms">
+      <rect x="60" y="150" width="240" height="190"/><rect x="300" y="80" width="80" height="260"/><rect x="292" y="64" width="96" height="16"/>
+      <rect x="380" y="140" width="90" height="200"/><rect x="470" y="60" width="80" height="280"/><rect x="462" y="44" width="96" height="16"/>
+      <rect x="550" y="120" width="250" height="220"/><rect x="800" y="110" width="340" height="230"/><rect x="1040" y="94" width="80" height="16"/>
+    </g>
+    <path class="gb-l gb-ground" pathLength="1" style="--d:0ms" d="M-600 340H1800"/>
+    <path class="gb-l gb-road" pathLength="1" style="--d:60ms" d="M-600 354Q600 344 1800 358"/>
+    <path class="gb-l" pathLength="1" style="--d:120ms" d="M60 340V150H300V340M60 180H300"/>
+    <path class="gb-l" pathLength="1" style="--d:180ms" d="M300 340V80H380V340M292 80V64H388V80Z"/>
+    <path class="gb-l" pathLength="1" style="--d:240ms" d="M380 140H470"/>
+    <path class="gb-l" pathLength="1" style="--d:260ms" d="M470 340V60H550V340M462 60V44H558V60Z"/>
+    <path class="gb-l" pathLength="1" style="--d:320ms" d="M550 340V120H800V340"/>
+    <path class="gb-l" pathLength="1" style="--d:380ms" d="M800 340V110H1140V340M1040 110V94H1120V110"/>
+    <g class="gb-wins">
+      <rect class="gb-win" style="--d:560ms" x="80" y="195" width="18" height="24"/><rect class="gb-win" style="--d:575ms" x="110" y="195" width="18" height="24"/>
+      <rect class="gb-win" style="--d:590ms" x="150" y="195" width="18" height="24"/><rect class="gb-win" style="--d:605ms" x="180" y="195" width="18" height="24"/>
+      <rect class="gb-win" style="--d:620ms" x="220" y="195" width="18" height="24"/><rect class="gb-win" style="--d:635ms" x="250" y="195" width="18" height="24"/>
+      <rect class="gb-win" style="--d:600ms" x="95" y="250" width="30" height="30"/><rect class="gb-win" style="--d:620ms" x="165" y="250" width="30" height="30"/><rect class="gb-win" style="--d:640ms" x="235" y="250" width="30" height="30"/>
+      <rect class="gb-win" style="--d:620ms" x="325" y="100" width="30" height="40"/><rect class="gb-win" style="--d:640ms" x="325" y="160" width="30" height="40"/><rect class="gb-win" style="--d:660ms" x="325" y="220" width="30" height="40"/><rect class="gb-win" style="--d:680ms" x="322" y="282" width="36" height="58"/>
+      <rect class="gb-win" style="--d:650ms" x="392" y="160" width="12" height="24"/><rect class="gb-win" style="--d:660ms" x="412" y="160" width="12" height="24"/><rect class="gb-win" style="--d:670ms" x="432" y="160" width="12" height="24"/><rect class="gb-win" style="--d:680ms" x="452" y="160" width="12" height="24"/>
+      <rect class="gb-win" style="--d:700ms" x="403" y="258" width="44" height="82"/>
+      <rect class="gb-win" style="--d:660ms" x="495" y="80" width="30" height="40"/><rect class="gb-win" style="--d:680ms" x="495" y="140" width="30" height="40"/><rect class="gb-win" style="--d:700ms" x="495" y="200" width="30" height="40"/><rect class="gb-win" style="--d:720ms" x="495" y="260" width="30" height="40"/>
+      <rect class="gb-win" style="--d:700ms" x="595" y="168" width="24" height="44"/><rect class="gb-win" style="--d:715ms" x="657" y="168" width="24" height="44"/><rect class="gb-win" style="--d:730ms" x="719" y="168" width="24" height="44"/>
+      <rect class="gb-win" style="--d:715ms" x="595" y="240" width="24" height="44"/><rect class="gb-win" style="--d:730ms" x="657" y="240" width="24" height="44"/><rect class="gb-win" style="--d:745ms" x="719" y="240" width="24" height="44"/>
+      <rect class="gb-win" style="--d:720ms" x="830" y="150" width="16" height="20"/><rect class="gb-win" style="--d:730ms" x="870" y="150" width="16" height="20"/><rect class="gb-win" style="--d:740ms" x="910" y="150" width="16" height="20"/><rect class="gb-win" style="--d:750ms" x="950" y="150" width="16" height="20"/>
+      <rect class="gb-win" style="--d:740ms" x="830" y="215" width="16" height="20"/><rect class="gb-win" style="--d:750ms" x="870" y="215" width="16" height="20"/><rect class="gb-win" style="--d:760ms" x="910" y="215" width="16" height="20"/><rect class="gb-win" style="--d:770ms" x="950" y="215" width="16" height="20"/>
+      <rect class="gb-win" style="--d:760ms" x="830" y="280" width="40" height="24"/><rect class="gb-win" style="--d:770ms" x="910" y="280" width="16" height="20"/><rect class="gb-win" style="--d:780ms" x="950" y="280" width="16" height="20"/>
+      <rect class="gb-win" style="--d:740ms" x="988" y="135" width="10" height="195"/><rect class="gb-win" style="--d:750ms" x="1014" y="135" width="10" height="195"/>
+      <rect class="gb-win" style="--d:770ms" x="1060" y="150" width="16" height="20"/><rect class="gb-win" style="--d:780ms" x="1100" y="150" width="16" height="20"/>
+      <rect class="gb-win" style="--d:790ms" x="1060" y="215" width="16" height="20"/><rect class="gb-win" style="--d:800ms" x="1100" y="215" width="16" height="20"/>
+      <rect class="gb-win" style="--d:810ms" x="1084" y="282" width="36" height="58"/>
+    </g>
+    <g class="gb-acc">
+      <path class="gb-l gb-beam" pathLength="1" style="--d:420ms" d="M60 235H300M60 290H300"/>
+      <path class="gb-l gb-beam" pathLength="1" style="--d:460ms" d="M380 250Q425 205 470 250"/>
+      <path class="gb-l gb-beam" pathLength="1" style="--d:480ms" d="M550 150H800M550 225H800M550 295H800"/>
+      <rect class="gb-col" style="--d:300ms" x="70" y="235" width="8" height="105"/><rect class="gb-col" style="--d:330ms" x="140" y="235" width="8" height="105"/>
+      <rect class="gb-col" style="--d:360ms" x="210" y="235" width="8" height="105"/><rect class="gb-col" style="--d:390ms" x="280" y="235" width="8" height="105"/>
+      <rect class="gb-col" style="--d:400ms" x="572" y="150" width="9" height="190"/><rect class="gb-col" style="--d:430ms" x="634" y="150" width="9" height="190"/>
+      <rect class="gb-col" style="--d:460ms" x="696" y="150" width="9" height="190"/><rect class="gb-col" style="--d:490ms" x="758" y="150" width="9" height="190"/>
+    </g>
+    <path class="gb-l gb-lamp" pathLength="1" style="--d:640ms" d="M790 340V240Q790 222 772 214M766 212H779"/>
+    <path class="gb-l gb-lamp" pathLength="1" style="--d:700ms" d="M1165 340V230Q1165 212 1183 206M1178 204H1191"/>
+    <text class="gb-txt" style="--d:820ms" x="180" y="171" text-anchor="middle">College of Medicine</text>
+    <text class="gb-txt" style="--d:860ms" x="675" y="142" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
+  </svg>`;
   function showGate(intro){
     if($("#gate")) return;
     document.documentElement.classList.add("gated");
@@ -2300,7 +2394,7 @@ loadBanks().then(()=>{
     const g = document.createElement("div"); g.id = "gate";
     if(intro && meta.uid) g.classList.add("solo");   // signed in: only the name, centred, then straight into the app
     g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
-    g.innerHTML = `<div class="g-wrap">
+    g.innerHTML = `<div class="g-scene" aria-hidden="true">${GATE_BUILDING}</div><div class="g-wrap">
       <div class="g-main">
         <div class="g-brand"><div class="g-logo">${mark}</div><div class="g-name"><b>Med<span>Q</span></b><small>Medical practice</small></div></div>
         <div class="g-panel">
@@ -2323,7 +2417,7 @@ loadBanks().then(()=>{
     const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
     g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
     window.addEventListener("keydown", next);
-    setTimeout(next, REDUCED ? 200 : 600);          // the name fades in (0.4 s), then on at once
+    setTimeout(next, REDUCED ? 200 : (meta.uid ? 1150 : 700));   // the college builds (~1 s); new visitors get the sign-in as it finishes
   }
   function askSignIn(){
     const g = $("#gate"); if(!g) return;
