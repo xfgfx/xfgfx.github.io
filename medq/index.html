@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedQ — Medical Practice</title>
+<meta name="description" content="MedQ — MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://xfgfx.github.io/medq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MedQ">
+<meta property="og:title" content="MedQ — Medical Practice">
+<meta property="og:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
+<meta property="og:url" content="https://xfgfx.github.io/medq/">
+<meta property="og:image" content="https://xfgfx.github.io/medq/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MedQ logo and the words Medical Practice: MCQ, SEQ, MEQ and past-year exams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MedQ — Medical Practice">
+<meta name="twitter:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine.">
+<meta name="twitter:image" content="https://xfgfx.github.io/medq/og-image.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root{
@@ -315,17 +332,17 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 #gate.in .g-sun{transform:translate(-50%,-50%) scale(1);opacity:1;animation:gGlow 5s ease-in-out 1.8s infinite alternate}
 @keyframes gGlow{from{filter:brightness(1)}to{filter:brightness(1.18)}}
 #gate .g-flare{position:absolute;left:50%;top:var(--hz);width:0;height:2px;transform:translate(-50%,-50%);z-index:3;opacity:0;border-radius:2px;
-  background:linear-gradient(90deg,transparent,rgba(190,220,255,.8) 30%,#fff 50%,rgba(190,220,255,.8) 70%,transparent);filter:blur(.6px);
+  background:linear-gradient(90deg,rgba(190,220,255,0) 0%,rgba(190,220,255,.06) 8%,rgba(190,220,255,.2) 15%,rgba(190,220,255,.45) 22%,rgba(190,220,255,.8) 30%,rgba(235,244,255,.95) 40%,#fff 50%,rgba(235,244,255,.95) 60%,rgba(190,220,255,.8) 70%,rgba(190,220,255,.45) 78%,rgba(190,220,255,.2) 85%,rgba(190,220,255,.06) 92%,rgba(190,220,255,0) 100%);filter:blur(.6px);
   transition:width 1.3s cubic-bezier(.16,1,.3,1) .2s,opacity .8s ease .2s}
 #gate.in .g-flare{width:min(34vw,340px);opacity:.85}
 /* MedQ — sits BEHIND the planet, so it rises out from behind the horizon */
 #gate .g-rise{position:absolute;left:0;right:0;bottom:calc(100% - var(--hz) + 30px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
   transform:translateY(calc(100% + 30px));transition:transform 1.5s cubic-bezier(.16,1,.3,1) .45s}
 #gate.in .g-rise{transform:none}
-#gate .g-logo{width:clamp(84px,13vh,124px);aspect-ratio:1;filter:drop-shadow(0 0 22px rgba(140,170,255,.55)) drop-shadow(0 0 2px rgba(255,255,255,.6))}
+#gate .g-logo{width:clamp(84px,13vh,124px);width:clamp(84px,13svh,124px);aspect-ratio:1;filter:drop-shadow(0 0 22px rgba(140,170,255,.55)) drop-shadow(0 0 2px rgba(255,255,255,.6))}
 #gate .g-logo svg{width:100%;height:100%;--logo-m:#a9b8ff;--logo-q:#c7b2ff}
 #gate .g-name{text-align:center;line-height:1.05;text-shadow:0 0 24px rgba(120,150,255,.6)}
-#gate .g-name b{display:block;font-size:clamp(2rem,6vh,2.9rem);letter-spacing:.02em;color:#f4f6ff}
+#gate .g-name b{display:block;font-size:clamp(2rem,6vh,2.9rem);font-size:clamp(2rem,6svh,2.9rem);letter-spacing:.02em;color:#f4f6ff}
 #gate .g-name b span{color:#c7b2ff}
 #gate .g-name small{display:block;margin-top:4px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(214,224,255,.7)}
 /* the planet: night side, bright rim of atmosphere lit from behind */
@@ -340,7 +357,7 @@ html.gated body>*:not(#gate){visibility:hidden!important}
   padding:24px 20px max(28px,env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .6s ease .1s,transform .6s cubic-bezier(.16,1,.3,1) .1s}
 #gate.ask .g-panel{opacity:1;transform:none;pointer-events:auto}
 #gate:not(.ask){cursor:pointer}
-#gate .g-panel h1{margin:0 0 8px;font-size:clamp(1.25rem,3.2vh,1.6rem);font-weight:700;color:#f4f6ff}
+#gate .g-panel h1{margin:0 0 8px;font-size:clamp(1.25rem,3.2vh,1.6rem);font-size:clamp(1.25rem,3.2svh,1.6rem);font-weight:700;color:#f4f6ff}
 #gate .g-panel p{margin:0 auto 22px;max-width:420px;font-size:.92rem;line-height:1.5;color:rgba(214,224,255,.72)}
 #gate .g-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);min-height:52px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;
   background:#fff;color:#1f1f1f;font:600 1rem/1 inherit;font-family:inherit;box-shadow:0 8px 30px rgba(60,110,255,.35),0 0 0 1px rgba(255,255,255,.4);
@@ -363,6 +380,124 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 #gate #g-msg.bad{color:#ff9b9b}
 #gate.out{opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
 @media (prefers-reduced-motion:reduce){ #gate *,#gate{transition:none!important;animation:none!important} }
+/* ================= UI v3 (2026-12-17): warm palette (default) + classic option, desktop side panels, polish rules ================= */
+/* palette roles shared by both styles (classic = the original blue / purple / orange look) */
+:root{--shc:16 24 40;--on-pri:#fff;--seq:#8b5cf6;--seq-bg:#ede9fe;--seq-ink:#6d28d9;--past:#d97706;--c-saq:#059669;--c-meq:#c2410c;--case:#c2410c;--case-bg:#fff1e6;
+  --shadow:0 1px 2px rgb(var(--shc) / .08),0 4px 14px rgb(var(--shc) / .06);--ring:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+:root[data-theme="dark"]{--shc:0 0 0;--seq-bg:#2e2552;--seq-ink:#c4b5fd;--case-bg:#3a2415;--case:#fdba74;--shadow:0 1px 3px rgb(0 0 0 / .4)}
+/* warm: terracotta (MCQ), plum (SEQ / MEQ), ochre (past years) on warm off-white; every tint keeps its colour's own hue */
+:root[data-palette="warm"]{
+  --bg:#FAF7F2;--card:#FFFFFF;--card2:#F4EEE6;--text:#2B2420;--muted:#6B5F56;--line:#E8DFD4;
+  --pri:#B4532A;--pri2:#F7E8DF;--on-pri:#fff;
+  --seq:#7A3E5C;--seq-bg:#F3E6EC;--seq-ink:#6A3450;
+  --past:#8F6A17;--c-saq:#7A3E5C;--c-meq:#5E2D47;--case:#9A4421;--case-bg:#F7E8DF;
+  --ok:#2F7D4F;--okbg:#E5F1E9;--bad:#B3261E;--badbg:#FAE4E2;--warn:#8F6A17;--warnbg:#F8EED8;--star:#C08A1A;
+  --logo-m:#B4532A;--logo-q:#7A3E5C;--shc:74 46 26}
+:root[data-palette="warm"][data-theme="dark"]{
+  --bg:#1A1613;--card:#231E1A;--card2:#2D2621;--text:#F3EBE4;--muted:#B2A497;--line:#3A312A;
+  --pri:#E3916A;--pri2:#3B271D;--on-pri:#1A1613;
+  --seq:#D49AB5;--seq-bg:#3A2530;--seq-ink:#E6B8CC;
+  --past:#DDB35A;--c-saq:#D49AB5;--c-meq:#E6B8CC;--case:#F0A57F;--case-bg:#3B271D;
+  --ok:#6CC892;--okbg:#1C3226;--bad:#F28B82;--badbg:#3D201D;--warn:#DDB35A;--warnbg:#3A2E16;--star:#E8B54E;
+  --logo-m:#E3916A;--logo-q:#D49AB5;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .45)}
+/* colours that were fixed hex values now follow the palette */
+.btn.pri,.chip.on,.seg button.on,.track-tag,.opt.right .l,.opt.wrong .l{color:var(--on-pri)}
+.track-tag.seq{background:var(--seq)} .track-tag.past{background:var(--past)}
+.stem{border-left-color:var(--seq)}
+.pastx{border-color:color-mix(in srgb,var(--past) 35%,transparent);background:color-mix(in srgb,var(--past) 8%,transparent)} .pastx-h{color:var(--past)}
+.btn.danger{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.pulse{--pc:color-mix(in srgb,var(--pri) 45%,transparent)}
+.opt.right.pulse{--pc:color-mix(in srgb,var(--ok) 45%,transparent)} .opt.wrong.pulse{--pc:color-mix(in srgb,var(--bad) 45%,transparent)}
+/* shadows take the hue of what they sit on */
+header.top.scrolled{box-shadow:0 4px 16px rgb(var(--shc) / .07)}
+#bar{box-shadow:0 -4px 16px rgb(var(--shc) / .07)}
+.btn.pri:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--pri) 88%,var(--text));box-shadow:0 4px 14px color-mix(in srgb,var(--pri) 32%,transparent)}
+#acctBtn .dot{box-shadow:0 0 0 2px var(--bg)}
+/* fewer alignment lines: list rows and banners share the card's text edge */
+:root{--bpad:var(--pad)}
+.list .item{padding-left:0;padding-right:0}
+/* button text never wraps */
+.btn,.chip,.seg button,.more-toggle,.badge,.track-tag,.qnav button,.timer{white-space:nowrap}
+/* nothing scrolls sideways */
+.qtext,.part-q,.stem,.explain,.model,.myans,.info,.pastx,td{overflow-wrap:break-word;min-width:0}
+img,svg,video{max-width:100%}
+@media (max-width:600px){ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%} table.t tr{border-bottom:1px solid var(--line);padding:6px 0} table.t td{border:0;padding:3px 0;text-align:left!important} table.t td .row{justify-content:flex-start!important;flex-wrap:wrap!important} }
+/* numbers: even widths and slashed zeros */
+.timer,.stat .v,.big,.ring text,.qnav button,input[type=number],code,kbd,.num,.side-big{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1,"zero" 1}
+/* highlights reach a little past the words */
+mark,.hl{background:color-mix(in srgb,var(--star) 28%,transparent);color:inherit;padding:.05em .28em;margin:0 -.28em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* opening quote marks hang outside the text edge */
+.qtext,.part-q,.stem,blockquote{hanging-punctuation:first}
+.hq{margin-left:-.42em}
+/* no thin weights on small text */
+.small,small,.muted,.legend,.src{font-weight:400}
+/* motion: transform + opacity only (no blur), so it stays smooth on phones; the backdrop fades the dialog as one group */
+@keyframes xfade{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{transform:scale(.96) translateY(8px)}to{transform:none}}
+.blockcard{transition:transform var(--fast) var(--ease),border-color var(--dur),background-color var(--dur)}
+#gate .swap{filter:none}
+#gate #g-title,#gate #g-text{transition:opacity .14s ease}
+/* mobile: small-viewport units so the sign-in screen doesn't jump when the browser bar moves */
+@supports (height:1svh){ #gate{--hz:57svh} @media (max-height:620px){ #gate{--hz:50svh} } }
+/* line icons (replace the old emoji and symbol characters) */
+i[class^="i-"]{display:inline-block;width:1.05em;height:1.05em;flex:none;vertical-align:-.17em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.icon-btn i[class^="i-"]{width:21px;height:21px;vertical-align:middle}
+.toggle-on{color:var(--star)} .flag-on{color:var(--bad)}
+input[type=range],.opted input[type=radio]{accent-color:var(--pri)}
+@media (max-width:600px){ .banner>span[style]{flex:1 1 100%!important} .banner .vsep{min-height:0;height:28px;align-self:center} }
+.i-play{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='6 3 20 12 6 21 6 3'/%3E%3C/svg%3E")}
+.i-rotate{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E")}
+.i-chev-r{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")}
+.i-chev-u{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E")}
+.i-chev-d{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.i-timer{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2h4'/%3E%3Cpath d='m12 14 3-3'/%3E%3Ccircle cx='12' cy='14' r='8'/%3E%3C/svg%3E")}
+.i-star{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z'/%3E%3C/svg%3E")}
+.i-star-on{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='black' d='M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z'/%3E%3C/svg%3E")}
+.i-x{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")}
+.i-download{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E")}
+.i-upload{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m17 8-5-5-5 5'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3C/svg%3E")}
+.i-check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.i-circle{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E")}
+.i-steth{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2'/%3E%3Cpath d='M5 2v2'/%3E%3Cpath d='M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'/%3E%3Cpath d='M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/svg%3E")}
+.i-flag{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cpath d='M4 22v-7'/%3E%3C/svg%3E")}
+.i-flag-on{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='black' d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cpath d='M4 22v-7'/%3E%3C/svg%3E")}
+.i-arrow-l{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E")}
+.i-arrow-r{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")}
+.i-pencil{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E")}
+.i-trash{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/%3E%3Cpath d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/%3E%3C/svg%3E")}
+.i-eye{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.i-save{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3Cpath d='M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7'/%3E%3Cpath d='M7 3v4a1 1 0 0 0 1 1h7'/%3E%3C/svg%3E")}
+.i-book{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/%3E%3C/svg%3E")}
+/* ---------- desktop side panels: section rail (left) + study panel (right) ---------- */
+.rail,.side{display:none}
+@media (min-width:1180px){
+  .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,980px) minmax(0,1fr);align-items:start}
+  .shell>main.wrap{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0}
+  .rail{display:flex;flex-direction:column;gap:2px;grid-column:1;grid-row:1;justify-self:end;position:sticky;top:84px;margin:var(--s5) var(--s3) 0 0;padding:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r-in) + 6px);box-shadow:var(--shadow)}
+}
+@media (min-width:1440px){
+  .side{display:flex;flex-direction:column;gap:var(--s3);grid-column:3;grid-row:1;justify-self:start;position:sticky;top:84px;margin:var(--s5) 0 0 var(--s3);width:min(300px,calc(100% - var(--s3) - 16px))}
+}
+.rail button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-in);background:none;color:var(--muted);
+  font-weight:600;font-size:.9rem;text-align:left;cursor:pointer;white-space:nowrap;transition:background-color var(--dur),color var(--dur)}
+.rail button:hover{background:var(--card2);color:var(--text)}
+.rail button.on{background:var(--pri2);color:var(--pri)}
+.rail button .ico{flex:none}
+.rail button span{display:none}
+.rail .rail-sep{height:1px;background:var(--line);margin:4px 8px}
+@media (min-width:1640px){ .rail{width:212px} .rail button span{display:inline} }
+.side .card{margin:0}
+.side-h{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.side-big{font-size:2rem;font-weight:700;line-height:1.1;margin-bottom:2px}
+.side-sep{height:1px;background:var(--line);margin:12px 0}
+.side-act .btn{width:100%;margin-top:14px}
+.wk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.side-h+.wk{border-top:0}
+.wk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.wk-p{flex:none;font-size:.8rem;font-weight:600;color:var(--bad);font-variant-numeric:tabular-nums}
+.wk:hover .wk-n{color:var(--pri)}
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -371,10 +506,13 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 (function(){ var fresh = true, signed = false;
   try{ fresh = !sessionStorage.getItem("medq.launched"); }catch(e){}
   try{ signed = !!(JSON.parse(localStorage.getItem("mcqseq.~sync"))||{}).uid; }catch(e){}
-  if(fresh || !signed) document.documentElement.classList.add("gated"); })();</script>
+  if(fresh || !signed) document.documentElement.classList.add("gated"); })();
+/* colour style + light/dark before the first paint (no flash) */
+(function(){ var d = document.documentElement, s = {}; try{ s = JSON.parse(localStorage.getItem("mcqseq.settings")) || {}; }catch(e){}
+  d.setAttribute("data-palette", s.palette || "warm"); var th = s.theme || "auto";
+  if(th === "auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; d.setAttribute("data-theme", th); })();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="theme-color" content="#3b5bdb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MedQ">
 </head>
@@ -408,7 +546,7 @@ html.gated body>*:not(#gate){visibility:hidden!important}
   <button class="icon-btn" title="Light / dark" aria-label="Light / dark" onclick="toggleTheme()" id="themeBtn"></button>
   <button class="icon-btn" title="Account &amp; sync" aria-label="Account and sync" onclick="openAccount()" id="acctBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i class="dot" hidden></i></button>
 </div></header>
-<main class="wrap" id="app"></main>
+<div class="shell"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="wrap" id="app"></main><aside class="side" id="side" aria-label="Study panel"></aside></div>
 <div id="bar"></div>
 <footer><b>MedQ</b> · Medical Practice<br><span id="foot-ver" class="small"></span></footer>
 <div id="modal"></div>
@@ -433,7 +571,7 @@ const LS = {
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(P)) out.push(k.slice(P.length)); } }catch(e){} return out; }
 };
 
-const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", weighted:true, ecount:5, eMinPerMark:1};
+const DEFAULT_SETTINGS = {count:20, timerOn:true, secPerQ:72, shuffleQ:true, shuffleO:false, mode:"practice", font:17, theme:"auto", palette:"warm", weighted:true, ecount:5, eMinPerMark:1};
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 function saveSettings(){ LS.set("settings", S); applySettings(); }
 const ICON_SUN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -443,6 +581,8 @@ function applySettings(){
   let th = S.theme;
   if(th==="auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", th);
+  document.documentElement.setAttribute("data-palette", S.palette || "warm");
+  const mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#FAF7F2");
   const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? ICON_SUN : ICON_MOON;
 }
 function toggleTheme(){
@@ -455,6 +595,10 @@ applySettings();
 /* ============================== helpers ============================== */
 const $ = s => document.querySelector(s);
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+// a text that starts with a quote mark: the mark hangs outside the text edge
+function hang(s){ s = String(s==null?"":s); return /^[\x22\x27“‘«„]/.test(s) ? '<span class="hq">'+esc(s[0])+'</span>'+esc(s.slice(1)) : esc(s); }
+function srcNote(q){ return esc(String((q && q.src) || "").replace(/^★\s*/, "")); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function fmtTime(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0"); }
@@ -551,7 +695,7 @@ function pastExamBox(b, q){
 }
 function srcText(b, q){
   const l = lecInfo(b, q.lec);
-  if(b.past) return `Source: ${esc(b.short)} past exam — ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(" · ")}${q.lec?` · Week ${l.week} · Lecture ${q.lec} (${esc(l.title)})`:""}${q.src?" · "+esc(q.src):""}`;
+  if(b.past) return `Source: ${esc(b.short)} past exam — ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(" · ")}${q.lec?` · Week ${l.week} · Lecture ${q.lec} (${esc(l.title)})`:""}${q.src?" · "+srcNote(q):""}`;
   return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"—")}`;
 }
 function tagText(b, q){
@@ -584,7 +728,7 @@ function lecInfo(b, n){ return (b.lectures||[]).find(l=>l.n==n) || {n, title:"Le
 /* ============================== progress (per block) ============================== */
 const PROG = {};
 function prog(bid){ if(!PROG[bid]) PROG[bid] = LS.get("prog."+bid, {q:{}, hist:[]}); return PROG[bid]; }
-function saveProg(bid){ LS.set("prog."+bid, prog(bid)); }
+function saveProg(bid){ LS.set("prog."+bid, prog(bid)); if(window.sideSoon) sideSoon(); }
 function qstat(q){ return prog(q.block).q[q.id] || null; }
 function ensureStat(q){ const p=prog(q.block); return p.q[q.id] || (p.q[q.id] = {s:0,c:0,w:0,fix:0,mis:false,star:false,flag:false}); }
 // Spaced review: a wrong answer marks the question as a mistake; it stays "active" until answered correctly twice in a row.
@@ -604,9 +748,9 @@ function summarize(qs){
 /* ============================== selection ============================== */
 // Case-scenario questions: MCQ/SEQ marked case:true, and every MEQ
 function isCase(q){ return !!(q && (q.case || q.type==="MEQ")); }
-const CASE_BADGE = `<span class="badge" style="background:#fff1e6;color:#c2410c">&#x1FA7A; Case</span>`;
+const CASE_BADGE = `<span class="badge" style="background:var(--case-bg);color:var(--case)"><i class=i-steth></i> Case</span>`;
 function styleChips(obj, render){
-  return `<label class="f">Question style</label><div class="chips">${[["all","All"],["direct","Direct"],["case","&#x1FA7A; Case scenarios"]].map(([v,l])=>`<span class="chip ${(obj.style||"all")===v?'on':''}" onclick="${obj===SETUP?'SETUP':'ESETUP'}.style='${v}';${render}()">${l}</span>`).join("")}</div>`;
+  return `<label class="f">Question style</label><div class="chips">${[["all","All"],["direct","Direct"],["case","<i class=i-steth></i> Case scenarios"]].map(([v,l])=>`<span class="chip ${(obj.style||"all")===v?'on':''}" onclick="${obj===SETUP?'SETUP':'ESETUP'}.style='${v}';${render}()">${l}</span>`).join("")}</div>`;
 }
 function pool(scope, f){
   f = f||{};
@@ -683,7 +827,7 @@ function renderView(scroll, dir){
   document.body.classList.toggle("has-bar", !!$("#bar").innerHTML);
   if(window.showHeader) showHeader(); window._navJump = window.scrollY !== scroll;
   window.scrollTo(0, scroll); if(scroll) requestAnimationFrame(()=>window.scrollTo(0, scroll));
-  updateNavBtns(); animateEnter(dir);
+  updateNavBtns(); animateEnter(dir); if(window.paintShell) paintShell();
 }
 window.addEventListener("popstate", e=>{
   const st = e.state; if(!st || !st.medq) return;
@@ -724,20 +868,20 @@ function reminderBanner(){
   const days = (Date.now() - (last || firstUse)) / 864e5;
   const snooze = LS.get("snoozeUntil", 0);
   if(days < 7 || Date.now() < snooze || (window.SYNC && SYNC.signedIn())) return "";   // signed in = already saved in the cloud
-  return `<div class="banner warn"><b>&#x1F4BE; Weekly backup:</b> <span style="flex:1">Export your progress so you never lose it${last?" (last export "+Math.floor(days)+" days ago)":""}.</span>
+  return `<div class="banner warn"><b><i class=i-save></i> Weekly backup:</b> <span style="flex:1">Export your progress so you never lose it${last?" (last export "+Math.floor(days)+" days ago)":""}.</span>
     <button class="btn sm pri" onclick="exportProgress()">Export now</button><button class="btn sm ghost" onclick="LS.set('snoozeUntil',Date.now()+3*864e5);go('home')">Later</button></div>`;
 }
 function renderHome(){
   let h = reminderBanner();
   const resume = LS.get("session", null);
   if(resume && resume.items && resume.idx < resume.items.length && !resume.done){
-    h += `<div class="banner info"><b>&#x25B6; Unfinished MCQ session:</b><span style="flex:1">${esc(scopeLabel(resume.scope))} — ${resume.mode} — question ${resume.idx+1}/${resume.items.length}</span>
-      <button class="btn sm pri" onclick="resumeSession()">&#x25B6; Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('session');go('home')}">Discard</button></div>`;
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished MCQ session:</b><span style="flex:1">${esc(scopeLabel(resume.scope))} — ${resume.mode} — question ${resume.idx+1}/${resume.items.length}</span>
+      <button class="btn sm pri" onclick="resumeSession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('session');go('home')}">Discard</button></div>`;
   }
   const eres = LS.get("esession", null);
   if(eres && eres.items && eres.items.length){
-    h += `<div class="banner info"><b>&#x25B6; Unfinished SEQ/MEQ session:</b><span style="flex:1">${esc(eScopeLabel(eres.scope))} — ${eres.mode}${eres.phase==='mark'?' (marking)':''} — question ${eres.idx+1}/${eres.items.length}</span>
-      <button class="btn sm pri" onclick="resumeESession()">&#x25B6; Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('esession');go('home')}">Discard</button></div>`;
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session:</b><span style="flex:1">${esc(eScopeLabel(eres.scope))} — ${eres.mode}${eres.phase==='mark'?' (marking)':''} — question ${eres.idx+1}/${eres.items.length}</span>
+      <button class="btn sm pri" onclick="resumeESession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('esession');go('home')}">Discard</button></div>`;
   }
   h += `<div class="tracks"><section>${mcqColumn()}</section><section>${essayColumn()}</section></div>`;
   h += `<section>${pastSection()}</section>`;
@@ -747,7 +891,7 @@ function pastSection(){
   const mb = BANKS.filter(b=>b.past), eb = EB.filter(b=>b.past);
   const ids = [...new Set(mb.map(b=>b.id).concat(eb.map(b=>b.id)))];
   let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">PAST YEARS</span><h2>Past years questions</h2></div>`;
-  if(!ids.length) return h + `<div class="card empty">&#x1F4DA; No past-year questions yet.<br><span class="small">They will appear here by block → exam (Mid / Final, year) → week → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
+  if(!ids.length) return h + `<div class="card empty"><i class=i-book></i> No past-year questions yet.<br><span class="small">They will appear here by block → exam (Mid / Final, year) → week → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
   const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length, mrep = all.filter(q=>(q.rep||1)>1).length;
   const eall = eb.flatMap(b=>b.qs), saq = eall.filter(q=>q.type!=="MEQ"), meq = eall.filter(q=>q.type==="MEQ");
   const open = !!LS.get("pastOpen", false);
@@ -756,31 +900,31 @@ function pastSection(){
   h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:14px;cursor:pointer" onclick="togglePast()">
      ${ring(sm.pa, sm.pc, 60)}
      <div style="flex:1;min-width:200px"><b>Past years exams</b>
-       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ — no repeats (repeated questions marked &#x2605;)</div>
+       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ — no repeats (repeated questions marked <i class=i-star-on></i>)</div>
        <div class="muted small">${esc(exams.join(" · "))}</div></div>
-     <button class="btn ${open?'':'pri'}" onclick="event.stopPropagation();togglePast()">${open?"Hide sections &#x25B4;":"Show sections &#x25BE;"}</button>
+     <button class="btn ${open?'':'pri'}" onclick="event.stopPropagation();togglePast()">${open?"Hide sections <i class=i-chev-u></i>":"Show sections <i class=i-chev-d></i>"}</button>
    </div></div>`;
   if(open){
     const blk = ids.length===1 ? ids[0] : "all";
     const sub = (title, tag, color, n, info, btns) => `<div class="card" style="margin:0">
-       <div class="row" style="gap:8px"><span class="badge" style="background:${color};color:#fff">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
+       <div class="row" style="gap:8px"><span class="badge" style="background:${color};color:var(--on-pri)">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
        <div class="muted small" style="margin:6px 0 8px">${info}</div><div class="row" style="gap:6px;flex-wrap:wrap">${btns}</div></div>`;
     const esc1 = (o) => JSON.stringify(o).replace(/"/g,"'");
     const eBtns = (type, list) => { const wk = list.filter(eIsMistake).length, rp = list.filter(q=>(q.rep||1)>1).length, pr = esc1({type:[type]});
-      return `<button class="btn sm pri" onclick="openESetup({block:'all',past:true},'practice',${pr})">&#x25B6; Practice</button>
-        <button class="btn sm" onclick="openESetup({block:'all',past:true},'exam',${pr})">&#x23F1; Exam</button>
-        <button class="btn sm" onclick="openESetup({block:'all',past:true},'review',${pr})">&#x21BA; Weak <span class="badge ${wk?'bad':'gray'}">${wk}</span></button>
-        ${rp?`<button class="btn sm" onclick="openESetup({block:'all',past:true},'practice',${esc1({type:[type],only:'repeated'})})">&#x2605; Repeated <span class="badge gray">${rp}</span></button>`:""}
-        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`; };
+      return `<button class="btn sm pri" onclick="openESetup({block:'all',past:true},'practice',${pr})"><i class=i-play></i> Practice</button>
+        <button class="btn sm" onclick="openESetup({block:'all',past:true},'exam',${pr})"><i class=i-timer></i> Exam</button>
+        <button class="btn sm" onclick="openESetup({block:'all',past:true},'review',${pr})"><i class=i-rotate></i> Weak <span class="badge ${wk?'bad':'gray'}">${wk}</span></button>
+        ${rp?`<button class="btn sm" onclick="openESetup({block:'all',past:true},'practice',${esc1({type:[type],only:'repeated'})})"><i class=i-star-on></i> Repeated <span class="badge gray">${rp}</span></button>`:""}
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by exam <i class=i-chev-r></i></button>`:""}`; };
     h += `<div class="grid ${togglePast.anim?'reveal':''}" style="margin-top:14px">`; togglePast.anim = false;
-    if(all.length) h += sub("Multiple choice", "MCQ", "#2563eb", all.length, `${sm.ans} answered · ${sm.cor} correct`,
-       `<button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')">&#x25B6; Practice</button>
-        <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')">&#x23F1; Exam</button>
-        <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')">&#x21BA; Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
-        ${mrep?`<button class="btn sm" onclick="openSetup({block:'all',past:true},'practice',{only:'repeated'})">&#x2605; Repeated <span class="badge gray">${mrep}</span></button>`:""}
-        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`);
-    if(saq.length) h += sub("Short answer", "SAQ", "#059669", saq.length, `${esummarize(saq).ans||0} attempted · avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
-    if(meq.length) h += sub("Case questions", "MEQ", "#c2410c", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
+    if(all.length) h += sub("Multiple choice", "MCQ", "var(--pri)", all.length, `${sm.ans} answered · ${sm.cor} correct`,
+       `<button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')"><i class=i-play></i> Practice</button>
+        <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')"><i class=i-timer></i> Exam</button>
+        <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
+        ${mrep?`<button class="btn sm" onclick="openSetup({block:'all',past:true},'practice',{only:'repeated'})"><i class=i-star-on></i> Repeated <span class="badge gray">${mrep}</span></button>`:""}
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by exam <i class=i-chev-r></i></button>`:""}`);
+    if(saq.length) h += sub("Short answer", "SAQ", "var(--c-saq)", saq.length, `${esummarize(saq).ans||0} attempted · avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
+    if(meq.length) h += sub("Case questions", "MEQ", "var(--c-meq)", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
     h += `</div>`;
   }
   return h;
@@ -794,10 +938,10 @@ function mcqColumn(){
    <div class="card" style="margin-bottom:12px"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
      <div class="muted small">${sm.n} questions · ${sm.ans} answered · ${sm.cor} correct</div>${LEGEND}</div></div>
      <div class="row" style="margin-top:10px">
-       <button class="btn pri" onclick="openSetup({block:'all'},'practice')">&#x25B6; Practice</button>
-       <button class="btn" onclick="openSetup({block:'all'},'exam')">&#x23F1; Exam</button>
-       <button class="btn" onclick="openSetup({block:'all'},'review')">&#x21BA; Mistakes <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
-       <button class="btn" onclick="openSetup({block:'all'},'practice',{style:'case'})">&#x1FA7A; Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
+       <button class="btn pri" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Practice</button>
+       <button class="btn" onclick="openSetup({block:'all'},'exam')"><i class=i-timer></i> Exam</button>
+       <button class="btn" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
+       <button class="btn" onclick="openSetup({block:'all'},'practice',{style:'case'})"><i class=i-steth></i> Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
      </div></div><div class="stack">`;
   if(!BANKS.some(b=>!b.past)) h += `<div class="card empty">No MCQ banks yet.</div>`;
   for(const b of BANKS.filter(b=>!b.past)){
@@ -817,16 +961,16 @@ function essayColumn(){
      <div class="muted small">${nS} SEQ · ${nM} MEQ · ${sm.ans} attempted · avg score ${sm.avg}%</div>
      <div class="legend"><span><i style="background:var(--pri)"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:10px">
-       <button class="btn pri" onclick="openESetup({block:'all'},'practice')">&#x25B6; Practice</button>
-       <button class="btn" onclick="openESetup({block:'all'},'exam')">&#x23F1; Exam</button>
-       <button class="btn" onclick="openESetup({block:'all'},'review')">&#x21BA; Weak answers <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
-       <button class="btn" onclick="openESetup({block:'all'},'practice',{style:'case'})">&#x1FA7A; Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
+       <button class="btn pri" onclick="openESetup({block:'all'},'practice')"><i class=i-play></i> Practice</button>
+       <button class="btn" onclick="openESetup({block:'all'},'exam')"><i class=i-timer></i> Exam</button>
+       <button class="btn" onclick="openESetup({block:'all'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
+       <button class="btn" onclick="openESetup({block:'all'},'practice',{style:'case'})"><i class=i-steth></i> Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
      </div></div><div class="stack">`;
   if(!EB.some(b=>!b.past)) h += `<div class="card empty">No SEQ/MEQ banks yet.<br><span class="small">Add an "essays-BLOCK.js" file to the banks folder and list it in banks/index.js.</span></div>`;
   for(const b of EB.filter(b=>!b.past)){
     const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
     h += `<div class="card blockcard" onclick="go('eblock',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
-      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="badge" style="background:#ede9fe;color:#6d28d9">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
+      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="badge" style="background:var(--seq-bg);color:var(--seq-ink)">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
       <div class="muted small">${b.qs.length} questions · avg ${s.avg}%${mis?` · <span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
@@ -843,10 +987,10 @@ function renderBlock(){
      <div style="flex:1;min-width:200px"><div class="row" style="gap:6px">${b.past?'<span class="track-tag past">PAST · MCQ</span>':''}<h1 style="margin:0">${esc(b.name)}</h1><span class="badge">Bank v${esc(b.version)}</span></div>
      <div class="muted small">${s.n} questions · ${s.ans} answered · ${s.cor} correct${b.updated?" · updated "+esc(b.updated):""}</div>${LEGEND}</div></div>
      <div class="row" style="margin-top:12px">
-       <button class="btn pri" onclick="openSetup({block:'${b.id}'},'practice')">&#x25B6; Practice block</button>
-       <button class="btn" onclick="openSetup({block:'${b.id}'},'exam')">&#x23F1; Exam</button>
-       <button class="btn" onclick="openSetup({block:'${b.id}'},'review')">&#x21BA; Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
-       <button class="btn" onclick="go('editor',{block:'${b.id}'})">&#x270E; Edit</button>
+       <button class="btn pri" onclick="openSetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
+       <button class="btn" onclick="openSetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
+       <button class="btn" onclick="openSetup({block:'${b.id}'},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
+       <button class="btn" onclick="go('editor',{block:'${b.id}'})"><i class=i-pencil></i> Edit</button>
      </div>
      ${subs.length?`<div style="margin-top:12px" class="chips">${subs.map(su=>{const ss=summarize(b.qs.filter(q=>q.subj===su));return `<span class="chip" onclick="openSetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} · ${ss.n} <span class="muted">(${ss.pc}%)</span></span>`}).join("")}</div>`:""}
    </div>`;
@@ -858,7 +1002,7 @@ function renderBlock(){
       <div class="week-head" onclick="toggleWeek('${b.id}',${w.n},this)">${ring(ws.pa,ws.pc,56)}
         <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${lecs.length} lectures · ${ws.n} questions · ${ws.pc}% correct</div></div>
         <button class="btn sm" onclick="event.stopPropagation();openSetup({block:'${b.id}',week:${w.n}},'practice')" ${ws.n?'':'disabled'}>Practice</button>
-        <span class="chev">&#x25B6;</span></div>
+        <span class="chev"><i class=i-chev-r></i></span></div>
       <div class="lecs list"><div class="in">`;
     let lastW = -1;
     for(const l of lecs){
@@ -896,7 +1040,7 @@ function renderSetup(){
   const blocks = BANKS.filter(x=>!!x.past === past);
   const chip = (arr, v, label) => `<span class="chip ${SETUP[arr].includes(v)?'on':''}" onclick="toggleArr('${arr}','${v}')">${esc(label)}</span>`;
   let h = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card">
-   <div class="row"><h2 style="margin:0;flex:1">Start a session</h2><button class="icon-btn" onclick="closeModal()">&#x2715;</button></div>
+   <div class="row"><h2 style="margin:0;flex:1">Start a session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <label class="f">Mode</label>
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${SETUP.mode===m?'on':''}" onclick="setMode('${m}')">${{practice:"Practice (instant feedback)",exam:"Exam (timed)",review:"Review my mistakes"}[m]}</button>`).join("")}</div>
    <div class="row" style="align-items:flex-end;margin-top:4px">
@@ -914,9 +1058,9 @@ function renderSetup(){
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(SETUP, "renderSetup")}
    <label class="f">Questions to include</label>
-   <div class="chips">${[["all","All"],["unanswered","Unanswered"],["mistakes","My mistakes"],["starred","Starred ★"],["flagged","Flagged ⚑"]].concat(past?[["repeated","★ Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${SETUP.only===v?'on':''}" onclick="SETUP.only='${v}';renderSetup()">${l}</span>`).join("")}</div></div>`:""}
+   <div class="chips">${[["all","All"],["unanswered","Unanswered"],["mistakes","My mistakes"],["starred","Starred"],["flagged","Flagged"]].concat(past?[["repeated","Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${SETUP.only===v?'on':''}" onclick="SETUP.only='${v}';renderSetup()">${l}</span>`).join("")}</div></div>`:""}
    <div class="mfoot"><button class="btn" onclick="closeModal()">Cancel</button><span class="sp"></span>
-     <button class="btn pri" ${n?'':'disabled'} onclick="startSession()">Start ${Math.min(SETUP.count,n)} question${Math.min(SETUP.count,n)==1?'':'s'} &#x25B8;</button></div>
+     <button class="btn pri" ${n?'':'disabled'} onclick="startSession()">Start ${Math.min(SETUP.count,n)} question${Math.min(SETUP.count,n)==1?'':'s'} <i class=i-chev-r></i></button></div>
   </div></div>`;
   SETUP._anim = false;
   $("#modal").innerHTML = h;
@@ -926,7 +1070,7 @@ function nFilters(o){ return (o.subj||[]).length + (o.diff||[]).length + (o.type
 function moreToggle(o, render, n){
   if(o.more===undefined) o.more = n>0;
   const obj = o===SETUP ? "SETUP" : "ESETUP";
-  return `<button class="more-toggle ${o.more?'open':''}" onclick="${obj}.more=!${obj}.more;${obj}._anim=${obj}.more;${render}()"><span class="chev">&#x25B8;</span> More filters${n?` <span class="badge">${n} on</span>`:""}</button>`;
+  return `<button class="more-toggle ${o.more?'open':''}" onclick="${obj}.more=!${obj}.more;${obj}._anim=${obj}.more;${render}()"><span class="chev"><i class=i-chev-r></i></span> More filters${n?` <span class="badge">${n} on</span>`:""}</button>`;
 }
 function setMode(m){ SETUP.mode=m; if(m==="review") SETUP.only="mistakes"; else if(SETUP.only==="mistakes") SETUP.only="all"; renderSetup(); }
 function toggleArr(arr, v){ const a=SETUP[arr]; const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); renderSetup(); }
@@ -959,7 +1103,7 @@ function renderQuiz(){
   const answered = it.pick!==null;
   const done = SES.items.filter(x=>x.pick!==null).length;
   let h = `<div class="qtop">
-     <button class="btn sm danger" onclick="quitSession()">&#x2715; ${exam?"Quit":"End"}</button>
+     <button class="btn sm danger" onclick="quitSession()"><i class=i-x></i> ${exam?"Quit":"End"}</button>
      <span class="muted small">${SES.idx+1} / ${SES.items.length}</span>
      <div class="progress"><div style="width:${pct(done,SES.items.length)}%"></div></div>
      <span class="timer" id="timer">0:00</span></div>
@@ -967,10 +1111,10 @@ function renderQuiz(){
      <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span>${q.custom?'<span class="badge gray">my question</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}
        <span class="sp"></span>
-       <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"&#x2605;":"&#x2606;"}</button>
-       <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="toggleStat('${q.id}','flag')">&#x2691;</button>
-       <button class="icon-btn" title="Edit this question" onclick="editQuestion('${q.id}')">&#x270E;</button></div>
-     ${pastExamBox(b,q)}<div class="qtext">${esc(q.q)}</div>
+       <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
+       <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="toggleStat('${q.id}','flag')">${st.flag?"<i class=i-flag-on></i>":"<i class=i-flag></i>"}</button>
+       <button class="icon-btn" title="Edit this question" onclick="editQuestion('${q.id}')"><i class=i-pencil></i></button></div>
+     ${pastExamBox(b,q)}<div class="qtext">${hang(q.q)}</div>
      <div id="opts">`;
   it.order.forEach((oi, k)=>{
     let cls = "";
@@ -983,7 +1127,7 @@ function renderQuiz(){
   h += `</div>`;
   if(answered && !exam){
     const ok = it.pick===q.a, k = it.order.indexOf(q.a), pk = it.order.indexOf(it.pick);
-    h += `<div class="explain ${ok?'ok':'bad'}"><p><b style="color:var(${ok?'--ok':'--bad'})">${ok?"&#x2714; Correct":"&#x2718; Incorrect"}</b> — answer: <b>${LETTERS[k]}) ${esc(q.o[q.a])}</b></p>
+    h += `<div class="explain ${ok?'ok':'bad'}"><p><b style="color:var(${ok?'--ok':'--bad'})">${ok?"<i class=i-check></i> Correct":"<i class=i-x></i> Incorrect"}</b> — answer: <b>${LETTERS[k]}) ${esc(q.o[q.a])}</b></p>
       <p>${esc(q.x)}</p>${!ok && q.w && q.w[it.pick] ? `<p><b>Why not ${LETTERS[pk]})?</b> ${esc(q.w[it.pick])}</p>`:""}</div>`;
   }
   h += `<div class="src">${srcText(b,q)}</div></div>`;
@@ -993,12 +1137,12 @@ function renderQuiz(){
   $("#app").innerHTML = h;
   // main action always in the same place: bottom-right of the fixed bar
   const last = SES.idx >= SES.items.length-1;
-  setBar(`<button class="btn" ${SES.idx===0?'disabled':''} onclick="nav(-1)">&#x2190; Previous</button>
+  setBar(`<button class="btn" ${SES.idx===0?'disabled':''} onclick="nav(-1)"><i class=i-arrow-l></i> Previous</button>
      <span class="grow"></span>
-     ${exam ? `<button class="btn ${it.mark?'pri':''}" onclick="SES.items[SES.idx].mark=!SES.items[SES.idx].mark;saveSes();renderQuiz()">${it.mark?"&#x2691; Marked":"&#x2690; Mark"}</button>`:""}
+     ${exam ? `<button class="btn ${it.mark?'pri':''}" onclick="SES.items[SES.idx].mark=!SES.items[SES.idx].mark;saveSes();renderQuiz()">${it.mark?"<i class=i-flag-on></i> Marked":"<i class=i-flag></i> Mark"}</button>`:""}
      ${exam && !last ? `<button class="btn ghost" onclick="finish()" title="Submit the whole exam now">Submit</button>`:""}
-     ${!last ? `<button class="btn pri" onclick="nav(1)">Next &#x2192;</button>`
-             : `<button class="btn pri" onclick="finish()">${exam?"Submit exam":"Finish"} &#x2714;</button>`}`);
+     ${!last ? `<button class="btn pri" onclick="nav(1)">Next <i class=i-arrow-r></i></button>`
+             : `<button class="btn pri" onclick="finish()">${exam?"Submit exam":"Finish"} <i class=i-check></i></button>`}`);
   startTimer();
 }
 function startTimer(){
@@ -1006,7 +1150,7 @@ function startTimer(){
   const tick = () => {
     const el = $("#timer"); if(!el || !SES) return;
     const e = (Date.now()-SES.start)/1000;
-    if(SES.limit){ const left = SES.limit - e; el.textContent = "⏱ "+fmtTime(left); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up!"); finish(true); } }
+    if(SES.limit){ const left = SES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up!"); finish(true); } }
     else el.textContent = fmtTime(e);
   };
   tick(); TIMER = setInterval(tick, 1000);
@@ -1063,7 +1207,7 @@ function renderResults(){
        <div class="stat"><div class="muted small">Per question</div><div class="v">${r.total?fmtTime(r.time/r.total):"—"}</div></div>
        <div class="stat"><div class="muted small">Wrong</div><div class="v" style="color:var(--bad)">${wrong.length}</div></div></div></div>
      <div class="row" style="margin-top:14px"><button class="btn pri" onclick="go('home')">Home</button>
-       ${wrong.length?`<button class="btn" onclick="retryIds(${esc(JSON.stringify(wrong.map(x=>x.id)))})">&#x21BA; Retry the ${wrong.length} wrong</button>`:""}
+       ${wrong.length?`<button class="btn" onclick="retryIds(${esc(JSON.stringify(wrong.map(x=>x.id)))})"><i class=i-rotate></i> Retry the ${wrong.length} wrong</button>`:""}
        <button class="btn" onclick="go('review',{src:'last'})">Review all answers</button></div></div>
    <h2>Weakest lectures</h2><div class="card">${tbl(byLec.slice(0,8))}</div>
    <h2>By subject</h2><div class="card">${tbl(bySub)}</div>
@@ -1076,9 +1220,9 @@ function retryIds(ids){
 }
 function renderReviewList(){
   const r = LS.get("lastResult", null); if(!r) return go("home");
-  let h = `<div class="row"><button class="btn sm" onclick="go('results')">&#x2190; Back to results</button></div><h2>All answers</h2>`;
+  let h = `<div class="row"><button class="btn sm" onclick="go('results')"><i class=i-arrow-l></i> Back to results</button></div><h2>All answers</h2>`;
   r.items.forEach((x,i)=>{ const q=QMAP[x.id]; if(!q) return; const b=bank(q.block);
-    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${i+1}. ${tagText(b,q)} · ${b.past?esc(q.src||""):"slide "+esc(q.slide||"—")} · ${x.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">wrong</span>'}</div>
+    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${i+1}. ${tagText(b,q)} · ${b.past?srcNote(q):"slide "+esc(q.slide||"—")} · ${x.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">wrong</span>'}</div>
      <div style="font-weight:600;margin:4px 0 8px">${esc(q.q)}</div>
      ${q.o.map((o,oi)=>`<div class="small" style="padding:3px 0;${oi===q.a?'color:var(--ok);font-weight:700':oi===x.pick?'color:var(--bad);text-decoration:line-through':''}">${LETTERS[oi]}) ${esc(o)}</div>`).join("")}
      <div class="explain small" style="margin-top:8px">${esc(q.x)}${!x.ok && x.pick!=null && q.w && q.w[x.pick] ? "<br><b>Your choice:</b> "+esc(q.w[x.pick]):""}</div></div>`; });
@@ -1101,6 +1245,8 @@ function renderSettings(){
    <label class="f">Smart practice (show my mistakes &amp; new questions more often)</label>${seg("weighted",[[true,"On"],[false,"Off"]])}
    <label class="f">Font size: ${S.font}px</label><input type="range" min="14" max="24" value="${S.font}" style="width:100%;max-width:320px" oninput="S.font=+this.value;saveSettings();this.previousElementSibling.textContent='Font size: '+this.value+'px'">
    <label class="f">Theme</label>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}
+   <label class="f">Colour style</label>${seg("palette",[["warm","Warm"],["classic","Classic blue"]])}
+   <div class="muted small">Warm is the default. Classic blue is the original MedQ look. Both work in light and dark.</div>
    <div class="row" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Danger zone</span><button class="btn danger" onclick="if(confirm('Reset settings to default?')){S=Object.assign({},DEFAULT_SETTINGS);saveSettings();renderSettings()}">Reset settings</button></div>
   </div>`;
 }
@@ -1108,18 +1254,18 @@ function renderSettings(){
 /* ============================== DATA: backup / import / export ============================== */
 function renderData(){
   const blocks = BANKS.map(b=>{ const p=prog(b.id); const n=Object.keys(p.q).length; return `<tr><td><b>${esc(b.short)}</b> <span class="badge">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${n} tracked</td>
-    <td style="text-align:right;white-space:nowrap"><span class="row" style="flex-wrap:nowrap;justify-content:flex-end;gap:8px"><button class="btn sm" onclick="exportBank('${b.id}')">&#x2B07; Export</button><span class="vsep"></span><button class="btn sm danger" onclick="resetBlock('${b.id}')">Reset progress</button></span>${b.imported?` <button class="btn sm danger" onclick="removeImported('${b.id}')">Remove</button>`:""}</td></tr>`; }).join("");
+    <td style="text-align:right;white-space:nowrap"><span class="row" style="flex-wrap:nowrap;justify-content:flex-end;gap:8px"><button class="btn sm" onclick="exportBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep"></span><button class="btn sm danger" onclick="resetBlock('${b.id}')">Reset progress</button></span>${b.imported?` <button class="btn sm danger" onclick="removeImported('${b.id}')">Remove</button>`:""}</td></tr>`; }).join("");
   const last = LS.get("lastExport", 0);
   $("#app").innerHTML = `<h1>Backup, import &amp; export</h1>
    <div class="card"><h3>My progress</h3><p class="muted small">Answers, scores, mistakes, stars, flags, my question edits and settings — for all blocks. Use it as a backup or to move to another device.<br>Last export: ${last? new Date(last).toLocaleString() : "never"}</p>
-    <div class="row"><button class="btn pri" onclick="exportProgress()">&#x2B07; Export progress</button><button class="btn" onclick="importProgress()">&#x2B06; Import progress</button></div></div>
+    <div class="row"><button class="btn pri" onclick="exportProgress()"><i class=i-download></i> Export progress</button><button class="btn" onclick="importProgress()"><i class=i-upload></i> Import progress</button></div></div>
    <h2>Question banks</h2>
    <div class="card"><p class="muted small">Export a bank (including your edits) to share with your batch, or import a bank file (<b>.js</b> or <b>.json</b>) to add a new block or update one. Imported banks are kept inside the app; to make a bank permanent, put its file in the <b>banks</b> folder and list it in <b>banks/index.js</b>.</p>
-    <div class="row" style="margin-bottom:10px"><button class="btn pri" onclick="importBank()">&#x2B06; Import question bank</button></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn pri" onclick="importBank()"><i class=i-upload></i> Import question bank</button></div>
     ${LS.get("importedPBanks",[]).length?`<h3 style="margin-top:6px">Imported past-years banks</h3><table class="t">${LS.get("importedPBanks",[]).map(p=>`<tr><td><b>${esc(p.short||p.id)}</b> past <span class="badge">v${esc(p.version||"1.0")}</span></td><td>${(p.questions||[]).length} MCQ · ${(p.essays||[]).length} SEQ/MEQ</td><td style="text-align:right"><button class="btn sm danger" onclick="LS.set('importedPBanks',LS.get('importedPBanks',[]).filter(x=>x.id!=='${p.id}'));buildBanks();buildEBanks();renderData()">Remove</button></td></tr>`).join("")}</table>`:""}
     <h3 style="margin-top:6px">MCQ banks</h3><table class="t">${blocks || "<tr><td class='muted'>No banks</td></tr>"}</table>
     <h3 style="margin-top:16px">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="badge">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
-      <td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="exportEBank('${b.id}')">&#x2B07; Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span><button class="btn sm danger" onclick="if(confirm('Reset ALL SEQ/MEQ progress for ${b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
+      <td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span><button class="btn sm danger" onclick="if(confirm('Reset ALL SEQ/MEQ progress for ${b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
 }
 function exportProgress(){
   const data = {app:"mcq-practice", version:APP_VERSION, exported:new Date().toISOString(), data:{}};
@@ -1224,19 +1370,19 @@ function renderEditor(){
      <div class="field" style="flex:2;min-width:160px;max-width:240px"><label class="f sub" for="ed-search">Search</label><input id="ed-search" type="text" placeholder="Words in the question…" value="${esc(ED.search)}" onchange="ED.search=this.value;renderEditor()"></div>
    </div><div class="row" style="margin-top:14px">
      <button class="btn pri" onclick="editQuestion(null)">+ Add question</button>
-     <button class="btn" onclick="exportBank('${b.id}')">&#x2B07; Export updated bank</button>
+     <button class="btn" onclick="exportBank('${b.id}')"><i class=i-download></i> Export updated bank</button>
      ${(ed.add.length||Object.keys(ed.mod).length||ed.del.length)?`<span class="sp"></span><span class="muted small">${ed.add.length} added · ${Object.keys(ed.mod).length} edited · ${ed.del.length} deleted</span><span class="vsep"></span>
-       <button class="btn sm danger" onclick="if(confirm('Discard ALL your edits to ${b.id}? This cannot be undone.')){LS.del('edits.${b.id}');buildBanks();renderEditor()}">&#x1F5D1; Discard my edits</button>`:""}
+       <button class="btn sm danger" onclick="if(confirm('Discard ALL your edits to ${b.id}? This cannot be undone.')){LS.del('edits.${b.id}');buildBanks();renderEditor()}"><i class=i-trash></i> Discard my edits</button>`:""}
    </div></div>
    <div class="muted small" style="margin-bottom:6px">${qs.length} questions</div><div class="card">`;
   if(!qs.length) h += `<div class="empty">No questions here.</div>`;
   for(const q of qs.slice(0,300)){
     const st = qstat(q)||{};
     h += `<div class="edrow"><div class="info"><div class="small muted">L${q.lec} · ${esc(q.subj)} · ${esc(q.diff)} · slide ${esc(q.slide||"—")} · ${esc(q.id)} ${q.custom?'<span class="badge gray">mine</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}</div>
-      <div>${esc(q.q)}</div><div class="small" style="color:var(--ok)">✔ ${LETTERS[q.a]}) ${esc(q.o[q.a])}</div></div>
-      <div class="row" style="gap:2px;flex-wrap:nowrap"><button class="icon-btn ${st.star?'toggle-on':''}" onclick="toggleStat('${q.id}','star')">${st.star?"&#x2605;":"&#x2606;"}</button>
-      <button class="icon-btn ${st.flag?'flag-on':''}" onclick="toggleStat('${q.id}','flag')">&#x2691;</button>
-      <button class="icon-btn" onclick="editQuestion('${q.id}')">&#x270E;</button></div></div>`;
+      <div>${esc(q.q)}</div><div class="small" style="color:var(--ok)"><i class=i-check></i> ${LETTERS[q.a]}) ${esc(q.o[q.a])}</div></div>
+      <div class="row" style="gap:2px;flex-wrap:nowrap"><button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
+      <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="toggleStat('${q.id}','flag')">${st.flag?"<i class=i-flag-on></i>":"<i class=i-flag></i>"}</button>
+      <button class="icon-btn" title="Edit this question" onclick="editQuestion('${q.id}')"><i class=i-pencil></i></button></div></div>`;
   }
   if(qs.length>300) h += `<div class="muted small" style="padding:10px">Showing first 300 — filter by lecture or search to see more.</div>`;
   h += `</div>`;
@@ -1250,7 +1396,7 @@ function editQuestion(id){
   d.w = d.w || ["","","","",""];
   const subjOpts = Object.keys(SUBJECT_NAMES);
   $("#modal").innerHTML = `<div class="modal-bg"><div class="modal card">
-   <div class="row"><h2 style="margin:0;flex:1">${q?"Edit question":"Add question"} <span class="muted small">${esc(b.short)}</span></h2><button class="icon-btn" onclick="closeModal()">&#x2715;</button></div>
+   <div class="row"><h2 style="margin:0;flex:1">${q?"Edit question":"Add question"} <span class="muted small">${esc(b.short)}</span></h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <div class="row" style="align-items:flex-end">
      <div style="flex:2;min-width:200px"><label class="f">Lecture</label><select id="e-lec">${b.lectures.map(l=>`<option value="${l.n}" ${d.lec==l.n?'selected':''}>L${l.n} ${esc(l.title)}</option>`).join("")}</select></div>
      <div style="flex:1;min-width:130px"><label class="f">Subject</label><select id="e-subj">${subjOpts.map(s=>`<option value="${s}" ${(d.subj||lecInfo(b,d.lec).subject)===s?'selected':''}>${SUBJECT_NAMES[s]}</option>`).join("")}</select></div>
@@ -1265,8 +1411,8 @@ function editQuestion(id){
      <label class="f sub" for="e-w${i}">Why ${LETTERS[i]}) is wrong <span style="font-weight:400">(optional)</span></label>
      <input type="text" id="e-w${i}" class="small" value="${esc(d.w[i]||"")}"></div>`).join("")}
    <label class="f" for="e-x">Explanation (why the answer is right)</label><textarea id="e-x">${esc(d.x)}</textarea>
-   <div class="mfoot">${q?`<button class="btn danger" onclick="deleteQuestion('${q.id}')">&#x1F5D1; Delete</button>${(q.edited&&!q.custom)?`<button class="btn ghost" onclick="revertQuestion('${q.id}')">Revert</button>`:""}<span class="vsep"></span>`:""}
-     <span class="sp"></span><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="saveQuestion(${q?`'${q.id}'`:"null"},'${b.id}')">&#x2714; Save</button></div>
+   <div class="mfoot">${q?`<button class="btn danger" onclick="deleteQuestion('${q.id}')"><i class=i-trash></i> Delete</button>${(q.edited&&!q.custom)?`<button class="btn ghost" onclick="revertQuestion('${q.id}')">Revert</button>`:""}<span class="vsep"></span>`:""}
+     <span class="sp"></span><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="saveQuestion(${q?`'${q.id}'`:"null"},'${b.id}')"><i class=i-check></i> Save</button></div>
   </div></div>`;
 }
 function saveQuestion(id, bid){
@@ -1383,14 +1529,14 @@ function renderEBlock(){
   const nS = b.qs.filter(q=>q.type==="SEQ").length, nM = b.qs.length-nS;
   let h = `<div class="row small muted" style="margin-bottom:6px"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)} · SEQ/MEQ</div>
    <div class="card" style="margin-bottom:16px"><div class="row">${ring(s.pa,s.pc,80)}
-     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px"><span class="track-tag ${b.past?'past':'seq'}">${b.past?'PAST · ':''}SEQ · MEQ</span><h1 style="margin:0">${esc(b.name)}</h1><span class="badge" style="background:#ede9fe;color:#6d28d9">Bank v${esc(b.version)}</span></div>
+     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px"><span class="track-tag ${b.past?'past':'seq'}">${b.past?'PAST · ':''}SEQ · MEQ</span><h1 style="margin:0">${esc(b.name)}</h1><span class="badge" style="background:var(--seq-bg);color:var(--seq-ink)">Bank v${esc(b.version)}</span></div>
      <div class="muted small">${nS} SEQ · ${nM} MEQ · ${s.ans} attempted · average score ${s.avg}%</div>
      <div class="legend"><span><i style="background:var(--pri)"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:12px">
-       <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')">&#x25B6; Practice block</button>
-       <button class="btn" onclick="openESetup({block:'${b.id}'},'exam')">&#x23F1; Exam</button>
-       <button class="btn" onclick="openESetup({block:'${b.id}'},'review')">&#x21BA; Weak answers <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
-       <button class="btn" onclick="exportEBank('${b.id}')">&#x2B07; Export bank</button>
+       <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
+       <button class="btn" onclick="openESetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
+       <button class="btn" onclick="openESetup({block:'${b.id}'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
+       <button class="btn" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export bank</button>
      </div>
      <div style="margin-top:12px" class="chips">
        <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['SEQ']})">SEQ only · ${nS}</span>
@@ -1405,7 +1551,7 @@ function renderEBlock(){
       <div class="week-head" onclick="toggleEWeek('${b.id}',${w.n},this)">${ring(ws.pa,ws.pc,56)}
         <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${wq.length} questions · avg ${ws.avg}%</div></div>
         <button class="btn sm" onclick="event.stopPropagation();openESetup({block:'${b.id}',week:${w.n}},'practice')" ${wq.length?'':'disabled'}>Practice</button>
-        <span class="chev">&#x25B6;</span></div><div class="lecs list"><div class="in">`;
+        <span class="chev"><i class=i-chev-r></i></span></div><div class="lecs list"><div class="in">`;
     let lastW = -1;
     for(const l of lecs){
       if(b.past && l.week!==lastW){ lastW = l.week; h += `<div class="pastw">${l.n ? esc(weekName(l.week)) : "Other topics"}</div>`; }
@@ -1440,7 +1586,7 @@ function renderESetup(){
   const chip = (arr, v, label) => `<span class="chip ${ESETUP[arr].includes(v)?'on':''}" onclick="eToggleArr('${arr}','${v}')">${esc(label)}</span>`;
   const pickN = Math.min(ESETUP.count, n), marks = list.slice(0, pickN).reduce((s,q)=>s+q.marks,0);
   $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card">
-   <div class="row"><h2 style="margin:0;flex:1">Start SEQ / MEQ session</h2><button class="icon-btn" onclick="closeModal()">&#x2715;</button></div>
+   <div class="row"><h2 style="margin:0;flex:1">Start SEQ / MEQ session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <label class="f">Mode</label>
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${ESETUP.mode===m?'on':''}" onclick="eSetMode('${m}')">${{practice:"Practice (model answer after each)",exam:"Exam (timed, mark at the end)",review:"Weak answers"}[m]}</button>`).join("")}</div>
    <div class="row" style="align-items:flex-end;margin-top:4px">
@@ -1459,9 +1605,9 @@ function renderESetup(){
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(ESETUP, "renderESetup")}
    <label class="f">Questions to include</label>
-   <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred ★"],["flagged","Flagged ⚑"]].concat(past?[["repeated","★ Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div></div>`:""}
+   <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred"],["flagged","Flagged"]].concat(past?[["repeated","Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div></div>`:""}
    <div class="mfoot"><button class="btn" onclick="closeModal()">Cancel</button><span class="sp"></span>
-     <button class="btn pri" ${n?'':'disabled'} onclick="startESession()">Start ${pickN} question${pickN==1?'':'s'} &#x25B8;</button></div>
+     <button class="btn pri" ${n?'':'disabled'} onclick="startESession()">Start ${pickN} question${pickN==1?'':'s'} <i class=i-chev-r></i></button></div>
   </div></div>`;
   ESETUP._anim = false;
 }
@@ -1508,25 +1654,25 @@ function renderEQuiz(){
   const ph = ESES.phase, writing = ph==="write", marking = ph==="mark", practice = ph==="practice";
   const done = ESES.items.filter(x=> marking ? x.marked : (practice ? x.rev>=EMAP[x.id].parts.length : x.ans.some(a=>a.trim()))).length;
   let h = `<div class="qtop">
-     <button class="btn sm danger" onclick="eQuit()">&#x2715; ${writing?"Quit":"End"}</button>
+     <button class="btn sm danger" onclick="eQuit()"><i class=i-x></i> ${writing?"Quit":"End"}</button>
      <span class="muted small">${marking?"Marking ":""}${ESES.idx+1} / ${ESES.items.length}</span>
      <div class="progress"><div style="width:${pct(done,ESES.items.length)}%;${marking?'background:var(--ok)':''}"></div></div>
      <span class="timer" id="etimer">${marking?"marking":"0:00"}</span></div>`;
-  if(marking) h += `<div class="banner info" style="margin-bottom:12px">&#x2714; Tick each key point your answer covered. Be honest — this is your score.</div>`;
+  if(marking) h += `<div class="banner info" style="margin-bottom:12px"><i class=i-check></i> Tick each key point your answer covered. Be honest — this is your score.</div>`;
   h += `<div class="card">
      <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">PAST</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span><span class="badge gray">${q.marks} marks</span>
        <span class="sp"></span>
-       <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"&#x2605;":"&#x2606;"}</button>
-       <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="eToggleStat('${q.id}','flag')">&#x2691;</button></div>
-     ${pastExamBox(b,q)}${q.stem?`<div class="stem">${esc(q.stem)}</div>`:""}`;
+       <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
+       <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="eToggleStat('${q.id}','flag')">${st.flag?"<i class=i-flag-on></i>":"<i class=i-flag></i>"}</button></div>
+     ${pastExamBox(b,q)}${q.stem?`<div class="stem">${hang(q.stem)}</div>`:""}`;
   const shown = marking ? q.parts.length : it.open;
   for(let i=0;i<shown;i++){
     const p = q.parts[i];
     const revealed = marking || (practice && i < it.rev);
     const locked = revealed || (writing && i < it.open-1);
     h += `<div class="part">${q.type==="MEQ"?`<div class="small muted">Part ${i+1} of ${q.parts.length} · ${p.marks} marks</div>`:""}
-      <div class="part-q">${esc(p.q)}</div>`;
+      <div class="part-q">${hang(p.q)}</div>`;
     if(marking) h += it.ans[i].trim() ? `<div class="small muted">Your answer:</div><div class="myans">${esc(it.ans[i])}</div>` : `<div class="small muted" style="margin:6px 0">(no answer written)</div>`;
     else h += `<textarea class="essay-ta" placeholder="${locked?'':'Write your answer here (points are fine)…'}" ${locked?'disabled':''} oninput="eInput(${i},this.value)">${esc(it.ans[i])}</textarea>`;
     if(revealed){
@@ -1536,17 +1682,17 @@ function renderEQuiz(){
         <div class="scoreline">Part score: ${pe} / ${p.marks}</div></div>`;
     }
     if(practice && i===it.rev && i===it.open-1){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eReveal(${i})">&#x1F441; Show model answer</button></div>`;
+      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer</button></div>`;
     } else if(practice && i===it.open-1 && i<it.rev && it.open<q.parts.length){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eNextPart()">Next part &#x25B8;</button></div>`;
+      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eNextPart()">Next part <i class=i-chev-r></i></button></div>`;
     } else if(writing && i===it.open-1 && it.open<q.parts.length){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="if(confirm('Go to the next part? You cannot change this part afterwards (like the real MEQ exam).'))eNextPart()">Next part (locks this part) &#x25B8;</button></div>`;
+      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="if(confirm('Go to the next part? You cannot change this part afterwards (like the real MEQ exam).'))eNextPart()">Next part (locks this part) <i class=i-chev-r></i></button></div>`;
     }
     h += `</div>`;
   }
   if((practice && it.rev>=q.parts.length) || marking){
     const s = escore(it,q), p = Math.round(s.frac*100);
-    h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:14px"><b>Total: ${s.earned} / ${s.total} (${p}%)</b> — ${s.frac>=EPASS?"good answer ✔":"weak answer — it will come back in review"}</div>`;
+    h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:14px"><b>Total: ${s.earned} / ${s.total} (${p}%)</b> — ${s.frac>=EPASS?"good answer":"weak answer — it will come back in review"}</div>`;
   }
   h += `<div class="src">${srcText(b,q)}</div></div>`;
   if(!practice){
@@ -1554,11 +1700,11 @@ function renderEQuiz(){
   }
   $("#app").innerHTML = h;
   const last = ESES.idx >= ESES.items.length-1;
-  setBar(`<button class="btn" ${ESES.idx===0?'disabled':''} onclick="eNav(-1)">&#x2190; Previous</button>
+  setBar(`<button class="btn" ${ESES.idx===0?'disabled':''} onclick="eNav(-1)"><i class=i-arrow-l></i> Previous</button>
      <span class="grow"></span>
      ${writing && !last ? `<button class="btn ghost" onclick="eSubmit()">Submit &amp; mark</button>`:""}
-     ${!last ? `<button class="btn pri" onclick="eNav(1)">Next &#x2192;</button>`
-             : `<button class="btn pri" onclick="${writing?'eSubmit()':'eFinish()'}">${writing?"Submit &amp; mark":marking?"Finish marking":"Finish"} &#x2714;</button>`}`);
+     ${!last ? `<button class="btn pri" onclick="eNav(1)">Next <i class=i-arrow-r></i></button>`
+             : `<button class="btn pri" onclick="${writing?'eSubmit()':'eFinish()'}">${writing?"Submit &amp; mark":marking?"Finish marking":"Finish"} <i class=i-check></i></button>`}`);
   if(marking){ it.marked = true; saveESes(); } else eStartTimer();
 }
 function eStartTimer(){
@@ -1566,7 +1712,7 @@ function eStartTimer(){
   const tick = () => {
     const el = $("#etimer"); if(!el || !ESES) return;
     const e = (Date.now()-ESES.start)/1000;
-    if(ESES.limit && ESES.phase==="write"){ const left = ESES.limit - e; el.textContent = "⏱ "+fmtTime(left); el.classList.toggle("low", left<60);
+    if(ESES.limit && ESES.phase==="write"){ const left = ESES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60);
       if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up! Now mark your answers."); eSubmit(true); } }
     else el.textContent = fmtTime(e);
   };
@@ -1618,7 +1764,7 @@ function renderEResults(){
        <div class="stat"><div class="muted small">Questions</div><div class="v">${items.length}</div></div>
        <div class="stat"><div class="muted small">Weak (&lt;60%)</div><div class="v" style="color:var(--bad)">${weak.length}</div></div></div></div>
      <div class="row" style="margin-top:14px"><button class="btn pri" onclick="go('home')">Home</button>
-       ${weak.length?`<button class="btn" onclick="eRetry(${esc(JSON.stringify(weak.map(x=>x.id)))})">&#x21BA; Retry the ${weak.length} weak</button>`:""}
+       ${weak.length?`<button class="btn" onclick="eRetry(${esc(JSON.stringify(weak.map(x=>x.id)))})"><i class=i-rotate></i> Retry the ${weak.length} weak</button>`:""}
        <button class="btn" onclick="go('ereview')">Review my answers</button></div></div>
    <h2>Weakest lectures</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+" — "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
    <h2>By subject</h2><div class="card">${tbl(group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj))}</div>
@@ -1630,13 +1776,13 @@ function eRetry(ids){
 }
 function renderEReviewList(){
   const r = LS.get("elastResult", null); if(!r) return go("home");
-  let h = `<div class="row"><button class="btn sm" onclick="go('eresults')">&#x2190; Back to results</button></div><h2>My answers vs model answers</h2>`;
+  let h = `<div class="row"><button class="btn sm" onclick="go('eresults')"><i class=i-arrow-l></i> Back to results</button></div><h2>My answers vs model answers</h2>`;
   r.items.forEach((x,n)=>{ const q=EMAP[x.id]; if(!q) return; const b=ebank(q.block);
-    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${n+1}. ${q.type} · ${tagText(b,q)} · ${b.past?esc(q.src||""):"slide "+esc(q.slide||"—")} · <b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
+    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${n+1}. ${q.type} · ${tagText(b,q)} · ${b.past?srcNote(q):"slide "+esc(q.slide||"—")} · <b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
      ${q.stem?`<div class="stem small">${esc(q.stem)}</div>`:""}
-     ${q.parts.map((p,i)=>`<div class="part"><div class="part-q">${esc(p.q)}</div>
+     ${q.parts.map((p,i)=>`<div class="part"><div class="part-q">${hang(p.q)}</div>
         ${(x.ans[i]||"").trim()?`<div class="myans">${esc(x.ans[i])}</div>`:`<div class="small muted">(no answer written)</div>`}
-        <div class="model small">${p.key.map((k,j)=>`<div style="padding:2px 0;${x.tick[i][j]?'color:var(--ok);font-weight:600':''}">${x.tick[i][j]?'✔':'○'} ${esc(k[0])} <span class="muted">(${k[1]})</span></div>`).join("")}</div></div>`).join("")}</div>`; });
+        <div class="model small">${p.key.map((k,j)=>`<div style="padding:2px 0;${x.tick[i][j]?'color:var(--ok);font-weight:600':''}">${x.tick[i][j]?'<i class=i-check></i>':'<i class=i-circle></i>'} ${esc(k[0])} <span class="muted">(${k[1]})</span></div>`).join("")}</div></div>`).join("")}</div>`; });
   $("#app").innerHTML = h;
 }
 function exportEBank(id){
@@ -1693,7 +1839,7 @@ function animateEnter(dir){
     const top = Math.max(0, r.top-a.top), left = Math.max(0, r.left-a.left), right = Math.max(0, a.right-r.right), bottom = Math.max(0, a.height-(r.bottom-a.top));
     app.animate([{clipPath:`inset(${top}px ${right}px ${bottom}px ${left}px round 14px)`, opacity:.35},{clipPath:"inset(0px 0px 0px 0px round 0px)", opacity:1}], {duration:280, easing:ease});
   } else {
-    app.animate([{opacity:0, transform:`translateX(${dir<0?-14:14}px)`, filter:"blur(3px)"},{opacity:1, transform:"none", filter:"blur(0)"}], {duration:220, easing:ease});
+    app.animate([{opacity:0, transform:`translateX(${dir<0?-14:14}px)`},{opacity:1, transform:"none"}], {duration:220, easing:ease});
   }
   LAST_TAP = null;
 }
@@ -2135,7 +2281,7 @@ loadBanks().then(()=>{
   window.openAccount = function(){
     if(!meta.uid) return showGate(false);
     $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card" id="acctModal" style="max-width:480px">
-      <div class="row"><h2 style="margin:0;flex:1">Account</h2><button class="icon-btn" aria-label="Close" onclick="closeModal()">&#x2715;</button></div>
+      <div class="row"><h2 style="margin:0;flex:1">Account</h2><button class="icon-btn" aria-label="Close" onclick="closeModal()"><i class=i-x></i></button></div>
       <div id="acctBody"></div>
       <div class="mfoot"><button class="btn danger" onclick="SYNC.signOut()">Sign out</button><span class="sp"></span><button class="btn" onclick="SYNC.syncNow()">Sync now</button><button class="btn pri" onclick="closeModal()">Done</button></div></div></div>`;
     paintAccount();
@@ -2183,6 +2329,71 @@ loadBanks().then(()=>{
   }
   paintDot();
 })();
+</script>
+<script>
+/* ============================== UI v3: desktop side panels ============================== */
+/* left: section rail (from 1180 px wide) · right: study panel — today, weakest lectures, continue (from 1440 px wide) */
+const ICO = {
+  home:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  mcq:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
+  seq:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
+  past:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+};
+function railIco(label){ const s = document.querySelector('header.top [aria-label="'+label+'"] svg'); return s ? s.outerHTML : ""; }
+function paintRail(){
+  const el = document.getElementById("rail"); if(!el || typeof BANKS==="undefined") return;
+  const ebs = (typeof EB!=="undefined") ? EB : [];
+  const main = BANKS.find(b=>!b.past), emain = ebs.find(b=>!b.past), past = BANKS.find(b=>b.past) || ebs.find(b=>b.past);
+  const v = VIEW.name, id = VIEW.id;
+  const items = [
+    ["Home", ICO.home, "go('home')", v==="home"],
+    main && ["MCQ", ICO.mcq, `go('block',{id:'${main.id}'})`, v==="block" && id===main.id],
+    emain && ["SEQ / MEQ", ICO.seq, `go('eblock',{id:'${emain.id}'})`, v==="eblock" && id===emain.id],
+    past && ["Past years", ICO.past, `go('${BANKS.some(b=>b.id===past.id)?"block":"eblock"}',{id:'${past.id}'})`, (v==="block"||v==="eblock") && id===past.id],
+    "sep",
+    ["Mistakes", railIco("Review my mistakes"), "openSetup({block:'all'},'review')", false],
+    ["Editor", railIco("Question editor"), "go('editor')", v==="editor"],
+    ["Backup", railIco("Backup, import and export"), "go('data')", v==="data"],
+    ["Settings", railIco("Settings"), "go('settings')", v==="settings"]
+  ].filter(Boolean);
+  el.innerHTML = items.map(x => x==="sep" ? '<div class="rail-sep"></div>' :
+    `<button type="button" class="${x[3]?'on':''}" title="${x[0]}" aria-label="${x[0]}"${x[3]?' aria-current="page"':''} onclick="${x[2]}">${x[1]}<span>${x[0]}</span></button>`).join("");
+}
+function paintSide(){
+  const el = document.getElementById("side"); if(!el || typeof BANKS==="undefined") return;
+  if(!window.matchMedia || !matchMedia("(min-width:1440px)").matches){ if(el.innerHTML) el.innerHTML = ""; return; }
+  const t0 = new Date(); t0.setHours(0,0,0,0); const since = t0.getTime();
+  let today = 0, todayOk = 0, eToday = 0;
+  for(const b of BANKS){ const p = prog(b.id); for(const k in p.q){ const st = p.q[k]; if((st.t||0) >= since){ today++; if(st.last) todayOk++; } } }
+  if(typeof EB!=="undefined") for(const b of EB){ const p = eprog(b.id); for(const k in p.q){ if((p.q[k].t||0) >= since) eToday++; } }
+  const lecBanks = BANKS.filter(b=>!b.past), all = lecBanks.flatMap(b=>b.qs), sm = summarize(all);
+  const rows = [];
+  for(const b of lecBanks) for(const l of b.lectures){
+    let a = 0, c = 0; for(const q of b.qs){ if(q.lec!=l.n) continue; const st = qstat(q); if(st && st.s){ a++; if(st.last) c++; } }
+    if(a >= 5) rows.push({b, l, a, p:Math.round(c*100/a)});
+  }
+  rows.sort((x,y)=>x.p-y.p || y.a-x.a);
+  const mis = all.filter(isMistake).length;
+  const resume = LS.get("session", null), eres = LS.get("esession", null);
+  let cont;
+  if(resume && resume.items && resume.idx < resume.items.length && !resume.done) cont = `<button class="btn pri" onclick="resumeSession()"><i class=i-play></i> Resume MCQ session</button>`;
+  else if(eres && eres.items && eres.items.length) cont = `<button class="btn pri" onclick="resumeESession()"><i class=i-play></i> Resume SEQ/MEQ session</button>`;
+  else if(mis) cont = `<button class="btn pri" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Review ${mis} mistake${mis===1?"":"s"}</button>`;
+  else cont = `<button class="btn pri" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Start practice</button>`;
+  el.innerHTML = `<div class="card"><div class="side-h">Today</div>
+      <div class="side-big">${today + eToday}</div>
+      <div class="muted small">${today} MCQ${eToday?` · ${eToday} SEQ/MEQ`:""} answered today${today?` · ${pct(todayOk, today)}% correct`:""}</div>
+      <div class="side-sep"></div>
+      <div class="muted small">Overall: ${sm.ans} of ${sm.n} MCQs answered${sm.ans?` · ${pct(sm.cor, sm.ans)}% correct`:""}</div>
+      <div class="side-act">${cont}</div></div>
+    <div class="card"><div class="side-h">Weakest lectures</div>${rows.length ? rows.slice(0,4).map(r=>
+      `<button class="wk" title="Practise L${r.l.n} ${esc(r.l.title)}" onclick="openSetup({block:'${r.b.id}',week:${r.l.week},lec:${r.l.n}},'practice')"><span class="wk-n">L${r.l.n} ${esc(r.l.title)}</span><span class="wk-p">${r.p}% correct</span></button>`).join("")
+      : `<div class="muted small">Answer at least 5 questions in a lecture and your weakest lectures will show here.</div>`}</div>`;
+}
+function paintShell(){ try{ paintRail(); paintSide(); }catch(e){ console.error(e); } }
+function sideSoon(){ clearTimeout(sideSoon._t); sideSoon._t = setTimeout(paintSide, 300); }
+if(window.matchMedia){ const mq = matchMedia("(min-width:1440px)"); (mq.addEventListener ? mq.addEventListener("change", paintSide) : mq.addListener(paintSide)); }
+paintShell();
 </script>
 <script>
 (function(){
