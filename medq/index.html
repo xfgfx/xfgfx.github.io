@@ -737,6 +737,15 @@ header.top{will-change:transform}
 #gate #g-title{font-size:1.15rem;text-wrap:balance}
 #gate #g-text{font-size:.92rem;margin-bottom:16px}
 #gate.solo .g-door{display:none}
+/* skip: the whole scene jumps to its finished state */
+#gate.skip .gb .r,#gate.skip .gb .f,#gate.skip .gb .gnd,#gate.skip .gb .crest{animation:none!important;opacity:1!important;transform:none!important}
+#gate.skip .gb .dr{animation:none!important;stroke-dashoffset:0!important}
+#gate .g-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .16s var(--ease),border-color .16s var(--ease),opacity .2s var(--ease)}
+#gate .g-skip:hover{color:var(--text);border-color:color-mix(in srgb,var(--text) 24%,transparent)}
+#gate.ask .g-skip,#gate.skip .g-skip,#gate.out .g-skip{opacity:0;pointer-events:none}
+/* MedQ takes its time: the logo, the name, then "Medical practice" fade up slowly and hold before the scene moves on */
+#gate.in .gb .crest{animation:gbCrest .9s var(--ease) var(--d,0ms) forwards}
+@keyframes gbCrest{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @media (max-width:600px){ #gate .g-scene{width:auto!important;margin:0!important} }
 @media (prefers-reduced-motion:reduce){ #gate .gb .r,#gate .gb .f,#gate .gb .gnd{transform:none;opacity:1;animation:none} #gate .gb .dr{stroke-dashoffset:0;animation:none} }
 </style>
@@ -2499,9 +2508,9 @@ window.MEDQ_READY = loadBanks().then(()=>{
     <rect class="w r" style="--d:2050ms;--t:.35s" x="770" y="132" width="110" height="18"/>
     <text class="tx f" style="--d:2150ms" x="195" y="411" text-anchor="middle">College of Medicine</text>
     <text class="tx f" style="--d:2200ms" x="1005" y="411" text-anchor="middle" direction="rtl" lang="ar">كلية الطب</text>
-    <g class="f" style="--d:2150ms">${(mark||"").replace('<svg class="mark"', '<svg x="538" y="306" width="40" height="40"')}</g>
-    <text class="gb-name f" style="--d:2150ms" x="588" y="337">Med<tspan class="gb-q">Q</tspan></text>
-    <text class="gb-sub f" style="--d:2250ms" x="600" y="378" text-anchor="middle">Medical practice</text>
+    <g class="f crest" style="--d:2150ms">${(mark||"").replace('<svg class="mark"', '<svg x="538" y="306" width="40" height="40"')}</g>
+    <text class="gb-name f crest" style="--d:2250ms" x="588" y="337">Med<tspan class="gb-q">Q</tspan></text>
+    <text class="gb-sub f crest" style="--d:2550ms" x="600" y="378" text-anchor="middle">Medical practice</text>
   </svg>`;
   function showGate(intro){
     if($("#gate")) return;
@@ -2537,9 +2546,11 @@ window.MEDQ_READY = loadBanks().then(()=>{
     if(!intro) return askSignIn();
     let done = false;
     const next = () => { if(done) return; done = true; window.removeEventListener("keydown", next); if(meta.uid) hideGate(); else askSignIn(); };
-    g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask")) next(); });   // tap / click skips the intro
-    window.addEventListener("keydown", next);
-    Promise.all([new Promise(r=>setTimeout(r, REDUCED ? 150 : (meta.uid ? 2500 : 2050))), meta.uid ? (window.MEDQ_READY || Promise.resolve()).catch(()=>{}) : null]).then(next);   // signed in: the college rises while MedQ loads and fades once both are done; new visitors get the sign-in as it completes
+    const skip = () => { g.classList.add("skip"); next(); };   // finish the scene at once and move on
+    const sk = document.createElement("button"); sk.className = "g-skip"; sk.type = "button"; sk.textContent = "Skip intro"; sk.addEventListener("click", e => { e.stopPropagation(); skip(); }); g.appendChild(sk);
+    g.addEventListener("pointerdown", e => { if(!g.classList.contains("ask") && !e.target.closest(".g-skip")) skip(); });   // a click / tap anywhere skips the intro
+    window.addEventListener("keydown", skip, {once:true});
+    Promise.all([new Promise(r=>setTimeout(r, REDUCED ? 150 : (meta.uid ? 4100 : 3300))), meta.uid ? (window.MEDQ_READY || Promise.resolve()).catch(()=>{}) : null]).then(next);   // signed in: the college rises while MedQ loads and fades once both are done; new visitors get the sign-in as it completes
   }
   function askSignIn(){
     const g = $("#gate"); if(!g) return;
