@@ -514,23 +514,29 @@ function pastLectures(p){
   const main = (window.QBANKS||[]).find(x=>x.id===p.of) || {};
   return [{n:0, week:0, subject:"", title:"Lecture not identified"}].concat(JSON.parse(JSON.stringify(main.lectures || p.lectures || [])));
 }
+// past questions are grouped by course week (week of their lecture), in order Week 1 → last; the exam stays on each question
 function pastShell(p, items){
+  const lectures = pastLectures(p), lw = {}; lectures.forEach(l=>{ if(l.n) lw[l.n] = l.week; });
+  const main = (window.QBANKS||[]).find(x=>x.id===p.of) || {};
+  const qs = items.map(q=>Object.assign({}, q, {exam:q.exam||0, week:(q.lec && lw[q.lec]) || 99, lec:q.lec||0}));
+  const weeks = JSON.parse(JSON.stringify(main.weeks || p.weeks || [])).concat([{n:99, title:"Other topics (lecture not identified)"}])
+    .filter(w=>qs.some(q=>q.week==w.n)).sort((a,b)=>a.n-b.n);
   return {id:p.id, of:p.of, short:p.short||p.of||p.id, name:p.name||((p.short||p.of||p.id)+" — past exams"), version:p.version||"1.0", updated:p.updated,
-    order:p.order, past:true, imported:p.imported, weeks:JSON.parse(JSON.stringify(p.exams||[])), lectures:pastLectures(p),
-    questions:items.map(q=>Object.assign({}, q, {week:q.exam||q.week||0, lec:q.lec||0}))};
+    order:p.order, past:true, imported:p.imported, weeks, exams:JSON.parse(JSON.stringify(p.exams||[])), lectures, questions:qs};
 }
 // lectures to list for a week (normal banks) or for an exam (past banks: only lectures that have questions in it)
 function lecsFor(b, wn, qs){
   if(!b.past) return b.lectures.filter(l=>!wn || l.week==wn);
   return b.lectures.filter(l=>qs.some(q=>q.lec==l.n && (!wn || q.week==wn)));
 }
-function examTitle(b, n){ const w = (b.weeks||[]).find(x=>x.n==n); return w ? w.title : "Exam "+n; }
+function examTitle(b, n){ const w = (b.exams||[]).find(x=>x.n==n); return w ? w.title : "Exam "+n; }
+function weekTitle(b, n){ const w = (b.weeks||[]).find(x=>x.n==n); return w ? w.title : "Week "+n; }
 function srcText(b, q){
   const l = lecInfo(b, q.lec);
-  if(b.past) return `Source: ${esc(b.short)} past exam — ${esc(examTitle(b, q.week))}${q.src?", "+esc(q.src):""}${q.lec?` · Lecture ${q.lec} (${esc(l.title)})`:""}`;
+  if(b.past) return `Source: ${esc(b.short)} past exam — ${esc(examTitle(b, q.exam))}${q.src?", "+esc(q.src):""}${q.lec?` · Lecture ${q.lec} (${esc(l.title)})`:""}`;
   return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"—")}`;
 }
-function tagText(b, q){ return esc(b.short)+" · "+(b.past ? esc(examTitle(b, q.week)) : "L"+q.lec); }
+function tagText(b, q){ return esc(b.short)+" · "+(b.past ? (q.lec?"L"+q.lec+" · ":"")+esc(examTitle(b, q.exam)) : "L"+q.lec); }
 function importedBanks(){ return LS.get("importedBanks", []); }
 function buildBanks(){
   const map = {};
@@ -609,7 +615,7 @@ function weightedSample(qs, n){
 function scopeLabel(sc){
   if(!sc.block || sc.block==="all") return sc.past ? "All past exams" : "All blocks";
   const b = bank(sc.block); let s = b ? b.short + (b.past?" past exams":"") : sc.block;
-  if(sc.week) s += b && b.past ? " · "+examTitle(b, sc.week) : " · Week "+sc.week;
+  if(sc.week) s += b && b.past ? " · "+weekTitle(b, sc.week) : " · Week "+sc.week;
   if(sc.lec){ const l = lecInfo(b, sc.lec); s += " · L"+sc.lec+" "+l.title; }
   return s;
 }
@@ -719,11 +725,11 @@ function pastSection(){
   const mb = BANKS.filter(b=>b.past), eb = EB.filter(b=>b.past);
   const ids = [...new Set(mb.map(b=>b.id).concat(eb.map(b=>b.id)))];
   let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">PAST YEARS</span><h2>Past years questions</h2></div>`;
-  if(!ids.length) return h + `<div class="card empty">&#x1F4DA; No past-year questions yet.<br><span class="small">They will appear here by block → exam (year) → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
+  if(!ids.length) return h + `<div class="card empty">&#x1F4DA; No past-year questions yet.<br><span class="small">They will appear here by block → week → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
   const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length, mrep = all.filter(q=>(q.rep||1)>1).length;
   const eall = eb.flatMap(b=>b.qs), saq = eall.filter(q=>q.type!=="MEQ"), meq = eall.filter(q=>q.type==="MEQ");
   const open = !!LS.get("pastOpen", false);
-  const exams = [...new Set(mb.concat(eb).flatMap(b=>b.weeks.map(w=>w.title)))];
+  const exams = [...new Set(mb.concat(eb).flatMap(b=>(b.exams||[]).map(w=>w.title)))];
   // main slot (collapsed by default) — the button reveals the MCQ / SAQ / MEQ sub-slots
   h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:14px;cursor:pointer" onclick="togglePast()">
      ${ring(sm.pa, sm.pc, 60)}
@@ -743,14 +749,14 @@ function pastSection(){
         <button class="btn sm" onclick="openESetup({block:'all',past:true},'exam',${pr})">&#x23F1; Exam</button>
         <button class="btn sm" onclick="openESetup({block:'all',past:true},'review',${pr})">&#x21BA; Weak <span class="badge ${wk?'bad':'gray'}">${wk}</span></button>
         ${rp?`<button class="btn sm" onclick="openESetup({block:'all',past:true},'practice',${esc1({type:[type],only:'repeated'})})">&#x2605; Repeated <span class="badge gray">${rp}</span></button>`:""}
-        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`; };
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by week &#x25B8;</button>`:""}`; };
     h += `<div class="grid ${togglePast.anim?'reveal':''}" style="margin-top:14px">`; togglePast.anim = false;
     if(all.length) h += sub("Multiple choice", "MCQ", "#2563eb", all.length, `${sm.ans} answered · ${sm.cor} correct`,
        `<button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')">&#x25B6; Practice</button>
         <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')">&#x23F1; Exam</button>
         <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')">&#x21BA; Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
         ${mrep?`<button class="btn sm" onclick="openSetup({block:'all',past:true},'practice',{only:'repeated'})">&#x2605; Repeated <span class="badge gray">${mrep}</span></button>`:""}
-        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by exam &#x25B8;</button>`:""}`);
+        ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by week &#x25B8;</button>`:""}`);
     if(saq.length) h += sub("Short answer", "SAQ", "#059669", saq.length, `${esummarize(saq).ans||0} attempted · avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
     if(meq.length) h += sub("Case questions", "MEQ", "#c2410c", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
     h += `</div>`;
@@ -871,7 +877,7 @@ function renderSetup(){
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${SETUP.mode===m?'on':''}" onclick="setMode('${m}')">${{practice:"Practice (instant feedback)",exam:"Exam (timed)",review:"Review my mistakes"}[m]}</button>`).join("")}</div>
    <div class="row" style="align-items:flex-end;margin-top:4px">
      <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="s-blk">Block</label><select id="s-blk" onchange="SETUP.scope={block:this.value,past:${past}};renderSetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${blocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
-     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="s-wk">${past?"Exam":"Week"}</label><select id="s-wk" onchange="SETUP.scope.week=+this.value||null;SETUP.scope.lec=null;renderSetup()"><option value="">${past?"All exams":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
+     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="s-wk">Week</label><select id="s-wk" onchange="SETUP.scope.week=+this.value||null;SETUP.scope.lec=null;renderSetup()"><option value="">All weeks</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="s-lec">Lecture</label><select id="s-lec" onchange="SETUP.scope.lec=this.value===''?null:+this.value;renderSetup()"><option value="">All lectures</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
    </div>
    <label class="f" for="s-count">Number of questions <span class="muted small">(${n} available)</span></label>
@@ -1340,7 +1346,7 @@ function epool(scope, f){
 function eScopeLabel(sc){
   if(!sc.block || sc.block==="all") return sc.past ? "All past exams" : "All blocks";
   const b = ebank(sc.block); let s = b ? b.short + (b.past?" past exams":"") : sc.block;
-  if(sc.week) s += b && b.past ? " · "+examTitle(b, sc.week) : " · Week "+sc.week;
+  if(sc.week) s += b && b.past ? " · "+weekTitle(b, sc.week) : " · Week "+sc.week;
   if(sc.lec){ const l = lecInfo(b, sc.lec); s += " · L"+sc.lec+" "+l.title; }
   return s;
 }
@@ -1413,7 +1419,7 @@ function renderESetup(){
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${ESETUP.mode===m?'on':''}" onclick="eSetMode('${m}')">${{practice:"Practice (model answer after each)",exam:"Exam (timed, mark at the end)",review:"Weak answers"}[m]}</button>`).join("")}</div>
    <div class="row" style="align-items:flex-end;margin-top:4px">
      <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="es-blk">Block</label><select id="es-blk" onchange="ESETUP.scope={block:this.value,past:${past}};renderESetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${eblocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
-     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="es-wk">${past?"Exam":"Week"}</label><select id="es-wk" onchange="ESETUP.scope.week=+this.value||null;ESETUP.scope.lec=null;renderESetup()"><option value="">${past?"All exams":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
+     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="es-wk">Week</label><select id="es-wk" onchange="ESETUP.scope.week=+this.value||null;ESETUP.scope.lec=null;renderESetup()"><option value="">All weeks</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="es-lec">Lecture</label><select id="es-lec" onchange="ESETUP.scope.lec=this.value===''?null:+this.value;renderESetup()"><option value="">All lectures</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
    </div>
    <label class="f">Question type</label><div class="chips">${chip("type","SEQ","SEQ / SAQ (short essay)")}${chip("type","MEQ","MEQ (case, step by step)")}</div>

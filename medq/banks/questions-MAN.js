@@ -5,7 +5,7 @@
 window.QBANKS = window.QBANKS || [];
 window.QBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.8", updated: "2026-12-17",
+version:"2.9", updated: "2026-12-17",
 weeks: [
  {n:1, title:"Week 1"}, {n:2, title:"Week 2"}, {n:3, title:"Week 3"}, {n:4, title:"Week 4"}, {n:5, title:"Week 5"}, {n:6, title:"Week 6"}, {n:7, title:"Week 7"}
 ],
@@ -43,6 +43,7 @@ lectures: [
  {n:32, week:4, subject:"physiology",   title:"Introduction to the ANS"},
  {n:33, week:4, subject:"physiology",   title:"Sympathetic nervous system"},
  {n:34, week:4, subject:"pharmacology", title:"Sympatholytics"},
+ {n:35, week:4, subject:"community",    title:"Hospital waste"},
  {n:36, week:4, subject:"physiology",   title:"Parasympathetic nervous system"},
  {n:37, week:5, subject:"histology",    title:"Defense mechanisms & mononuclear phagocytic system"},
  {n:38, week:5, subject:"pharmacology", title:"Parasympathomimetics"},
