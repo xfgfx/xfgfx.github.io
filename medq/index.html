@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MedQ — Medical Practice</title>
-<meta name="description" content="MedQ — MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
+<title>MedQ | Medical practice</title>
+<meta name="description" content="MedQ: MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
 <meta name="theme-color" content="#ECEEEC">
 <link rel="canonical" href="https://xfgfx.github.io/medq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedQ">
-<meta property="og:title" content="MedQ — Medical Practice">
+<meta property="og:title" content="MedQ | Medical practice">
 <meta property="og:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
 <meta property="og:url" content="https://xfgfx.github.io/medq/">
 <meta property="og:image" content="https://xfgfx.github.io/medq/og-image.png">
@@ -18,12 +18,23 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MedQ logo and the words Medical Practice: MCQ, SEQ, MEQ and past-year exams">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MedQ — Medical Practice">
+<meta name="twitter:title" content="MedQ | Medical practice">
 <meta name="twitter:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine.">
 <meta name="twitter:image" content="https://xfgfx.github.io/medq/og-image.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<style>
+<style>/* Hallmark · checked: 2026-12-18 · genre: modern-minimal (inferred) · shape: app screen · scope: app · redesign: restyle · built: the project · brand: kept (Soft surgical palette, the MedQ mark) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the layout stays by the owner's request; the system, the meta rows and the section heads changed */
+/* Hallmark · waive 39b · div.card 109px and div.row 70px are whole cards that open on a tap, not buttons · the Past years exams row and the Man & Environment cards open their bank; their Practice and Exam buttons stand 40px */
+/* Hallmark · answered F21 · the block page's week heads are h3 inside cards under the page h1; the page has no section level between them */
+/* Hallmark · waive 80 · the drawn College of Medicine facade on the sign-in screen · the owner asked for their own college building drawn as the MedQ intro */
 :root{
+  --font-body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --space-hair:1px;--space-half:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--space-8:40px;--space-9:48px;--space-10:64px;--space-11:80px;--space-12:120px;
+  --text-xs:.79rem;--text-sm:.889rem;--text-md:1rem;--text-lg:1.125rem;--text-xl:1.266rem;--text-2xl:1.424rem;--text-3xl:1.602rem;--text-4xl:1.802rem;--text-5xl:2.281rem;
+  --scrim:rgb(15 20 22 / .45);
+  --mark-pencil:#f59e0b;--mark-pencil-hi:#fbbf24;--mark-wood:#f6d7a7;--mark-lead:#1f2937;--mark-ferrule:#cbd5e1;--mark-eraser:#f472b6;
+  --g-red:#EA4335;--g-blue:#4285F4;--g-yellow:#FBBC05;--g-green:#34A853;
+}:root{
   --bg:#f5f6fa; --card:#ffffff; --card2:#f0f2f7; --text:#1d2433; --muted:#667085; --line:#e3e6ee;
   --pri:#3b5bdb; --pri2:#e7ecff; --ok:#1f9d55; --okbg:#e3f6ea; --bad:#d64545; --badbg:#fde8e8;
   --warn:#c77d00; --warnbg:#fff4dc; --star:#f0a800; --shadow:0 1px 3px rgba(16,24,40,.08),0 4px 14px rgba(16,24,40,.05);
@@ -38,147 +49,144 @@
 }
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.5;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--pri)}
-.wrap{max-width:980px;margin:0 auto;padding:16px 16px 40px}
+.wrap{max-width:980px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-8)}
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-header.top .in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:600;font-size:1.1rem;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+header.top .in{max-width:980px;margin:0 auto;padding:var(--space-3) var(--space-4);display:flex;align-items:center;gap:var(--space-3)}
+.brand{font-weight:600;font-size:1.1rem;display:flex;align-items:center;gap:var(--space-2);cursor:pointer;white-space:nowrap}
 .brand .mark{width:40px;height:40px;flex:none}
 .wordmark{display:flex;flex-direction:column;line-height:1}
 .wordmark b{font-size:1.35rem;font-weight:600;letter-spacing:-.5px}
 .wordmark b span{color:var(--logo-q)}
-.wordmark small{font-size:.62rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.wordmark small{font-size:.62rem;color:var(--muted);font-weight:600;margin-top:var(--space-1)}
 .sp{flex:1}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:42px;transition:.15s}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:var(--space-2) var(--space-4);cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-2);min-height:42px;transition:color .15s,background-color .15s,border-color .15s,opacity .15s,transform .15s}
 .btn:hover{border-color:var(--pri)}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .btn.ghost{background:transparent}
-.btn.sm{padding:5px 10px;min-height:34px;font-size:.88rem}
+.btn.sm{padding:var(--space-1) var(--space-3);min-height:34px;font-size:.88rem}
 .btn.danger{color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:default}
-.icon-btn{border:none;background:transparent;cursor:pointer;font-size:1.25rem;padding:6px 8px;border-radius:8px;min-height:40px}
+.btn:disabled{opacity:.6;cursor:not-allowed;background:var(--card2);color:var(--muted);border-color:var(--line)}
+.icon-btn{border:none;background:transparent;cursor:pointer;font-size:1.25rem;padding:var(--space-2) var(--space-2);border-radius:8px;min-height:40px}
 .icon-btn:hover{background:var(--card2)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.card{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--space-4)}
 h1{font-size:1.5rem;margin:.2em 0 .4em} h2{font-size:1.2rem;margin:1.2em 0 .5em} h3{font-size:1.05rem;margin:.2em 0}
 .muted{color:var(--muted)} .small{font-size:.85rem}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
-html,body{overflow-x:hidden}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.blockcard{cursor:pointer;display:flex;gap:14px;align-items:center;transition:.15s}
+.grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+html,body{overflow-x:clip}
+.row{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.blockcard{cursor:pointer;display:flex;gap:var(--space-4);align-items:center;transition:color .15s,background-color .15s,border-color .15s,opacity .15s,transform .15s}
 .blockcard:hover{transform:translateY(-2px);border-color:var(--pri)}
 .blockcard .info{flex:1;min-width:0}
-.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:600}
+.badge{display:inline-block;font-size:.75rem;padding:var(--space-half) var(--space-2);border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:600}
 .badge.gray{background:var(--card2);color:var(--muted)}
 .badge.ok{background:var(--okbg);color:var(--ok)} .badge.bad{background:var(--badbg);color:var(--bad)} .badge.warn{background:var(--warnbg);color:var(--warn)}
 .ring{flex:none}
 .ring text{font-size:15px;font-weight:600;fill:var(--text)}
-.legend{display:flex;gap:12px;font-size:.8rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
-.list .item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.legend{display:flex;gap:var(--space-3);font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:var(--space-1);vertical-align:middle}
+.list .item{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-1);border-bottom:1px solid var(--line)}
 .list .item:last-child{border-bottom:none}
 .list .item .info{flex:1;min-width:0}
-.week{margin-bottom:14px}
-.week-head{display:flex;align-items:center;gap:12px;cursor:pointer}
+.week{margin-bottom:var(--space-4)}
+.week-head{display:flex;align-items:center;gap:var(--space-3);cursor:pointer}
 .week-head .info{flex:1}
-.chev{transition:.2s;font-size:1rem;color:var(--muted)}
+.chev{transition:color .2s,background-color .2s,border-color .2s,opacity .2s,transform .2s;font-size:1rem;color:var(--muted)}
 .week.open .chev{transform:rotate(90deg)}
-.week .lecs{display:none;margin-top:8px}
+.week .lecs{display:none;margin-top:var(--space-2)}
 .week.open .lecs{display:block}
-.banner{border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner{border-radius:12px;padding:var(--space-3) var(--space-4);margin-bottom:var(--space-4);display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
 .banner.warn{background:var(--warnbg);color:var(--warn)}
 .banner.info{background:var(--pri2);color:var(--pri)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;background:var(--card);user-select:none;font-size:.9rem}
-.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
-label.f{display:block;font-weight:600;margin:14px 0 6px}
-input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{border:1px solid var(--line);border-radius:99px;padding:var(--space-2) var(--space-3);cursor:pointer;background:var(--card);user-select:none;font-size:.9rem}
+.chip.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+label.f{display:block;font-weight:600;margin:var(--space-4) 0 var(--space-2)}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:var(--space-2) var(--space-3);background:var(--card);min-height:42px}
 textarea{min-height:80px;resize:vertical}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:none;background:var(--card);padding:9px 14px;cursor:pointer;min-height:42px}
-.seg button.on{background:var(--pri);color:#fff}
+.seg button{border:none;background:var(--card);padding:var(--space-2) var(--space-4);cursor:pointer;min-height:42px}
+.seg button.on{background:var(--pri);color:var(--on-pri)}
 /* quiz */
-.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-3)}
 .progress{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
-.progress>div{height:100%;background:var(--pri);transition:.3s}
-.timer{font-variant-numeric:tabular-nums;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--card2)}
+.progress>div{height:100%;background:var(--pri);transition:color .3s,background-color .3s,border-color .3s,opacity .3s,transform .3s}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;padding:var(--space-1) var(--space-3);border-radius:8px;background:var(--card2)}
 .timer.low{background:var(--badbg);color:var(--bad)}
-.qtext{font-size:1.18rem;font-weight:600;margin:6px 0 16px;white-space:pre-wrap}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:1.02rem;transition:.12s}
+.qtext{font-size:1.18rem;font-weight:600;margin:var(--space-2) 0 var(--space-4);white-space:pre-wrap}
+.opt{display:flex;gap:var(--space-3);align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:var(--space-3) var(--space-4);margin-bottom:var(--space-3);cursor:pointer;font-size:1.02rem;transition:color .12s,background-color .12s,border-color .12s,opacity .12s,transform .12s}
 .opt:hover:not(:disabled){border-color:var(--pri)}
 .opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:600;font-size:.9rem}
 .opt.sel{border-color:var(--pri);background:var(--pri2)}
-.opt.right{border-color:var(--ok);background:var(--okbg)} .opt.right .l{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)} .opt.wrong .l{background:var(--bad);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)} .opt.right .l{background:var(--ok);color:var(--on-pri)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)} .opt.wrong .l{background:var(--bad);color:var(--on-pri)}
 .opt:disabled{cursor:default}
-.explain{border-radius:12px;padding:14px;margin-top:6px;background:var(--card2);border-left:4px solid var(--pri)}
-.explain.ok{border-left-color:var(--ok)} .explain.bad{border-left-color:var(--bad)}
+.explain{border-radius:12px;padding:var(--space-4);margin-top:var(--space-2);background:var(--card2);border:1px solid var(--line)}
+
 .explain p{margin:.3em 0}
-.src{font-size:.82rem;color:var(--muted);margin-top:10px}
-.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.src{font-size:.82rem;color:var(--muted);margin-top:var(--space-3)}
+.qnav{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
 .qnav button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.85rem}
 .qnav button.ans{background:var(--pri2);border-color:var(--pri)}
 .qnav button.cur{outline:2px solid var(--pri)}
 .qnav button.mk{box-shadow:inset 0 -3px 0 var(--warn)}
-.tagline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tagline{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
 .toggle-on{color:var(--star)}
 .flag-on{color:var(--bad)}
 /* results */
 .big{font-size:2.6rem;font-weight:600;line-height:1}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{background:var(--card2);border-radius:12px;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3)}
+.stat{background:var(--card2);border-radius:12px;padding:var(--space-3)}
 .stat .v{font-size:1.4rem;font-weight:600}
 .bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
 .bar>div{height:100%}
 table.t{width:100%;border-collapse:collapse;font-size:.92rem}
-table.t td,table.t th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+table.t td,table.t th{padding:var(--space-2) var(--space-2);border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.modal-bg{position:fixed;inset:0;background:var(--scrim);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:var(--space-7) var(--space-3)}
 .modal{max-width:720px;width:100%}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:99;opacity:0;transition:.3s;pointer-events:none;max-width:90vw}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:var(--space-3) var(--space-5);border-radius:10px;z-index:99;opacity:0;transition:color .3s,background-color .3s,border-color .3s,opacity .3s,transform .3s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 30px;border-top:1px solid var(--line);margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:var(--space-6) var(--space-4) var(--space-7);border-top:1px solid var(--line);margin-top:var(--space-5)}
 .hide{display:none!important}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.edrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;padding:var(--space-7);color:var(--muted)}
+.edrow{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
 .edrow .info{flex:1;min-width:0}
 .ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.opted{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.opted{display:flex;gap:var(--space-2);align-items:center;margin-bottom:var(--space-2)}
 .opted input[type=radio]{width:20px;height:20px;flex:none}
 /* two tracks on home */
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.track-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.tracks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
+.track-head{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-1) 0 var(--space-3)}
 .track-head h2{margin:0;font-size:1.25rem}
-.track-tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pri);color:#fff}
-.track-tag.seq{background:#8b5cf6}
-.track-tag.past{background:#d97706}
-.pastx{border:1px solid rgba(217,119,6,.35);background:rgba(217,119,6,.08);border-radius:8px;padding:8px 12px;margin:0 0 12px}.pastx-h{font-weight:600;color:#d97706;display:flex;align-items:center;gap:6px;font-size:.92em}.pastx-l{margin-top:2px}.pastx-r{margin-top:4px;font-size:.85em;color:var(--muted)}.pastw{font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:12px 0 2px;text-transform:uppercase}
-.stack{display:grid;gap:12px}
-@media (max-width:820px){.tracks{grid-template-columns:1fr}}
+.pastx{border:1px solid color-mix(in srgb,var(--past) 35%,transparent);background:color-mix(in srgb,var(--past) 8%,transparent);border-radius:8px;padding:var(--space-2) var(--space-3);margin:0 0 var(--space-3)}.pastx-h{font-weight:600;color:var(--past);display:flex;align-items:center;gap:var(--space-2);font-size:.92em}.pastx-l{margin-top:var(--space-half)}.pastx-r{margin-top:var(--space-1);font-size:.85em;color:var(--muted)}.pastw{font-size:.78rem;font-weight:600;color:var(--muted);margin:var(--space-3) 0 var(--space-half)}
+.stack{display:grid;gap:var(--space-3)}
+@media (max-width:820px){.tracks{grid-template-columns:minmax(0,1fr)}}
 /* essay */
-.stem{background:var(--card2);border-radius:12px;padding:12px 14px;margin:6px 0 14px;white-space:pre-wrap;border-left:4px solid #8b5cf6}
-.part{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.stem{background:var(--card2);border-radius:12px;padding:var(--space-3) var(--space-4);margin:var(--space-2) 0 var(--space-4);white-space:pre-wrap;border:1px solid var(--line)}
+.part{border-top:1px solid var(--line);padding-top:var(--space-3);margin-top:var(--space-3)}
 .part:first-of-type{border-top:none;margin-top:0;padding-top:0}
-.part-q{font-weight:600;font-size:1.08rem;margin:2px 0 8px;white-space:pre-wrap}
+.part-q{font-weight:600;font-size:1.08rem;margin:var(--space-half) 0 var(--space-2);white-space:pre-wrap}
 .essay-ta{min-height:130px;font-size:1rem;line-height:1.5}
-.essay-ta:disabled{opacity:.85}
-.model{border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--card2);border-left:4px solid var(--ok)}
-.kp{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer;user-select:none}
+.essay-ta:disabled{opacity:.85;cursor:not-allowed;background:var(--card2);color:var(--text)}
+.model{border-radius:12px;padding:var(--space-3) var(--space-4);margin-top:var(--space-3);background:color-mix(in srgb,var(--ok) 6%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.kp{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-2) var(--space-1);border-radius:8px;cursor:pointer;user-select:none}
 .kp:hover{background:var(--card)}
-.kp input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
-.kp .m{flex:none;font-size:.8rem;color:var(--muted);margin-left:auto;padding-left:8px}
+.kp input{width:20px;height:20px;flex:none;margin-top:var(--space-half);accent-color:var(--ok)}
+.kp .m{flex:none;font-size:.8rem;color:var(--muted);margin-left:auto;padding-left:var(--space-2)}
 .kp.on span.t{color:var(--ok);font-weight:600}
-.scoreline{font-weight:600;margin-top:8px}
-.myans{white-space:pre-wrap;background:var(--card2);border-radius:10px;padding:10px;font-size:.92rem;margin:6px 0}
+.scoreline{font-weight:600;margin-top:var(--space-2)}
+.myans{white-space:pre-wrap;background:var(--card2);border-radius:10px;padding:var(--space-3);font-size:.92rem;margin:var(--space-2) 0}
 @media (max-width:600px){
-  .wrap{padding:12px 12px 30px}
+  .wrap{padding:var(--space-3) var(--space-3) var(--space-7)}
   .qtext{font-size:1.08rem}
   .brand .mark{width:34px;height:34px}
   .wordmark small{display:none}
   .wordmark b{font-size:1.2rem}
-  header.top .in{gap:2px;padding:8px 10px}
-  .icon-btn{padding:6px 7px}
-  .card{padding:13px}
+  header.top .in{gap:var(--space-half);padding:var(--space-2) var(--space-3)}
+  .icon-btn{padding:var(--space-2) var(--space-2)}
+  .card{padding:var(--space-3)}
   .hide-sm{display:none!important}
 }
 /* ================= UI v2 — proportions, states, motion (all motion ≤ 0.3 s) ================= */
@@ -193,70 +201,70 @@ body.dragging,body.dragging *{user-select:none!important;cursor:grabbing!importa
 body{line-height:1.55;transition:background-color var(--dur),color var(--dur)}
 h1{font-size:1.6rem;line-height:1.25;margin:0 0 var(--s3);letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:1.25rem;line-height:1.3;margin:var(--s5) 0 var(--s3);text-wrap:balance}
-h3{font-size:1.05rem;line-height:1.35;margin:0 0 2px}
+h3{font-size:1.05rem;line-height:1.35;margin:0 0 var(--space-half)}
 p{text-wrap:pretty}
 .small{font-size:.85rem;line-height:1.45}
 .wrap{padding:var(--s5) var(--s4) var(--s6)}
-.card{padding:18px;transition:background-color var(--dur),border-color var(--dur),transform var(--fast) var(--ease)}
+.card{padding:var(--space-5);transition:background-color var(--dur),border-color var(--dur),transform var(--fast) var(--ease)}
 .grid{gap:var(--s4)} .stack{gap:var(--s3)} .tracks{gap:var(--s5)}
 .track-head{margin:0 0 var(--s3)}
-.btn{min-height:44px;padding:10px 16px;border-radius:var(--r-sm);font-weight:600;justify-content:center;
+.btn{min-height:44px;padding:var(--space-3) var(--space-4);border-radius:var(--r-sm);font-weight:600;justify-content:center;
   transition:transform var(--fast) var(--ease),background-color var(--dur),border-color var(--dur),box-shadow var(--dur),filter var(--dur)}
-.btn.sm{min-height:38px;padding:6px 12px;font-size:.88rem}
+.btn.sm{min-height:38px;padding:var(--space-2) var(--space-3);font-size:.88rem}
 .btn.pri:hover:not(:disabled){filter:brightness(1.08)}
-.btn.danger{color:var(--bad);background:transparent;border-color:rgba(214,69,69,.45)}
+.btn.danger{color:var(--bad);background:transparent;border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .btn.danger:hover:not(:disabled){background:var(--badbg);border-color:var(--bad)}
 .vsep{width:1px;align-self:stretch;min-height:28px;background:var(--line);margin:0 var(--s2)}
 .icon-btn{min-width:44px;min-height:44px;display:inline-grid;place-items:center;transition:background-color var(--dur),transform var(--fast) var(--ease)}
-.chip{min-height:36px;padding:7px 14px;display:inline-flex;align-items:center;gap:4px;transition:background-color var(--dur),border-color var(--dur),color var(--dur),transform var(--fast) var(--ease)}
+.chip{min-height:36px;padding:var(--space-2) var(--space-4);display:inline-flex;align-items:center;gap:var(--space-1);transition:background-color var(--dur),border-color var(--dur),color var(--dur),transform var(--fast) var(--ease)}
 .chip:hover{border-color:var(--pri)}
 .seg button{transition:background-color var(--dur),color var(--dur)}
 .btn:active:not(:disabled),.chip:active,.icon-btn:active,.seg button:active,.opt:active:not(:disabled),.blockcard:active,.qnav button:active{transform:scale(.97)}
-.btn:disabled,.icon-btn:disabled{opacity:.4;cursor:default}
+.btn:disabled,.icon-btn:disabled{opacity:.6;cursor:not-allowed;background:var(--card2);color:var(--muted)}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:var(--ring);outline:none}
-input,select,textarea{transition:border-color var(--dur),box-shadow var(--dur)}
+input:focus,select:focus,textarea:focus{outline:none}
+input,select,textarea{transition:border-color var(--dur)}
 label.f{font-size:.9rem;margin:var(--s4) 0 var(--s2)}
 label.f.sub{font-weight:600;color:var(--muted);font-size:.82rem;margin:var(--s3) 0 var(--s1)}
 .field{display:flex;flex-direction:column;min-width:0}
 .field label.f{margin-top:0}
 .opt{min-height:52px;align-items:center}
 .qnav button{width:40px;height:40px}
-.list .item{padding:12px 4px}
+.list .item{padding:var(--space-3) var(--space-1)}
 /* back / forward arrows */
-.navbtns{display:flex;gap:0;margin-right:4px}
+.navbtns{display:flex;gap:0;margin-right:var(--space-1)}
 .navbtns .icon-btn{font-size:1.15rem}
 /* fixed bottom action bar: the main button always sits in the same spot */
 #bar:empty{display:none}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(16,24,40,.06)}
-#bar .in{max-width:980px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:var(--s3)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgb(var(--shc) / .06)}
+#bar .in{max-width:980px;margin:0 auto;padding:var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:var(--s3)}
 #bar .btn{min-width:128px}
 #bar .grow{flex:1}
-body.has-bar main.wrap{padding-bottom:110px}
-body.has-bar footer{padding-bottom:100px}
+body.has-bar main.wrap{padding-bottom:var(--space-12)}
+body.has-bar footer{padding-bottom:var(--space-12)}
 body.has-bar .toast{bottom:92px}
 /* modal: sticky footer keeps Cancel / main action in place */
-.modal-bg{padding:24px 12px}
-.modal.card{padding:18px}
-.mfoot{position:sticky;bottom:-24px;z-index:3;display:flex;align-items:center;gap:var(--s3);margin:var(--s5) -18px -18px;padding:var(--s3) 18px;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius)}
+.modal-bg{padding:var(--space-6) var(--space-3)}
+.modal.card{padding:var(--space-5)}
+.mfoot{position:sticky;bottom:-24px;z-index:3;display:flex;align-items:center;gap:var(--s3);margin:var(--s5) calc(-1 * var(--space-5)) calc(-1 * var(--space-5));padding:var(--s3) var(--space-5);background:var(--card);border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius)}
 .mfoot .sp{flex:1}
 .mfoot .btn,#bar .btn{white-space:nowrap}
-.more-toggle{background:none;border:none;color:var(--pri);font-weight:600;cursor:pointer;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.more-toggle{background:none;border:none;color:var(--pri);font-weight:600;cursor:pointer;padding:var(--space-3) 0;min-height:44px;display:inline-flex;align-items:center;gap:var(--space-2)}
 .more-toggle .chev{display:inline-block;transition:transform var(--dur) var(--ease)}
 .more-toggle.open .chev{transform:rotate(90deg)}
 /* accordions expand instead of jumping */
-.week .lecs,.week.open .lecs{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows var(--dur) var(--ease),opacity var(--dur),margin-top var(--dur)}
-.week.open .lecs{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.week .lecs,.week.open .lecs{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:opacity var(--dur) var(--ease)}
+.week.open .lecs{grid-template-rows:1fr;opacity:1;margin-top:var(--space-2)}
 .week .lecs>.in{min-height:0;overflow:hidden}
 .week .chev{transition:transform var(--dur) var(--ease)}
 /* motion */
 @keyframes xfade{from{opacity:0;filter:blur(6px);transform:scale(.6)}to{opacity:1;filter:blur(0);transform:none}}
 .xfade{animation:xfade var(--dur) var(--ease)}
-@keyframes pulse{from{box-shadow:0 0 0 0 var(--pc,rgba(59,91,219,.45))}to{box-shadow:0 0 0 12px rgba(0,0,0,0)}}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--pc,color-mix(in srgb,var(--pri) 45%,transparent))}to{box-shadow:0 0 0 12px transparent}}
 @keyframes pop{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:none}}
 .pulse{animation:pulse var(--max) var(--ease),pop var(--max) var(--ease)}
-.opt.right.pulse{--pc:rgba(31,157,85,.45)} .opt.wrong.pulse{--pc:rgba(214,69,69,.45)}
+.opt.right.pulse{--pc:color-mix(in srgb,var(--ok) 45%,transparent)} .opt.wrong.pulse{--pc:color-mix(in srgb,var(--bad) 45%,transparent)}
 @keyframes reveal{from{opacity:0;transform:translateY(-6px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 .reveal{animation:reveal var(--dur) var(--ease)}
 @keyframes fadeIn{from{opacity:0}}
@@ -264,14 +272,14 @@ body.has-bar .toast{bottom:92px}
 .modal-bg.enter{animation:fadeIn var(--fast) ease-out}
 .modal-bg.enter .modal{animation:modalIn var(--dur) var(--ease)}
 @media (max-width:600px){
-  .wrap{padding:var(--s4) 12px var(--s5)}
+  .wrap{padding:var(--s4) var(--space-3) var(--s5)}
   h1{font-size:1.4rem}
   #bar .btn{min-width:0;flex:1}
   .wordmark{display:none}
-  header.top .icon-btn{min-width:40px;padding:4px}
-  .banner{gap:8px}
-  #bar .in{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  .modal-bg{padding:12px 8px}
+  header.top .icon-btn{min-width:40px;padding:var(--space-1)}
+  .banner{gap:var(--space-2)}
+  #bar .in{padding:var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom))}
+  .modal-bg{padding:var(--space-3) var(--space-2)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* ================= concentric corners: outer radius = inner radius + the padding between them ================= */
@@ -283,7 +291,7 @@ body.has-bar .toast{bottom:92px}
 .btn,.icon-btn,.opt,.explain,.model,.stem,.myans,.stat,.timer,.qnav button,.seg,
 input[type=text],input[type=number],select,textarea{border-radius:var(--r-in)}
 .seg button{border-radius:0}
-.explain,.model,.stem{padding:var(--s3) 14px}
+.explain,.model,.stem{padding:var(--s3) var(--space-4)}
 /* one level deeper (inside 12–14 px padded boxes) is nearly square */
 .kp{border-radius:2px}
 /* banners: top-level boxes whose buttons sit 12 px from the edge */
@@ -297,38 +305,38 @@ header.top .icon-btn{color:var(--muted);transition:color var(--dur),background-c
 header.top .icon-btn:hover:not(:disabled){color:var(--text);background:var(--card2)}
 header.top .icon-btn:active:not(:disabled){color:var(--pri)}
 header.top .navbtns .icon-btn:not(:disabled){color:var(--text)}
-header.top .navbtns{padding-right:6px;margin-right:6px;border-right:1px solid var(--line)}
+header.top .navbtns{padding-right:var(--space-2);margin-right:var(--space-2);border-right:1px solid var(--line)}
 header.top{transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),box-shadow var(--dur);will-change:transform}
-header.top.scrolled{box-shadow:0 4px 16px rgba(16,24,40,.06)}
-header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
+header.top.scrolled{box-shadow:0 4px 16px rgb(var(--shc) / .06)}
+.js header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
 /* account & sync */
 #acctBtn{position:relative}
 #acctBtn .dot{position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg);transition:background-color var(--dur)}
 #acctBtn .dot.busy{background:var(--warn)} #acctBtn .dot.err{background:var(--bad)}
-.acct-who{display:flex;align-items:center;gap:12px;margin-top:14px}
+.acct-who{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-4)}
 .acct-who img,.acct-ini{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
 .acct-ini{display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:600;font-size:1.1rem}
-.acct-status{display:flex;align-items:center;gap:8px;margin-top:14px}
+.acct-status{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4)}
 .acct-status i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
 .acct-status i.busy{background:var(--warn)} .acct-status i.err{background:var(--bad)}
-#ac-msg:empty{display:none} #ac-msg{margin-top:10px}
-@media (max-width:420px){ header.top .in{gap:2px} header.top .icon-btn{min-width:40px} }
+#ac-msg:empty{display:none} #ac-msg{margin-top:var(--space-3)}
+@media (max-width:420px){ header.top .in{gap:var(--space-half)} header.top .icon-btn{min-width:40px} }
 
 
 /* ================= UI v3 (2026-12-17): warm palette (default) + classic option, desktop side panels, polish rules ================= */
 /* palette roles shared by both styles (classic = the original blue / purple / orange look) */
-:root{--shc:16 24 40;--on-pri:#fff;--seq:#8b5cf6;--seq-bg:#ede9fe;--seq-ink:#6d28d9;--past:#d97706;--c-saq:#059669;--c-meq:#c2410c;--case:#c2410c;--case-bg:#fff1e6;
+:root{--shc:16 24 40;--on-pri:#fff;--seq:#7458cf;--seq-bg:#ece8f8;--seq-ink:#5a3fae;--past:#bf6d12;--c-saq:#17805e;--c-meq:#b04a1d;--case:#b04a1d;--case-bg:#f8ece3;
   --shadow:0 1px 2px rgb(var(--shc) / .08),0 4px 14px rgb(var(--shc) / .06);--ring:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
-:root[data-theme="dark"]{--shc:0 0 0;--seq-bg:#2e2552;--seq-ink:#c4b5fd;--case-bg:#3a2415;--case:#fdba74;--shadow:0 1px 3px rgb(0 0 0 / .4)}
+:root[data-theme="dark"]{--on-pri:#0f1320;--shc:0 0 0;--seq-bg:#2e2552;--seq-ink:#c4b5fd;--case-bg:#3a2415;--case:#fdba74;--shadow:0 1px 3px rgb(0 0 0 / .4)}
 /* warm: terracotta (MCQ), plum (SEQ / MEQ), ochre (past years) on warm off-white; every tint keeps its colour's own hue */
-:root[data-palette="warm"]{
+:root[data-scheme="warm"]{
   --bg:#FAF7F2;--card:#FFFFFF;--card2:#F4EEE6;--text:#2B2420;--muted:#6B5F56;--line:#E8DFD4;
   --pri:#B4532A;--pri2:#F7E8DF;--on-pri:#fff;
   --seq:#7A3E5C;--seq-bg:#F3E6EC;--seq-ink:#6A3450;
   --past:#8F6A17;--c-saq:#7A3E5C;--c-meq:#5E2D47;--case:#9A4421;--case-bg:#F7E8DF;
   --ok:#2F7D4F;--okbg:#E5F1E9;--bad:#B3261E;--badbg:#FAE4E2;--warn:#8F6A17;--warnbg:#F8EED8;--star:#C08A1A;
   --logo-m:#B4532A;--logo-q:#7A3E5C;--shc:74 46 26}
-:root[data-palette="warm"][data-theme="dark"]{
+:root[data-scheme="warm"][data-theme="dark"]{
   --bg:#1A1613;--card:#231E1A;--card2:#2D2621;--text:#F3EBE4;--muted:#B2A497;--line:#3A312A;
   --pri:#E3916A;--pri2:#3B271D;--on-pri:#1A1613;
   --seq:#D49AB5;--seq-bg:#3A2530;--seq-ink:#E6B8CC;
@@ -337,8 +345,7 @@ header.top.away{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events
   --logo-m:#E3916A;--logo-q:#D49AB5;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .45)}
 /* colours that were fixed hex values now follow the palette */
 .btn.pri,.chip.on,.seg button.on,.track-tag,.opt.right .l,.opt.wrong .l{color:var(--on-pri)}
-.track-tag.seq{background:var(--seq)} .track-tag.past{background:var(--past)}
-.stem{border-left-color:var(--seq)}
+
 .pastx{border-color:color-mix(in srgb,var(--past) 35%,transparent);background:color-mix(in srgb,var(--past) 8%,transparent)} .pastx-h{color:var(--past)}
 .btn.danger{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .pulse{--pc:color-mix(in srgb,var(--pri) 45%,transparent)}
@@ -356,7 +363,7 @@ header.top.scrolled{box-shadow:0 4px 16px rgb(var(--shc) / .07)}
 /* nothing scrolls sideways */
 .qtext,.part-q,.stem,.explain,.model,.myans,.info,.pastx,td{overflow-wrap:break-word;min-width:0}
 img,svg,video{max-width:100%}
-@media (max-width:600px){ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%} table.t tr{border-bottom:1px solid var(--line);padding:6px 0} table.t td{border:0;padding:3px 0;text-align:left!important} table.t td .row{justify-content:flex-start!important;flex-wrap:wrap!important} }
+@media (max-width:600px){ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%} table.t tr{border-bottom:1px solid var(--line);padding:var(--space-2) 0} table.t td{border:0;padding:var(--space-1) 0;text-align:left!important} table.t td .row{justify-content:flex-start!important;flex-wrap:wrap!important} }
 /* numbers: even widths and slashed zeros */
 .timer,.stat .v,.big,.ring text,.qnav button,input[type=number],code,kbd,.num,.side-big{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1,"zero" 1}
 /* highlights reach a little past the words */
@@ -405,26 +412,26 @@ input[type=range],.opted input[type=radio]{accent-color:var(--pri)}
 @media (min-width:1180px){
   .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,980px) minmax(0,1fr);align-items:start}
   .shell>main.wrap{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0}
-  .rail{display:flex;flex-direction:column;gap:2px;grid-column:1;grid-row:1;justify-self:end;position:sticky;top:84px;margin:var(--s5) var(--s3) 0 0;padding:6px;
+  .rail{display:flex;flex-direction:column;gap:var(--space-half);grid-column:1;grid-row:1;justify-self:end;position:sticky;top:84px;margin:var(--s5) var(--s3) 0 0;padding:var(--space-2);
     background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r-in) + 6px);box-shadow:var(--shadow)}
 }
 @media (min-width:1440px){
   .side{display:flex;flex-direction:column;gap:var(--s3);grid-column:3;grid-row:1;justify-self:start;position:sticky;top:84px;margin:var(--s5) 0 0 var(--s3);width:min(300px,calc(100% - var(--s3) - 16px))}
 }
-.rail button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-in);background:none;color:var(--muted);
+.rail button{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--r-in);background:none;color:var(--muted);
   font-weight:600;font-size:.9rem;text-align:left;cursor:pointer;white-space:nowrap;transition:background-color var(--dur),color var(--dur)}
 .rail button:hover{background:var(--card2);color:var(--text)}
 .rail button.on{background:var(--pri2);color:var(--pri)}
 .rail button .ico{flex:none}
 .rail button span{display:none}
-.rail .rail-sep{height:1px;background:var(--line);margin:4px 8px}
+.rail .rail-sep{height:1px;background:var(--line);margin:var(--space-1) var(--space-2)}
 @media (min-width:1640px){ .rail{width:212px} .rail button span{display:inline} }
 .side .card{margin:0}
-.side-h{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.side-big{font-size:2rem;font-weight:600;line-height:1.1;margin-bottom:2px}
-.side-sep{height:1px;background:var(--line);margin:12px 0}
-.side-act .btn{width:100%;margin-top:16px;padding-left:12px;padding-right:12px;overflow:hidden}
-.wk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.side-h{font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:var(--space-2)}
+.side-big{font-size:2rem;font-weight:600;line-height:1.1;margin-bottom:var(--space-half)}
+.side-sep{height:1px;background:var(--line);margin:var(--space-3) 0}
+.side-act .btn{width:100%;margin-top:var(--space-4);padding-left:var(--space-3);padding-right:var(--space-3);overflow:hidden}
+.wk{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:44px;padding:var(--space-2) 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:0}
 .side-h+.wk{border-top:0}
 .wk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
 .wk-p{flex:none;font-size:.8rem;font-weight:600;color:var(--bad);font-variant-numeric:tabular-nums}
@@ -443,28 +450,23 @@ h1,h2,h3,.wordmark b,.big,.stat .v,.side-big,.scoreline{font-weight:600}
 .wordmark small{font-size:.7rem;font-weight:500}
 .side-h,.pastw{font-size:.82rem;font-weight:500;color:var(--muted)}
 /* section labels: a small coloured dot and the name, not a filled pill */
-.track-tag{background:none!important;color:var(--muted)!important;padding:0;border-radius:0;font-size:.85rem;display:inline-flex;align-items:center;gap:8px}
-.track-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pri);flex:none}
-.track-tag.seq::before{background:var(--seq)} .track-tag.past::before{background:var(--past)}
-.track-tag[style]::before{background:var(--tc)}
-.tagline .track-tag{font-size:.8rem}
-/* meta becomes quiet text: versions, counts, difficulty, subject */
+.tagline /* meta becomes quiet text: versions, counts, difficulty, subject */
 .ver{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums slashed-zero}
-.btn .badge,.chip .badge{background:none!important;color:inherit;padding:0 0 0 2px;font-weight:400;font-variant-numeric:tabular-nums;opacity:1}
+.btn .badge,.chip .badge{background:none!important;color:inherit;padding:0 0 0 var(--space-half);font-weight:400;font-variant-numeric:tabular-nums;opacity:1}
 .btn:not(.pri) .badge{color:var(--muted)} .btn:not(.pri) .badge.bad{color:var(--bad)}
-.tagline{gap:8px}
+.tagline{gap:var(--space-2)}
 .tagline .badge{background:none!important;padding:0;border-radius:0;color:var(--muted)!important;font-weight:400;font-size:.85rem}
-.tagline .badge+.badge::before,.tagline .track-tag+.badge::before{content:"·";margin-right:8px;color:var(--line)}
+
 .tagline .badge[style]{color:var(--case)!important}
 /* filters are small rounded rectangles, not pills */
 .chip{border-radius:var(--r-in)}
 /* quiet banners: a plain raised row; the one action in it carries the colour */
 .banner.info{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
-.banner.info b{color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.banner.info b{color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:var(--space-2)}
 .banner.info b i{color:var(--pri)}
 .banner.info>span{color:var(--muted)}
 /* progress: one figure (% answered) over a thin bar (answered, and the correct part of it) instead of a ring on every card */
-.prog{flex:none;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.prog{flex:none;display:flex;flex-direction:column;justify-content:center;gap:var(--space-2)}
 .prog b{font-size:1.15rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums slashed-zero}
 .prog.sm b{font-size:.95rem}
 .pbar{position:relative;display:block;height:4px;border-radius:2px;background:var(--card2);overflow:hidden}
@@ -472,28 +474,28 @@ h1,h2,h3,.wordmark b,.big,.stat .v,.side-big,.scoreline{font-weight:600}
 .pbar .pa{background:color-mix(in srgb,var(--pri) 40%,var(--card2))}
 .pbar .pc{background:var(--ok)}
 /* spacing on the 4 px grid */
-header.top .in{padding:12px 16px}
-.btn{padding:12px 16px} .btn.sm{padding:8px 12px}
-.chip{padding:8px 12px}
-.opt{padding:12px 16px}
-.explain,.model,.stem{padding:12px 16px}
-.qtext{margin:8px 0 16px}
-.timer{padding:4px 12px}
-.row{gap:12px} .qnav{gap:8px} .blockcard{gap:16px} .track-head{gap:12px}
-.kp{padding:8px 4px} .myans{padding:12px}
+header.top .in{padding:var(--space-3) var(--space-4)}
+.btn{padding:var(--space-3) var(--space-4)} .btn.sm{padding:var(--space-2) var(--space-3)}
+.chip{padding:var(--space-2) var(--space-3)}
+.opt{padding:var(--space-3) var(--space-4)}
+.explain,.model,.stem{padding:var(--space-3) var(--space-4)}
+.qtext{margin:var(--space-2) 0 var(--space-4)}
+.timer{padding:var(--space-1) var(--space-3)}
+.row{gap:var(--space-3)} .qnav{gap:var(--space-2)} .blockcard{gap:var(--space-4)} .track-head{gap:var(--space-3)}
+.kp{padding:var(--space-2) var(--space-1)} .myans{padding:var(--space-3)}
 #acctBtn .dot{right:8px;top:8px;width:8px;height:8px}
-label.f{margin:16px 0 8px}
+label.f{margin:var(--space-4) 0 var(--space-2)}
 @media (max-width:600px){ :root{--pad:12px} }
 /* the answer moment: the explanation reads like a teacher's note in the margin */
-.explain{background:var(--card);border:0;border-left:2px solid var(--pri);border-radius:0;padding:4px 0 4px 16px;margin-top:12px}
-.explain.ok{border-left-color:var(--ok)} .explain.bad{border-left-color:var(--bad)}
+.explain{background:var(--card);border:0;border-left:2px solid var(--pri);border-radius:0;padding:var(--space-1) 0 var(--space-1) var(--space-4);margin-top:var(--space-3)}
+
 /* the signature: exam-year stamps */
-.stamp{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid color-mix(in srgb,var(--past) 55%,transparent);border-radius:4px;
+.stamp{display:inline-flex;align-items:center;padding:var(--space-half) var(--space-2);border:1px solid color-mix(in srgb,var(--past) 55%,transparent);border-radius:4px;
   color:var(--past);font-size:.8rem;font-weight:500;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums slashed-zero}
 .pastx{background:var(--card);border-color:var(--line)}
 .pastx-h{color:var(--text);font-weight:500}
 .pastx-h .ico{color:var(--past);width:18px;height:18px}
-.pastx-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pastx-l{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
 /* motion: quick colour changes, no bounce or lift; one easing curve */
 .pulse{animation:none}
 .blockcard:hover{transform:none}
@@ -503,37 +505,39 @@ label.f{margin:16px 0 8px}
 /* ---------- sign-in: calm and warm (replaces the space scene) ---------- */
 html.gated,html.gated body{background:var(--bg)!important;overflow:hidden!important}
 html.gated body>*:not(#gate){visibility:hidden!important}
+/* once the sign-in screen is up it covers the app (fixed, opaque); the app behind it is inert, not hidden */
+html.gated.gate-up body>*:not(#gate){visibility:visible!important}
 #gate{position:fixed;inset:0;z-index:1000;overflow:auto;display:grid;place-items:center;background:var(--bg);color:var(--text);
-  padding:32px 24px max(32px,env(safe-area-inset-bottom));font-family:inherit;transition:opacity .3s var(--ease)}
-#gate .g-wrap{width:min(100%,1040px);display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center}
+  padding:var(--space-7) var(--space-6) max(var(--space-7),env(safe-area-inset-bottom));font-family:inherit;transition:opacity .3s var(--ease)}
+#gate .g-wrap{width:min(100%,1040px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-9);align-items:center}
 #gate .g-main{width:100%;max-width:400px;justify-self:center}
-#gate .g-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.js #gate .g-brand{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-7);opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 #gate.in .g-brand{opacity:1;transform:none}
 #gate .g-logo{width:48px;height:48px;flex:none}
 #gate .g-logo svg{width:100%;height:100%}
 #gate .g-name b{display:block;font-size:1.75rem;font-weight:600;line-height:1}
 #gate .g-name b span{color:var(--logo-q)}
-#gate .g-name small{display:block;margin-top:4px;font-size:.85rem;color:var(--muted)}
+#gate .g-name small{display:block;margin-top:var(--space-1);font-size:.85rem;color:var(--muted)}
 #gate .g-panel,#gate .g-show{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
 #gate.ask .g-panel,#gate.ask .g-show{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s}
 
-#gate .g-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:24px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+#gate .g-tabs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:var(--space-1);margin-bottom:var(--space-6);border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 #gate .g-tabs button{position:relative;z-index:1;min-height:40px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .16s var(--ease)}
 #gate .g-tabs button.on{color:var(--text)}
 #gate .g-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:8px;background:var(--card);box-shadow:0 1px 2px rgb(var(--shc) / .08),inset 0 0 0 1px var(--line);transition:transform .2s var(--ease)}
 #gate .g-tabs.up .g-ind{transform:translateX(100%)}
-#gate #g-title{margin:0 0 8px;font-size:1.5rem;font-weight:600;line-height:1.25}
-#gate #g-text{margin:0 0 24px;color:var(--muted);line-height:1.55}
+#gate #g-title{margin:0 0 var(--space-2);font-size:1.5rem;font-weight:600;line-height:1.25}
+#gate #g-text{margin:0 0 var(--space-6);color:var(--muted);line-height:1.55}
 #gate #g-title,#gate #g-text{transition:opacity .14s var(--ease)}
 #gate .swap{opacity:0}
-#gate .g-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:10px;
+#gate .g-btn{display:flex;align-items:center;justify-content:center;gap:var(--space-3);width:100%;min-height:48px;padding:0 var(--space-5);border:1px solid var(--line);border-radius:10px;
   background:var(--card);color:var(--text);font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgb(var(--shc) / .06);
   transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease)}
 #gate .g-btn:hover{border-color:color-mix(in srgb,var(--text) 24%,transparent)}
 #gate .g-btn:active{transform:scale(.98)}
 #gate .g-btn svg{width:18px;height:18px;flex:none}
-#gate .g-btn:disabled{opacity:.6;cursor:progress}
-#gate #g-msg{min-height:1.4em;margin-top:12px;font-size:.88rem;color:var(--muted)}
+#gate .g-btn:disabled{opacity:.7;cursor:not-allowed;background:var(--card2);color:var(--muted)}
+#gate #g-msg{min-height:1.4em;margin-top:var(--space-3);font-size:.88rem;color:var(--muted)}
 #gate #g-msg.bad{color:var(--bad)}
 #gate.out{opacity:0;pointer-events:none}
 #gate.solo .g-panel,#gate.solo .g-show{display:none} #gate.solo .g-wrap{grid-template-columns:minmax(0,1fr)!important;justify-items:center} #gate.solo .g-main{width:auto} #gate.solo .g-brand{margin:0}
@@ -541,20 +545,20 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 /* the product preview: a real past-year question with its exam stamps and the margin note */
 #gate .g-show{display:none}
 @media (min-width:900px){
-  #gate .g-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:64px}
+  #gate .g-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:var(--space-10)}
   #gate .g-show{display:block}
 }
-#gate .g-q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgb(var(--shc) / .06)}
-#gate .g-q-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
-#gate .g-q-asked{font-size:.85rem;color:var(--muted);margin-right:4px}
-#gate .g-q-lec{font-size:.85rem;color:var(--muted);margin-bottom:8px}
-#gate .g-q-text{font-size:1.1rem;font-weight:500;line-height:1.45;margin-bottom:16px}
-#gate .g-opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;font-size:.95rem}
+#gate .g-q{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:var(--space-6)}
+#gate .g-q-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
+#gate .g-q-asked{font-size:.85rem;color:var(--muted);margin-right:var(--space-1)}
+#gate .g-q-lec{font-size:.85rem;color:var(--muted);margin-bottom:var(--space-2)}
+#gate .g-q-text{font-size:1.1rem;font-weight:500;line-height:1.45;margin-bottom:var(--space-4)}
+#gate .g-opt{display:flex;align-items:center;gap:var(--space-3);min-height:48px;padding:var(--space-2) var(--space-4);margin-bottom:var(--space-2);border:1px solid var(--line);border-radius:12px;font-size:.95rem}
 #gate .g-opt .l{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:.8rem;font-weight:500}
 #gate .g-opt.ok{border-color:var(--ok);background:var(--okbg)}
 #gate .g-opt.ok .l{background:var(--ok);color:var(--on-pri)}
-#gate .g-ok{margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-size:.85rem;font-weight:500;white-space:nowrap}
-#gate .g-note{margin-top:16px;padding:4px 0 4px 16px;border-left:2px solid var(--ok);color:var(--muted);font-size:.92rem;line-height:1.55}
+#gate .g-ok{margin-left:auto;display:inline-flex;align-items:center;gap:var(--space-1);color:var(--ok);font-size:.85rem;font-weight:500;white-space:nowrap}
+#gate .g-note{margin-top:var(--space-4);padding:var(--space-1) 0 var(--space-1) var(--space-4);border-left:2px solid var(--ok);color:var(--muted);font-size:.92rem;line-height:1.55}
 @media (prefers-reduced-motion:reduce){ #gate,#gate *{transition:none!important;animation:none!important} }
 /* ================= UI v5 (2026-12-17): skeleton loading + motion that stays above 60 fps ================= */
 /* skeleton: the shape of the real page while it loads (never a blank screen). The shine only moves with transform, so the GPU draws it */
@@ -572,19 +576,19 @@ html.gated body>*:not(#gate){visibility:hidden!important}
     color-mix(in srgb,var(--card) 8%,transparent) 85%,
     color-mix(in srgb,var(--card) 0%,transparent) 100%)}
 @keyframes skShine{to{transform:translate3d(100%,0,0)}}
-.sk-label{width:160px;height:20px;margin:0 0 12px}
-.sk-gap{margin-top:32px}
-.sk-card{margin-bottom:12px}
-.sk-row{display:flex;align-items:center;gap:16px}
-.sk-fig{flex:none;width:64px;display:flex;flex-direction:column;gap:8px}
+.sk-label{width:160px;height:20px;margin:0 0 var(--space-3)}
+.sk-gap{margin-top:var(--space-7)}
+.sk-card{margin-bottom:var(--space-3)}
+.sk-row{display:flex;align-items:center;gap:var(--space-4)}
+.sk-fig{flex:none;width:64px;display:flex;flex-direction:column;gap:var(--space-2)}
 .sk-num{width:40px;height:20px}
 .sk-bar{width:64px;height:4px;border-radius:2px}
-.sk-lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.sk-lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-2)}
 .sk-line{height:12px;border-radius:4px}
 .w30{width:30%} .w40{width:40%} .w50{width:50%} .w60{width:60%} .w70{width:70%}
-.sk-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
 .sk-btn{width:104px;height:44px;flex:none}
-.side .sk-line{margin-top:8px}
+.side .sk-line{margin-top:var(--space-2)}
 .side .sk-num{width:56px;height:32px}
 @media (prefers-reduced-motion:reduce){ .sk::after{animation:none;display:none} }
 /* motion: name what moves, never a catch-all; nothing animates layout (height, width, rows) */
@@ -595,19 +599,19 @@ html.gated body>*:not(#gate){visibility:hidden!important}
 .toast{transition:opacity .2s var(--ease)}
 /* accordions: the list appears at once and fades in (no animated height) */
 .week .lecs{display:none;grid-template-rows:none;opacity:1;margin-top:0;transition:none}
-.week.open .lecs{display:block;margin-top:8px;animation:lecIn .18s var(--ease)}
+.week.open .lecs{display:block;margin-top:var(--space-2);animation:lecIn .18s var(--ease)}
 .week .lecs>.in{overflow:visible}
 @keyframes lecIn{from{opacity:0;transform:translate3d(0,-4px,0)}to{opacity:1;transform:none}}
 header.top{will-change:transform}
 /* ================= Clinical white (default from 2026-12-17) — hospital white, scrub teal, navy; atlas touches: artery red for wrong, bone for past exams ================= */
-:root[data-palette="clinical"]{
+:root[data-scheme="clinical"]{
   --bg:#F5F7F7;--card:#FFFFFF;--card2:#EEF2F2;--text:#0E1416;--muted:#56616A;--line:#DFE5E5;
   --pri:#0F766E;--pri2:#E3F1EF;--on-pri:#fff;
   --seq:#1E3A5F;--seq-bg:#E6EDF5;--seq-ink:#1E3A5F;
   --past:#7A6A45;--c-saq:#1E3A5F;--c-meq:#2B4A70;--case:#0F766E;--case-bg:#E3F1EF;
   --ok:#15803D;--okbg:#E8F5EC;--bad:#B42318;--badbg:#FBE9E7;--warn:#8A6514;--warnbg:#F7EFDD;--star:#B7791F;
   --logo-m:#0F766E;--logo-q:#1E3A5F;--shc:15 40 45}
-:root[data-palette="clinical"][data-theme="dark"]{
+:root[data-scheme="clinical"][data-theme="dark"]{
   --bg:#0B0F10;--card:#121819;--card2:#1A2224;--text:#E6EDED;--muted:#9AA7AB;--line:#263133;
   --pri:#2DD4BF;--pri2:#0F2A28;--on-pri:#0B0F10;
   --seq:#8FB3D9;--seq-bg:#172434;--seq-ink:#B8D0EA;
@@ -616,7 +620,7 @@ header.top{will-change:transform}
   --logo-m:#2DD4BF;--logo-q:#8FB3D9;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .45)}
 /* ================= UI v6 (2026-12-17): the College of Medicine builds itself on the intro ================= */
 /* the drawing sits along the bottom of the sign-in screen; content is centred in the space above it */
-#gate{--scene:clamp(120px,30svh,300px);padding-bottom:calc(var(--scene) + 16px)}
+#gate{--scene:clamp(120px,30svh,300px);padding-bottom:calc(var(--scene) + var(--space-4))}
 #gate .g-scene{position:fixed;left:0;right:0;bottom:0;height:var(--scene);z-index:0;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
 #gate .g-wrap{position:relative;z-index:1}
 #gate .gb{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
@@ -644,24 +648,24 @@ header.top{will-change:transform}
   #gate .gb-l{stroke-dashoffset:0} #gate .gb-col{transform:none} #gate .gb-fill,#gate .gb-win,#gate .gb-txt{opacity:1}
 }
 /* signed in: the name above the building, then straight into the app */
-#gate.solo{padding-bottom:calc(var(--scene) + 32px)}
+#gate.solo{padding-bottom:calc(var(--scene) + var(--space-7))}
 /* ================= UI v7 (2026-12-17): one scene — the college skeleton rises, MedQ appears with it, the sign-in sits above ================= */
-#gate{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 16px 0!important;place-items:initial}
+#gate{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding:var(--space-6) var(--space-4) 0!important;place-items:initial}
 #gate .g-col{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:auto}
 #gate.solo .g-col{margin-bottom:auto}
-#gate.solo{padding-bottom:24px!important}
+#gate.solo{padding-bottom:var(--space-6)!important}
 #gate.solo .g-panel{display:none}
 /* sign-in: centred above the name; its space is kept while hidden, so nothing moves when it appears */
-#gate .g-panel{width:100%;max-width:400px;margin:0 auto 40px;text-align:center}
+#gate .g-panel{width:100%;max-width:400px;margin:0 auto var(--space-8);text-align:center}
 #gate #g-text{margin-left:auto;margin-right:auto;max-width:360px}
 /* the name joins the scene as the building completes */
-#gate .g-crest{display:flex;align-items:center;gap:12px;margin-bottom:16px;opacity:0;transform:translate3d(0,8px,0)}
+.js #gate .g-crest{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);opacity:0;transform:translate3d(0,8px,0)}
 #gate.in .g-crest{animation:gCrest .35s var(--ease) .72s forwards}
 #gate .g-crest .g-logo{width:44px;height:44px;flex:none}
 #gate .g-crest .g-logo svg{width:100%;height:100%}
 #gate .g-crest .g-name b{display:block;font-size:1.6rem;font-weight:600;line-height:1}
 #gate .g-crest .g-name b span{color:var(--logo-q)}
-#gate .g-crest .g-name small{display:block;margin-top:4px;font-size:.85rem;color:var(--muted)}
+#gate .g-crest .g-name small{display:block;margin-top:var(--space-1);font-size:.85rem;color:var(--muted)}
 @keyframes gCrest{to{opacity:1;transform:none}}
 /* the scene itself */
 #gate .g-scene{position:relative!important;left:auto;right:auto;bottom:auto;width:min(100%,1100px);height:auto!important;display:block;overflow:visible;z-index:0}
@@ -675,7 +679,7 @@ header.top{will-change:transform}
 /* the build, from the ground up: transform / opacity / dash only */
 #gate .gb .gnd{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(0)}
 #gate .gb .r{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
-#gate .gb .f{opacity:0;transform:translate3d(0,4px,0)}
+.js #gate .gb .f{opacity:0;transform:translate3d(0,4px,0)}
 #gate .gb .dr{stroke-dasharray:1;stroke-dashoffset:1}
 #gate.in .gb .gnd{animation:gbGround .32s var(--ease) forwards}
 #gate.in .gb .r{animation:gbRise .48s var(--ease) var(--d,0ms) forwards}
@@ -690,18 +694,18 @@ header.top{will-change:transform}
 }
 /* when loading is done the whole scene fades away as one */
 #gate.out{opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
-#gate{overflow-x:hidden}
+#gate{overflow-x:clip}
 @media (max-width:600px){ #gate .g-scene{width:150%;max-width:none;margin:0 -25%} }
 /* ================= UI v8 (2026-12-17): Soft surgical (no glare), wider rail, full-height college intro ================= */
 /* Soft surgical: sage-grey page and soft off-white cards (no pure white), softer ink; deep teal, slate navy, bone; muted artery red */
-:root[data-palette="surgical"]{
+:root[data-scheme="surgical"]{
   --bg:#ECEEEC;--card:#F5F6F4;--card2:#E6E9E6;--text:#1E2422;--muted:#5B6662;--line:#D9DDD9;
   --pri:#1F5F59;--pri2:#DCE4E1;--on-pri:#F5F6F4;
   --seq:#344B66;--seq-bg:#E1E6EC;--seq-ink:#344B66;
   --past:#7C6A4A;--c-saq:#344B66;--c-meq:#2B3F57;--case:#1F5F59;--case-bg:#DCE4E1;
   --ok:#3F7A5A;--okbg:#E3EDE6;--bad:#A23B31;--badbg:#F2E2DF;--warn:#7C6A4A;--warnbg:#EFE9DC;--star:#A57A2A;
   --logo-m:#1F5F59;--logo-q:#344B66;--shc:30 40 38}
-:root[data-palette="surgical"][data-theme="dark"]{
+:root[data-scheme="surgical"][data-theme="dark"]{
   --bg:#16191B;--card:#1D2124;--card2:#252A2D;--text:#D6DBDC;--muted:#8E979A;--line:#2C3236;
   --pri:#6DB3A9;--pri2:#1E2C2A;--on-pri:#16191B;
   --seq:#8AA4C2;--seq-bg:#1E2632;--seq-ink:#A9BED6;
@@ -710,10 +714,10 @@ header.top{will-change:transform}
   --logo-m:#6DB3A9;--logo-q:#8AA4C2;--shc:0 0 0;--shadow:0 1px 3px rgb(0 0 0 / .4)}
 
 /* left bar: a little larger, labels from 1520 px, a line under Home and after Past years */
-.rail{padding:8px;gap:4px}
-.rail button{min-height:48px;padding:0 14px;font-size:.95rem;gap:12px}
+.rail{padding:var(--space-2);gap:var(--space-1)}
+.rail button{min-height:48px;padding:0 var(--space-4);font-size:.95rem;gap:var(--space-3)}
 .rail button .ico{width:22px;height:22px}
-.rail .rail-sep{margin:6px 10px}
+.rail .rail-sep{margin:var(--space-2) var(--space-3)}
 @media (min-width:1520px){ .rail{width:232px} .rail button span{display:inline} }
 
 /* intro + sign-in: one full-height scene */
@@ -732,15 +736,15 @@ header.top{will-change:transform}
 /* the sign-in stands in the entrance */
 #gate .g-door{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:2;pointer-events:none}
 #gate .g-panel{pointer-events:auto;width:clamp(300px,calc(var(--s,1) * 340px),380px);max-width:calc(100vw - 32px);margin:0!important;text-align:center;
-  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgb(var(--shc) / .08)}
-#gate .g-panel .g-tabs{margin-bottom:16px}
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--space-5)}
+#gate .g-panel .g-tabs{margin-bottom:var(--space-4)}
 #gate #g-title{font-size:1.15rem;text-wrap:balance}
-#gate #g-text{font-size:.92rem;margin-bottom:16px}
+#gate #g-text{font-size:.92rem;margin-bottom:var(--space-4)}
 #gate.solo .g-door{display:none}
 /* skip: the whole scene jumps to its finished state */
 #gate.skip .gb .r,#gate.skip .gb .f,#gate.skip .gb .gnd,#gate.skip .gb .crest{animation:none!important;opacity:1!important;transform:none!important}
 #gate.skip .gb .dr{animation:none!important;stroke-dashoffset:0!important}
-#gate .g-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .16s var(--ease),border-color .16s var(--ease),opacity .2s var(--ease)}
+#gate .g-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;min-height:40px;padding:0 var(--space-4);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .16s var(--ease),border-color .16s var(--ease),opacity .2s var(--ease)}
 #gate .g-skip:hover{color:var(--text);border-color:color-mix(in srgb,var(--text) 24%,transparent)}
 #gate.ask .g-skip,#gate.skip .g-skip,#gate.out .g-skip{opacity:0;pointer-events:none}
 /* MedQ takes its time: the logo, the name, then "Medical practice" fade up slowly and hold before the scene moves on */
@@ -748,6 +752,66 @@ header.top{will-change:transform}
 @keyframes gbCrest{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @media (max-width:600px){ #gate .g-scene{width:auto!important;margin:0!important} }
 @media (prefers-reduced-motion:reduce){ #gate .gb .r,#gate .gb .f,#gate .gb .gnd{transform:none;opacity:1;animation:none} #gate .gb .dr{stroke-dashoffset:0;animation:none} }
+
+/* ================= Hallmark restyle (2026-12-18): one type scale, quiet meta, tokens only ================= */
+/* type: one scale at a 1.125 ratio; one family for the interface */
+body{font-family:var(--font-body);font-size:var(--text-md)}
+h1{font-size:var(--text-3xl);font-weight:600;line-height:1.2;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-xl);font-weight:600;line-height:1.3;overflow-wrap:break-word;min-width:0}
+h3{font-size:var(--text-lg);font-weight:600;line-height:1.35}
+.small,small{font-size:var(--text-sm)}
+.qtext{font-size:var(--text-lg)}
+.big{font-size:var(--text-5xl);font-weight:600}
+.stat .v{font-size:var(--text-xl)}
+/* meta rows: hairlines between facts, never dots */
+.sep{display:inline-block;width:1px;height:.9em;margin:0 var(--space-2);background:var(--line);vertical-align:-.1em}
+.tagline .badge+.badge::before{content:none}
+.tagline .badge+.badge{padding-left:var(--space-2);border-left:1px solid var(--line)}
+.chip .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on .n{color:inherit}
+/* section heads stand on their own (no label above them) */
+.track-head{margin:0 0 var(--space-3)}
+.track-head h2{margin:0}
+/* focus: an outline, drawn at once, never a border change */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:1px;box-shadow:none}
+
+/* disabled reads three ways: dimmed, the cursor, the native attribute */
+.btn:disabled,.icon-btn:disabled,.chip[aria-disabled="true"]{cursor:not-allowed}
+/* the backdrop behind dialogs */
+.modal-bg{background:var(--scrim)}
+/* the legend keys are short bars, the same shape as the progress bars they explain */
+.legend i{width:var(--space-3);height:var(--space-1);border-radius:var(--space-half)}
+@media (prefers-reduced-motion:reduce){ .sep{transition:none} }
+/* ================= Hallmark finish review, round 1 (2026-12-18) ================= */
+/* surfaces: the raised card is kept for the action cards only; navigation, panels and summaries sit flat on the ground */
+.rail,.side .card{background:var(--bg);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.blockcard,.stack>.card,.card.sk-card{box-shadow:none}
+section>.card[style*="margin-bottom"]{box-shadow:none}
+/* meta rows: space between facts, never a mark; one fact never breaks across lines */
+.sep{width:var(--space-4);height:0;margin:0;background:none}
+.mi{white-space:nowrap}
+.tagline{gap:var(--space-4)}
+.tagline .badge+.badge{padding-left:0;border-left:0}
+/* type: a clear step from section head to card head to meta; one button size */
+h2{font-size:var(--text-2xl)}
+.grid>.card h3,.blockcard h3{font-size:var(--text-md)}
+.card .muted.small,.card .small.muted{font-size:var(--text-sm)}
+.btn,.btn.sm{min-height:40px;padding:0 var(--space-3);font-size:var(--text-sm);font-weight:600}
+.btn .badge,.chip .badge{font-size:var(--text-xs);color:var(--muted)}
+.btn.pri .badge{color:inherit}
+/* answer feedback: a tinted panel with a hairline, red kept to the word and the chosen option's edge */
+.explain{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--r-in);padding:var(--space-3) var(--space-4);background:var(--card2)}
+.explain.ok{background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.explain.bad{background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+.explain.ok,.explain.bad{border-left-color:var(--line)}
+.opt.wrong{background:var(--card)}
+.opt.wrong .l{background:var(--card2);color:var(--bad)}
+/* settings: a readable column */
+.settings-card{max-width:640px}
+/* sign-in card: even padding, no shadow, matching the line drawing */
+#gate .g-panel{padding:var(--space-6);box-shadow:none;color:var(--text)}
+#gate #g-msg:empty{display:none}
+table.t{font-variant-numeric:tabular-nums}
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -756,10 +820,10 @@ header.top{will-change:transform}
 (function(){ var fresh = true, signed = false;
   try{ fresh = !sessionStorage.getItem("medq.launched"); }catch(e){}
   try{ signed = !!(JSON.parse(localStorage.getItem("mcqseq.~sync"))||{}).uid; }catch(e){}
-  if(fresh || !signed) document.documentElement.classList.add("gated"); })();
+  document.documentElement.classList.add("js"); if(fresh || !signed) document.documentElement.classList.add("gated"); })();
 /* colour style + light/dark before the first paint (no flash) */
 (function(){ var d = document.documentElement, s = {}; try{ s = JSON.parse(localStorage.getItem("mcqseq.settings")) || {}; }catch(e){}
-  d.setAttribute("data-palette", (s.paletteSet && s.palette) || "surgical"); var th = s.theme || "auto";
+  d.setAttribute("data-scheme", (s.paletteSet && s.palette) || "surgical"); var th = s.theme || "auto";
   if(th === "auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; d.setAttribute("data-theme", th); })();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -772,18 +836,18 @@ header.top{will-change:transform}
     <button class="icon-btn" id="navBack" title="Back" aria-label="Back" onclick="navBack()" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
     <button class="icon-btn" id="navFwd" title="Forward" aria-label="Forward" onclick="navFwd()" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
   </div>
-  <div class="brand" onclick="go('home')" title="MedQ — Medical Practice">
+  <div class="brand" onclick="go('home')" title="MedQ, medical practice">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
       <path d="M6 48 V18 L20.5 30 L35 18 V48 Q28 44.5 20.5 49.5 Q13 44.5 6 48Z" fill="var(--logo-m)" opacity=".14"/>
       <path d="M20.5 31 V48" stroke="var(--logo-m)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
       <path d="M6 48 V18 L20.5 30 L35 18 V48" fill="none" stroke="var(--logo-m)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M6 48 Q13 44.5 20.5 49.5 Q28 44.5 35 48" fill="none" stroke="var(--logo-m)" stroke-width="3.2" stroke-linecap="round"/>
       <path d="M48.8 16 A17 17 0 1 1 38.6 15.6" fill="none" stroke="var(--logo-q)" stroke-width="5" stroke-linecap="round"/>
-      <path d="M38.5 38.5 C35 36 31 39 33 41.5 C35 44 31 46.5 27.5 44.5" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M38.5 38.5 C35 36 31 39 33 41.5 C35 44 31 46.5 27.5 44.5" fill="none" style="stroke:var(--mark-pencil)" stroke-width="2.2" stroke-linecap="round"/>
       <g transform="translate(46.5 45.5) rotate(45)">
-        <polygon points="-6.5,0 0,-3.2 0,3.2" fill="#f6d7a7"/><polygon points="-6.5,0 -4,-1.25 -4,1.25" fill="#1f2937"/>
-        <rect x="0" y="-3.2" width="13" height="6.4" fill="#f59e0b"/><rect x="0" y="-3.2" width="13" height="2.1" fill="#fbbf24"/>
-        <rect x="13" y="-3.2" width="2.2" height="6.4" fill="#cbd5e1"/><rect x="15.2" y="-3.2" width="3.4" height="6.4" rx="1.2" fill="#f472b6"/>
+        <polygon points="-6.5,0 0,-3.2 0,3.2" style="fill:var(--mark-wood)"/><polygon points="-6.5,0 -4,-1.25 -4,1.25" style="fill:var(--mark-lead)"/>
+        <rect x="0" y="-3.2" width="13" height="6.4" style="fill:var(--mark-pencil)"/><rect x="0" y="-3.2" width="13" height="2.1" style="fill:var(--mark-pencil-hi)"/>
+        <rect x="13" y="-3.2" width="2.2" height="6.4" style="fill:var(--mark-ferrule)"/><rect x="15.2" y="-3.2" width="3.4" height="6.4" rx="1.2" style="fill:var(--mark-eraser)"/>
       </g>
     </svg>
     <div class="wordmark"><b>Med<span>Q</span></b><small>Medical practice</small></div>
@@ -815,7 +879,7 @@ header.top{will-change:transform}
   <div class="card sk-card"><div class="sk-row"><div class="sk-fig"><div class="sk sk-num"></div><div class="sk sk-bar"></div></div><div class="sk-lines"><div class="sk sk-line w50"></div><div class="sk sk-line w70"></div></div><div class="sk sk-btn"></div></div></div>
 </div></main><aside class="side" id="side" aria-label="Study panel"></aside></div>
 <div id="bar"></div>
-<footer><b>MedQ</b> · Medical Practice<br><span id="foot-ver" class="small"></span></footer>
+<footer><b>MedQ</b><br>Medical practice<br><span id="foot-ver" class="small"></span></footer>
 <div id="modal"></div>
 <div class="toast" id="toast"></div>
 
@@ -848,7 +912,7 @@ function applySettings(){
   let th = S.theme;
   if(th==="auto") th = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", th);
-  document.documentElement.setAttribute("data-palette", (S.paletteSet && S.palette) || "surgical");
+  document.documentElement.setAttribute("data-scheme", (S.paletteSet && S.palette) || "surgical");
   const mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#FAF7F2");
   const tb = document.getElementById("themeBtn"); if(tb) tb.innerHTML = th==="dark" ? ICON_SUN : ICON_MOON;
 }
@@ -867,7 +931,7 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;
 function hang(s){ s = String(s==null?"":s); return /^[\x22\x27“‘«„]/.test(s) ? '<span class="hq">'+esc(s[0])+'</span>'+esc(s.slice(1)) : esc(s); }
 function srcNote(q){ let s = String((q && q.src) || "").replace(/^★\s*/, "");
   if(/^[^:]*asked \d+×/i.test(s)){ const i = s.indexOf(" — "); s = i >= 0 ? s.slice(i + 3) : ""; }   // the exams are already in the "Asked in" box
-  return esc(s); }
+  return esc(s.replace(/ — /g, ", ")); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function fmtTime(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0"); }
@@ -906,7 +970,7 @@ async function loadBanks(){
 }
 function updateFooter(){
   const lbl = b => b.short + (b.past ? " past" : "");
-  $("#foot-ver").textContent = "App v"+APP_VERSION+" · " + BANKS.map(b=>lbl(b)+" MCQ v"+b.version).concat((typeof EB!=="undefined"?EB:[]).map(b=>lbl(b)+" SEQ/MEQ v"+b.version)).join(" · ");
+  $("#foot-ver").textContent = "App v"+APP_VERSION+", " + BANKS.map(b=>lbl(b)+" MCQ v"+b.version).concat((typeof EB!=="undefined"?EB:[]).map(b=>lbl(b)+" SEQ/MEQ v"+b.version)).join(", ");
 }
 /* ---------- past years questions ----------
    Bank file banks/past-BLOCK.js:  window.PBANKS.push({id:"MAN-PAST", of:"MAN", short:"MAN", name, version,
@@ -933,7 +997,7 @@ function pastShell(p, items){
     return Object.assign({}, q, {exam:q.exam||asked[0], asked, inWeeks:asked, week:q.exam||asked[0], cw:(q.lec && lw[q.lec]) || 0, lec:q.lec||0}); });
   const exams = JSON.parse(JSON.stringify(p.exams||[]));
   const weeks = exams.filter(e=>qs.some(q=>q.asked.includes(e.n)));
-  return {id:p.id, of:p.of, short:p.short||p.of||p.id, name:p.name||((p.short||p.of||p.id)+" — past exams"), version:p.version||"1.0", updated:p.updated,
+  return {id:p.id, of:p.of, short:p.short||p.of||p.id, name:p.name||((p.short||p.of||p.id)+", past exams"), version:p.version||"1.0", updated:p.updated,
     order:p.order, past:true, imported:p.imported, weeks, exams, lectures, questions:qs};
 }
 // is question q in week n (lecture banks) / exam n (past banks)?
@@ -946,7 +1010,7 @@ function lecsFor(b, wn, qs){
 function weekName(n){ const m = (window.QBANKS||[]).find(x=>x.id==="MAN") || {}; const w = (m.weeks||[]).find(x=>x.n==n); return w && w.title ? w.title : "Week "+n; }
 function examTitle(b, n){ const w = (b.exams||[]).find(x=>x.n==n); return w ? w.title : "Exam "+n; }
 function weekTitle(b, n){ const w = (b.weeks||[]).find(x=>x.n==n); return w ? w.title : "Week "+n; }
-// exams named in a src note ("★ Same idea asked 3×: Final 2025-26 · Mid 2022-23") → exam numbers
+// exams named in a src note ("★ Same idea asked 3×: Final 2025-26, Mid 2022-23") → exam numbers
 function srcExams(b, s){
   const out = [];
   String(s||"").replace(/(Mid|Final)\s+(\d{4})/g, (m, k, y)=>{ const e = (b.exams||[]).find(x=>x.title.indexOf(k+" "+y)===0); if(e && !out.includes(e.n)) out.push(e.n); return m; });
@@ -957,17 +1021,17 @@ function pastExamBox(b, q){
   if(!b.past) return "";
   const ex = q.asked || [q.exam], rel = srcExams(b, q.src).filter(n=>!ex.includes(n));
   return `<div class="pastx"><div class="pastx-h">${CAL_ICO} Asked in ${ex.length>1 ? ex.length+" exams" : "the exam"}</div>
-    <div class="pastx-l">${ex.map(n=>`<span class="stamp">${esc(examTitle(b, n))}</span>`).join("")}</div>${rel.length?`<div class="pastx-r">Same idea also came in: ${rel.map(n=>esc(examTitle(b, n))).join(" · ")}</div>`:""}</div>`;
+    <div class="pastx-l">${ex.map(n=>`<span class="stamp">${esc(examTitle(b, n))}</span>`).join("")}</div>${rel.length?`<div class="pastx-r">Same idea also came in: ${rel.map(n=>esc(examTitle(b, n))).join(", ")}</div>`:""}</div>`;
 }
 function srcText(b, q){
   const l = lecInfo(b, q.lec);
-  if(b.past) return `Source: ${esc(b.short)} past exam — ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(" · ")}${q.lec?` · Week ${l.week} · Lecture ${q.lec} (${esc(l.title)})`:""}${srcNote(q)?" · "+srcNote(q):""}`;
-  return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"—")}`;
+  if(b.past) return `Source: ${esc(b.short)} past exam, ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(", ")}${q.lec?`<i class=sep></i>Week ${l.week}, lecture ${q.lec} (${esc(l.title)})`:""}${srcNote(q)?"<i class=sep></i>"+srcNote(q):""}`;
+  return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"not given")}`;
 }
 function tagText(b, q){
-  if(!b.past) return esc(b.short)+" · L"+q.lec;
+  if(!b.past) return esc(b.short)+"<i class=sep></i>L"+q.lec;
   const l = lecInfo(b, q.lec);
-  return esc(b.short)+" · "+(q.lec ? "Week "+l.week+" · L"+q.lec : "Other topic")+" · "+esc(examTitle(b, q.exam))+((q.asked||[]).length>1?" +"+(q.asked.length-1):"");
+  return esc(b.short)+"<i class=sep></i>"+(q.lec ? "Week "+l.week+"<i class=sep></i>L"+q.lec : "Other topic");
 }
 function importedBanks(){ return LS.get("importedBanks", []); }
 function buildBanks(){
@@ -1047,8 +1111,8 @@ function weightedSample(qs, n){
 function scopeLabel(sc){
   if(!sc.block || sc.block==="all") return sc.past ? "All past exams" : "All blocks";
   const b = bank(sc.block); let s = b ? b.short + (b.past?" past exams":"") : sc.block;
-  if(sc.week) s += b && b.past ? " · "+weekTitle(b, sc.week) : " · Week "+sc.week;
-  if(sc.lec){ const l = lecInfo(b, sc.lec); s += " · L"+sc.lec+" "+l.title; }
+  if(sc.week) s += b && b.past ? ", "+weekTitle(b, sc.week) : ", week "+sc.week;
+  if(sc.lec){ const l = lecInfo(b, sc.lec); s += ", L"+sc.lec+" "+l.title; }
   return s;
 }
 
@@ -1141,12 +1205,12 @@ function renderHome(){
   let h = reminderBanner();
   const resume = LS.get("session", null);
   if(resume && resume.items && resume.idx < resume.items.length && !resume.done){
-    h += `<div class="banner info"><b><i class=i-play></i> Unfinished MCQ session</b><span style="flex:1">${esc(scopeLabel(resume.scope))} — ${resume.mode} — question ${resume.idx+1}/${resume.items.length}</span>
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished MCQ session</b><span style="flex:1">${esc(scopeLabel(resume.scope))}<i class=sep></i>${resume.mode}<i class=sep></i>question ${resume.idx+1}/${resume.items.length}</span>
       <button class="btn sm pri" onclick="resumeSession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('session');go('home')}">Discard</button></div>`;
   }
   const eres = LS.get("esession", null);
   if(eres && eres.items && eres.items.length){
-    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session</b><span style="flex:1">${esc(eScopeLabel(eres.scope))} — ${eres.mode}${eres.phase==='mark'?' (marking)':''} — question ${eres.idx+1}/${eres.items.length}</span>
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session</b><span style="flex:1">${esc(eScopeLabel(eres.scope))}<i class=sep></i>${eres.mode}${eres.phase==='mark'?' (marking)':''}<i class=sep></i>question ${eres.idx+1}/${eres.items.length}</span>
       <button class="btn sm pri" onclick="resumeESession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('esession');go('home')}">Discard</button></div>`;
   }
   h += `<div class="tracks"><section>${mcqColumn()}</section><section>${essayColumn()}</section></div>`;
@@ -1156,25 +1220,25 @@ function renderHome(){
 function pastSection(){
   const mb = BANKS.filter(b=>b.past), eb = EB.filter(b=>b.past);
   const ids = [...new Set(mb.map(b=>b.id).concat(eb.map(b=>b.id)))];
-  let h = `<div class="track-head" style="margin-top:28px"><span class="track-tag past">Past years</span><h2>Past years questions</h2></div>`;
+  let h = `<div class="track-head" style="margin-top:var(--space-7)"><h2>Past years questions</h2></div>`;
   if(!ids.length) return h + `<div class="card empty"><i class=i-book></i> No past-year questions yet.<br><span class="small">They will appear here by block → exam (Mid / Final, year) → week → lecture, for both MCQ and SEQ/MEQ, as soon as the past exam files are added.</span></div>`;
   const all = mb.flatMap(b=>b.qs), sm = summarize(all), mis = all.filter(isMistake).length, mrep = all.filter(q=>(q.rep||1)>1).length;
   const eall = eb.flatMap(b=>b.qs), saq = eall.filter(q=>q.type!=="MEQ"), meq = eall.filter(q=>q.type==="MEQ");
   const open = !!LS.get("pastOpen", false);
   const exams = [...new Set(mb.concat(eb).flatMap(b=>(b.exams||[]).map(w=>w.title)))];
   // main slot (collapsed by default) — the button reveals the MCQ / SAQ / MEQ sub-slots
-  h += `<div class="card" style="margin-bottom:12px"><div class="row" style="gap:14px;cursor:pointer" onclick="togglePast()">
+  h += `<div class="card" style="margin-bottom:var(--space-3)"><div class="row" style="gap:var(--space-4);cursor:pointer" onclick="togglePast()">
      ${ring(sm.pa, sm.pc, 60)}
      <div style="flex:1;min-width:200px"><b>Past years exams</b>
-       <div class="muted small">${all.length} MCQ · ${saq.length} SAQ · ${meq.length} MEQ from ${exams.length} exams, each question once</div>
+       <div class="muted small">${all.length} MCQ<i class=sep></i>${saq.length} SAQ<i class=sep></i>${meq.length} MEQ<i class=sep></i>from ${exams.length} exams, each question once</div>
        <div class="muted small">${exams.length ? esc(exams[0])+" to "+esc(exams[exams.length-1]) : ""}</div></div>
      <button class="btn" onclick="event.stopPropagation();togglePast()">${open?"Hide sections <i class=i-chev-u></i>":"Show sections <i class=i-chev-d></i>"}</button>
    </div></div>`;
   if(open){
     const blk = ids.length===1 ? ids[0] : "all";
     const sub = (title, tag, color, n, info, btns) => `<div class="card" style="margin:0">
-       <div class="row" style="gap:8px"><span class="track-tag" style="--tc:${color}">${tag}</span><h3 style="margin:0;flex:1">${title}</h3><span class="muted small">${n} questions</span></div>
-       <div class="muted small" style="margin:6px 0 8px">${info}</div><div class="row" style="gap:6px;flex-wrap:wrap">${btns}</div></div>`;
+       <div class="row" style="gap:var(--space-2)"><h3 style="margin:0;flex:1">${title} (${tag})</h3><span class="muted small">${n} questions</span></div>
+       <div class="muted small" style="margin:var(--space-2) 0 var(--space-2)">${info}</div><div class="row" style="gap:var(--space-2);flex-wrap:wrap">${btns}</div></div>`;
     const esc1 = (o) => JSON.stringify(o).replace(/"/g,"'");
     const eBtns = (type, list) => { const wk = list.filter(eIsMistake).length, rp = list.filter(q=>(q.rep||1)>1).length, pr = esc1({type:[type]});
       return `<button class="btn sm pri" onclick="openESetup({block:'all',past:true},'practice',${pr})"><i class=i-play></i> Practice</button>
@@ -1182,15 +1246,15 @@ function pastSection(){
         <button class="btn sm" onclick="openESetup({block:'all',past:true},'review',${pr})"><i class=i-rotate></i> Weak <span class="badge ${wk?'bad':'gray'}">${wk}</span></button>
         ${rp?`<button class="btn sm" onclick="openESetup({block:'all',past:true},'practice',${esc1({type:[type],only:'repeated'})})"><i class=i-star-on></i> Repeated <span class="badge gray">${rp}</span></button>`:""}
         ${blk!=="all"?`<button class="btn sm ghost" onclick="go('eblock',{id:'${blk}'})">Browse by exam <i class=i-chev-r></i></button>`:""}`; };
-    h += `<div class="grid ${togglePast.anim?'reveal':''}" style="margin-top:14px">`; togglePast.anim = false;
-    if(all.length) h += sub("Multiple choice", "MCQ", "var(--pri)", all.length, `${sm.ans} answered · ${sm.cor} correct`,
+    h += `<div class="grid ${togglePast.anim?'reveal':''}" style="margin-top:var(--space-4)">`; togglePast.anim = false;
+    if(all.length) h += sub("Multiple choice", "MCQ", "var(--pri)", all.length, `${sm.ans} answered<i class=sep></i>${sm.cor} correct`,
        `<button class="btn sm pri" onclick="openSetup({block:'all',past:true},'practice')"><i class=i-play></i> Practice</button>
         <button class="btn sm" onclick="openSetup({block:'all',past:true},'exam')"><i class=i-timer></i> Exam</button>
         <button class="btn sm" onclick="openSetup({block:'all',past:true},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
         ${mrep?`<button class="btn sm" onclick="openSetup({block:'all',past:true},'practice',{only:'repeated'})"><i class=i-star-on></i> Repeated <span class="badge gray">${mrep}</span></button>`:""}
         ${blk!=="all"?`<button class="btn sm ghost" onclick="go('block',{id:'${blk}'})">Browse by exam <i class=i-chev-r></i></button>`:""}`);
-    if(saq.length) h += sub("Short answer", "SAQ", "var(--c-saq)", saq.length, `${esummarize(saq).ans||0} attempted · avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
-    if(meq.length) h += sub("Case questions", "MEQ", "var(--c-meq)", meq.length, `${esummarize(meq).ans||0} attempted · avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
+    if(saq.length) h += sub("Short answer", "SAQ", "var(--c-saq)", saq.length, `${esummarize(saq).ans||0} attempted<i class=sep></i>avg ${esummarize(saq).avg}%`, eBtns("SEQ", saq));
+    if(meq.length) h += sub("Case questions", "MEQ", "var(--c-meq)", meq.length, `${esummarize(meq).ans||0} attempted<i class=sep></i>avg ${esummarize(meq).avg}%`, eBtns("MEQ", meq));
     h += `</div>`;
   }
   return h;
@@ -1200,10 +1264,10 @@ function togglePast(){ const open = !LS.get("pastOpen", false); LS.set("pastOpen
   if(open){ const g = document.querySelector("#app .grid.reveal"); if(g && g.getBoundingClientRect().bottom > innerHeight) g.scrollIntoView({behavior:"smooth", block:"nearest"}); } }
 function mcqColumn(){
   const all = BANKS.filter(b=>!b.past).flatMap(b=>b.qs), sm = summarize(all), mistakes = all.filter(isMistake).length;
-  let h = `<div class="track-head"><span class="track-tag">MCQ</span><h2>Multiple choice</h2></div>
-   <div class="card" style="margin-bottom:12px"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
-     <div class="muted small">${sm.n} questions · ${sm.ans} answered · ${sm.cor} correct</div>${LEGEND}</div></div>
-     <div class="row" style="margin-top:10px">
+  let h = `<div class="track-head"><h2>Multiple choice</h2></div>
+   <div class="card" style="margin-bottom:var(--space-3)"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
+     <div class="muted small">${sm.n} questions<i class=sep></i>${sm.ans} answered<i class=sep></i>${sm.cor} correct</div>${LEGEND}</div></div>
+     <div class="row" style="margin-top:var(--space-3)">
        <button class="btn pri" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Practice</button>
        <button class="btn" onclick="openSetup({block:'all'},'exam')"><i class=i-timer></i> Exam</button>
        <button class="btn" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
@@ -1213,20 +1277,20 @@ function mcqColumn(){
   for(const b of BANKS.filter(b=>!b.past)){
     const s = summarize(b.qs), mis = b.qs.filter(isMistake).length;
     h += `<div class="card blockcard" onclick="go('block',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
-      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
+      <div class="info"><div class="row" style="gap:var(--space-2)"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
-      <div class="muted small">${s.n} MCQs · ${s.pc}% correct${mis?` · <span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
+      <div class="muted small">${s.n} MCQs<i class=sep></i>${s.pc}% correct${mis?`<i class=sep></i><span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
   return h + `</div>`;
 }
 function essayColumn(){
   const all = EB.filter(b=>!b.past).flatMap(b=>b.qs), sm = esummarize(all), mistakes = all.filter(eIsMistake).length;
   const nS = all.filter(q=>q.type==="SEQ").length, nM = all.length - nS;
-  let h = `<div class="track-head"><span class="track-tag seq">SEQ · MEQ</span><h2>Written questions</h2></div>
-   <div class="card" style="margin-bottom:12px"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
-     <div class="muted small">${nS} SEQ · ${nM} MEQ · ${sm.ans} attempted · avg score ${sm.avg}%</div>
+  let h = `<div class="track-head"><h2>Written questions</h2></div>
+   <div class="card" style="margin-bottom:var(--space-3)"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
+     <div class="muted small">${nS} SEQ<i class=sep></i>${nM} MEQ<i class=sep></i>${sm.ans} attempted<i class=sep></i>avg score ${sm.avg}%</div>
      <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
-     <div class="row" style="margin-top:10px">
+     <div class="row" style="margin-top:var(--space-3)">
        <button class="btn pri" onclick="openESetup({block:'all'},'practice')"><i class=i-play></i> Practice</button>
        <button class="btn" onclick="openESetup({block:'all'},'exam')"><i class=i-timer></i> Exam</button>
        <button class="btn" onclick="openESetup({block:'all'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
@@ -1236,9 +1300,9 @@ function essayColumn(){
   for(const b of EB.filter(b=>!b.past)){
     const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
     h += `<div class="card blockcard" onclick="go('eblock',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
-      <div class="info"><div class="row" style="gap:6px"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
+      <div class="info"><div class="row" style="gap:var(--space-2)"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
-      <div class="muted small">${b.qs.length} questions · avg ${s.avg}%${mis?` · <span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
+      <div class="muted small">${b.qs.length} questions<i class=sep></i>avg ${s.avg}%${mis?`<i class=sep></i><span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
   return h + `</div>`;
 }
@@ -1248,25 +1312,25 @@ function renderBlock(){
   const b = bank(VIEW.id); if(!b) return go("home");
   const s = summarize(b.qs), mis = b.qs.filter(isMistake).length;
   const subs = [...new Set(b.qs.map(q=>q.subj))].sort();
-  let h = `<div class="row small muted" style="margin-bottom:6px"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}${b.past?" · MCQ":""}</div>
-   <div class="card" style="margin-bottom:16px"><div class="row">${ring(s.pa,s.pc,80)}
-     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px">${b.past?'<span class="track-tag past">Past · MCQ</span>':''}<h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
-     <div class="muted small">${s.n} questions · ${s.ans} answered · ${s.cor} correct${b.updated?" · updated "+esc(b.updated):""}</div>${LEGEND}</div></div>
-     <div class="row" style="margin-top:12px">
+  let h = `<div class="row small muted" style="margin-bottom:var(--space-2)"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}${b.past?"<i class=sep></i>MCQ":""}</div>
+   <div class="card" style="margin-bottom:var(--space-4)"><div class="row">${ring(s.pa,s.pc,80)}
+     <div style="flex:1;min-width:200px"><div class="row" style="gap:var(--space-2)"><h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
+     <div class="muted small">${s.n} questions<i class=sep></i>${s.ans} answered<i class=sep></i>${s.cor} correct${b.updated?"<i class=sep></i>updated "+esc(b.updated):""}</div>${LEGEND}</div></div>
+     <div class="row" style="margin-top:var(--space-3)">
        <button class="btn pri" onclick="openSetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
        <button class="btn" onclick="openSetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
        <button class="btn" onclick="openSetup({block:'${b.id}'},'review')"><i class=i-rotate></i> Mistakes <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
        <button class="btn" onclick="go('editor',{block:'${b.id}'})"><i class=i-pencil></i> Edit</button>
      </div>
-     ${subs.length?`<div style="margin-top:12px" class="chips">${subs.map(su=>{const ss=summarize(b.qs.filter(q=>q.subj===su));return `<span class="chip" onclick="openSetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} · ${ss.n} <span class="muted">(${ss.pc}%)</span></span>`}).join("")}</div>`:""}
+     ${subs.length?`<div style="margin-top:var(--space-3)" class="chips">${subs.map(su=>{const ss=summarize(b.qs.filter(q=>q.subj===su));return `<span class="chip" onclick="openSetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} <span class="n">${ss.n}</span> <span class="muted">(${ss.pc}%)</span></span>`}).join("")}</div>`:""}
    </div>`;
   const openW = LS.get("openWeeks."+b.id, [1]);
   for(const w of (b.weeks.length? b.weeks : [{n:0,title:"All lectures"}])){
     const lecs = lecsFor(b, w.n, b.qs);
     const wq = b.qs.filter(q=>!w.n || inWk(q, w.n)), ws = summarize(wq);
-    h += `<div class="card week ${openW.includes(w.n)?'open':''}" data-w="${w.n}" style="margin-bottom:14px">
+    h += `<div class="card week ${openW.includes(w.n)?'open':''}" data-w="${w.n}" style="margin-bottom:var(--space-4)">
       <div class="week-head" onclick="toggleWeek('${b.id}',${w.n},this)">${ring(ws.pa,ws.pc,56)}
-        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${lecs.length} lectures · ${ws.n} questions · ${ws.pc}% correct</div></div>
+        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${lecs.length} lectures<i class=sep></i>${ws.n} questions<i class=sep></i>${ws.pc}% correct</div></div>
         <button class="btn sm" onclick="event.stopPropagation();openSetup({block:'${b.id}',week:${w.n}},'practice')" ${ws.n?'':'disabled'}>Practice</button>
         <span class="chev"><i class=i-chev-r></i></span></div>
       <div class="lecs list"><div class="in">`;
@@ -1276,7 +1340,7 @@ function renderBlock(){
       const lq = b.qs.filter(q=>q.lec==l.n && (!b.past || inWk(q, w.n))), ls = summarize(lq), lm = lq.filter(isMistake).length;
       h += `<div class="item">${ring(ls.pa, ls.pc, 46)}
         <div class="info"><div>${l.n?`<b>L${l.n}</b> `:""}${esc(l.title)}</div>
-        <div class="muted small">${esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject?" · ":""}${lq.length? lq.length+" Qs · "+ls.pc+"% correct":"coming soon"}${lm?` · <span style="color:var(--bad)">${lm} mistakes</span>`:""}</div></div>
+        <div class="muted small">${esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject?"<i class=sep></i>":""}${lq.length? lq.length+" Qs<i class=sep></i>"+ls.pc+"% correct":"coming soon"}${lm?`<i class=sep></i><span style="color:var(--bad)">${lm} mistakes</span>`:""}</div></div>
         <button class="btn sm" ${lq.length?'':'disabled'} onclick="openSetup({block:'${b.id}',week:${b.past?w.n:l.week},lec:${l.n}},'practice')">Start</button></div>`;
     }
     h += `</div></div></div>`;
@@ -1309,7 +1373,7 @@ function renderSetup(){
    <div class="row"><h2 style="margin:0;flex:1">Start a session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <label class="f">Mode</label>
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${SETUP.mode===m?'on':''}" onclick="setMode('${m}')">${{practice:"Practice (instant feedback)",exam:"Exam (timed)",review:"Review my mistakes"}[m]}</button>`).join("")}</div>
-   <div class="row" style="align-items:flex-end;margin-top:4px">
+   <div class="row" style="align-items:flex-end;margin-top:var(--space-1)">
      <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="s-blk">Block</label><select id="s-blk" onchange="SETUP.scope={block:this.value,past:${past}};renderSetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${blocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
      ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="s-wk">${past?"Exam":"Week"}</label><select id="s-wk" onchange="SETUP.scope.week=+this.value||null;SETUP.scope.lec=null;renderSetup()"><option value="">${past?"All exams":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="s-lec">Lecture</label><select id="s-lec" onchange="SETUP.scope.lec=this.value===''?null:+this.value;renderSetup()"><option value="">All lectures</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
@@ -1317,10 +1381,10 @@ function renderSetup(){
    <label class="f" for="s-count">Number of questions <span class="muted small">(${n} available)</span></label>
    <div class="row"><input id="s-count" type="number" min="1" max="500" value="${SETUP.count}" style="max-width:120px" onchange="SETUP.count=Math.max(1,+this.value||1);renderSetup()">
      <span class="chip" onclick="SETUP.count=${n||1};renderSetup()">All (${n})</span></div>
-   ${SETUP.mode==="exam"?`<p class="muted small">Timer: ${S.timerOn? S.secPerQ+" s per question" : "off (stopwatch only)"} — change in Settings.</p>`:""}
+   ${SETUP.mode==="exam"?`<p class="muted small">Timer: ${S.timerOn? S.secPerQ+" s per question" : "off (stopwatch only)"}. Change it in Settings.</p>`:""}
    ${moreToggle(SETUP, "renderSetup", nFilters(SETUP))}
    ${SETUP.more?`<div class="${SETUP._anim?'reveal':''}">
-   <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">—</span>'}</div>
+   <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">None</span>'}</div>
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(SETUP, "renderSetup")}
    <label class="f">Questions to include</label>
@@ -1374,7 +1438,7 @@ function renderQuiz(){
      <div class="progress"><div style="width:${pct(done,SES.items.length)}%"></div></div>
      <span class="timer" id="timer">0:00</span></div>
    <div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">Past</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:var(--space-2)">${b.past?'<span class="badge">Past</span>':''}<span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span>${q.custom?'<span class="badge gray">my question</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
@@ -1393,12 +1457,12 @@ function renderQuiz(){
   h += `</div>`;
   if(answered && !exam){
     const ok = it.pick===q.a, k = it.order.indexOf(q.a), pk = it.order.indexOf(it.pick);
-    h += `<div class="explain ${ok?'ok':'bad'}"><p><b style="color:var(${ok?'--ok':'--bad'})">${ok?"<i class=i-check></i> Correct":"<i class=i-x></i> Incorrect"}</b> — answer: <b>${LETTERS[k]}) ${esc(q.o[q.a])}</b></p>
+    h += `<div class="explain ${ok?'ok':'bad'}"><p><b style="color:var(${ok?'--ok':'--bad'})">${ok?"<i class=i-check></i> Correct":"<i class=i-x></i> Incorrect"}</b>. Answer: <b>${LETTERS[k]}) ${esc(q.o[q.a])}</b></p>
       <p>${esc(q.x)}</p>${!ok && q.w && q.w[it.pick] ? `<p><b>Why not ${LETTERS[pk]})?</b> ${esc(q.w[it.pick])}</p>`:""}</div>`;
   }
   h += `<div class="src">${srcText(b,q)}</div></div>`;
   if(exam){
-    h += `<div class="card" style="margin-top:16px"><div class="small muted">Jump to question (blue = answered, underline = marked) · ${done}/${SES.items.length} answered</div><div class="qnav">${SES.items.map((x,i)=>`<button class="${x.pick!==null?'ans':''} ${i===SES.idx?'cur':''} ${x.mark?'mk':''}" onclick="SES.idx=${i};saveSes();renderQuiz()">${i+1}</button>`).join("")}</div></div>`;
+    h += `<div class="card" style="margin-top:var(--space-4)"><div class="small muted">Jump to question (blue = answered, underline = marked)<i class=sep></i>${done}/${SES.items.length} answered</div><div class="qnav">${SES.items.map((x,i)=>`<button class="${x.pick!==null?'ans':''} ${i===SES.idx?'cur':''} ${x.mark?'mk':''}" onclick="SES.idx=${i};saveSes();renderQuiz()">${i+1}</button>`).join("")}</div></div>`;
   }
   $("#app").innerHTML = h;
   // main action always in the same place: bottom-right of the fixed bar
@@ -1416,7 +1480,7 @@ function startTimer(){
   const tick = () => {
     const el = $("#timer"); if(!el || !SES) return;
     const e = (Date.now()-SES.start)/1000;
-    if(SES.limit){ const left = SES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up"); finish(true); } }
+    if(SES.limit){ const left = SES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left, hurry":""); el.classList.toggle("low", left<60); if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up"); finish(true); } }
     else el.textContent = fmtTime(e);
   };
   tick(); TIMER = setInterval(tick, 1000);
@@ -1461,18 +1525,18 @@ function renderResults(){
   const items = r.items.filter(x=>QMAP[x.id]);
   const sc = pct(r.correct, r.total);
   const group = (keyFn, labelFn) => { const m={}; for(const x of items){ const q=QMAP[x.id]; const k=keyFn(q); (m[k]=m[k]||{k,label:labelFn(q),n:0,c:0}); m[k].n++; if(x.ok) m[k].c++; } return Object.values(m).sort((a,b)=>a.c/a.n-b.c/b.n || b.n-a.n); };
-  const byLec = group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+" — "+lecInfo(bank(q.block), q.lec).title);
+  const byLec = group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+": "+lecInfo(bank(q.block), q.lec).title);
   const bySub = group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj);
   const tbl = rows => `<table class="t">${rows.map(g=>{const p=pct(g.c,g.n);return `<tr><td>${esc(g.label)}</td><td style="width:70px">${g.c}/${g.n}</td><td style="width:34%"><div class="bar"><div style="width:${p}%;background:var(${p>=75?'--ok':p>=50?'--warn':'--bad'})"></div></div></td><td style="width:50px;text-align:right">${p}%</td></tr>`}).join("")}</table>`;
   const wrong = items.filter(x=>!x.ok);
-  let h = `<div class="card"><div class="row" style="gap:20px">
-     <div><div class="muted small">${r.mode==="exam"?"Exam":"Practice"} · ${esc(scopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
+  let h = `<div class="card"><div class="row" style="gap:var(--space-5)">
+     <div><div class="muted small">${r.mode==="exam"?"Exam":"Practice"}<i class=sep></i>${esc(scopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
      <div class="stats" style="flex:1">
        <div class="stat"><div class="muted small">Score</div><div class="v">${r.correct} / ${r.total}</div></div>
        <div class="stat"><div class="muted small">Time taken</div><div class="v">${fmtTime(r.time)}</div></div>
-       <div class="stat"><div class="muted small">Per question</div><div class="v">${r.total?fmtTime(r.time/r.total):"—"}</div></div>
+       <div class="stat"><div class="muted small">Per question</div><div class="v">${r.total?fmtTime(r.time/r.total):"none"}</div></div>
        <div class="stat"><div class="muted small">Wrong</div><div class="v" style="color:var(--bad)">${wrong.length}</div></div></div></div>
-     <div class="row" style="margin-top:14px"><button class="btn pri" onclick="go('home')">Home</button>
+     <div class="row" style="margin-top:var(--space-4)"><button class="btn pri" onclick="go('home')">Home</button>
        ${wrong.length?`<button class="btn" onclick="retryIds(${esc(JSON.stringify(wrong.map(x=>x.id)))})"><i class=i-rotate></i> Retry the ${wrong.length} wrong</button>`:""}
        <button class="btn" onclick="go('review',{src:'last'})">Review all answers</button></div></div>
    <h2>Weakest lectures</h2><div class="card">${tbl(byLec.slice(0,8))}</div>
@@ -1488,17 +1552,17 @@ function renderReviewList(){
   const r = LS.get("lastResult", null); if(!r) return go("home");
   let h = `<div class="row"><button class="btn sm" onclick="go('results')"><i class=i-arrow-l></i> Back to results</button></div><h2>All answers</h2>`;
   r.items.forEach((x,i)=>{ const q=QMAP[x.id]; if(!q) return; const b=bank(q.block);
-    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${i+1}. ${tagText(b,q)} · ${b.past?srcNote(q):"slide "+esc(q.slide||"—")} · ${x.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">wrong</span>'}</div>
-     <div style="font-weight:600;margin:4px 0 8px">${esc(q.q)}</div>
-     ${q.o.map((o,oi)=>`<div class="small" style="padding:3px 0;${oi===q.a?'color:var(--ok);font-weight:600':oi===x.pick?'color:var(--bad);text-decoration:line-through':''}">${LETTERS[oi]}) ${esc(o)}</div>`).join("")}
-     <div class="explain small" style="margin-top:8px">${esc(q.x)}${!x.ok && x.pick!=null && q.w && q.w[x.pick] ? "<br><b>Your choice:</b> "+esc(q.w[x.pick]):""}</div></div>`; });
+    h += `<div class="card" style="margin-bottom:var(--space-3)"><div class="small muted">${i+1}. ${tagText(b,q)}<i class=sep></i>${b.past?srcNote(q):"slide "+esc(q.slide||"not given")}<i class=sep></i>${x.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">wrong</span>'}</div>
+     <div style="font-weight:600;margin:var(--space-1) 0 var(--space-2)">${esc(q.q)}</div>
+     ${q.o.map((o,oi)=>`<div class="small" style="padding:var(--space-1) 0;${oi===q.a?'color:var(--ok);font-weight:600':oi===x.pick?'color:var(--bad);text-decoration:line-through':''}">${LETTERS[oi]}) ${esc(o)}</div>`).join("")}
+     <div class="explain small" style="margin-top:var(--space-2)">${esc(q.x)}${!x.ok && x.pick!=null && q.w && q.w[x.pick] ? "<br><b>Your choice:</b> "+esc(q.w[x.pick]):""}</div></div>`; });
   $("#app").innerHTML = h;
 }
 
 /* ============================== SETTINGS ============================== */
 function renderSettings(){
   const seg = (key, opts) => `<div class="seg">${opts.map(([v,l])=>`<button class="${S[key]===v?'on':''}" onclick="S['${key}']=${JSON.stringify(v).replace(/"/g,"'")};saveSettings();renderSettings()">${l}</button>`).join("")}</div>`;
-  $("#app").innerHTML = `<h1>Settings</h1><div class="card">
+  $("#app").innerHTML = `<h1>Settings</h1><div class="card settings-card">
    <label class="f">Default mode</label>${seg("mode",[["practice","Practice"],["exam","Exam"]])}
    <label class="f">Questions per session</label><input type="number" min="1" max="500" value="${S.count}" style="max-width:140px" onchange="S.count=Math.max(1,+this.value||20);saveSettings()">
    <label class="f">Exam timer</label>${seg("timerOn",[[true,"On"],[false,"Off"]])}
@@ -1507,30 +1571,30 @@ function renderSettings(){
    <label class="f">SEQ/MEQ: questions per session</label><input type="number" min="1" max="200" value="${S.ecount}" style="max-width:140px" onchange="S.ecount=Math.max(1,+this.value||5);saveSettings()">
    <label class="f">SEQ/MEQ exam: minutes per mark</label><input type="number" min="0.5" max="10" step="0.5" value="${S.eMinPerMark}" style="max-width:140px" onchange="S.eMinPerMark=Math.max(0.5,+this.value||1);saveSettings()">
    <label class="f">Shuffle questions</label>${seg("shuffleQ",[[true,"On"],[false,"Off (lecture order)"]])}
-   <label class="f">Shuffle options (a–e)</label>${seg("shuffleO",[[false,"Off"],[true,"On"]])}
+   <label class="f">Shuffle options (a to e)</label>${seg("shuffleO",[[true,"On"],[false,"Off"]])}
    <label class="f">Smart practice (show my mistakes &amp; new questions more often)</label>${seg("weighted",[[true,"On"],[false,"Off"]])}
    <label class="f">Font size: ${S.font}px</label><input type="range" min="14" max="24" value="${S.font}" style="width:100%;max-width:320px" oninput="S.font=+this.value;saveSettings();this.previousElementSibling.textContent='Font size: '+this.value+'px'">
    <label class="f">Theme</label>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}
    <label class="f">Colour style</label><div class="seg">${[["surgical","Soft surgical"],["clinical","Clinical white"],["warm","Warm"],["classic","Classic blue"]].map(([v,l])=>`<button class="${(S.paletteSet?S.palette:"surgical")===v?'on':''}" onclick="S.palette='${v}';S.paletteSet=true;saveSettings();renderSettings()">${l}</button>`).join("")}</div>
    <div class="muted small">Soft surgical is the default and has no glare. The others are the earlier looks. All work in light and dark.</div>
-   <div class="row" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Danger zone</span><button class="btn danger" onclick="if(confirm('Reset settings to default?')){S=Object.assign({},DEFAULT_SETTINGS);saveSettings();renderSettings()}">Reset settings</button></div>
+   <div class="row" style="margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--line)"><span class="muted small" style="flex:1">Danger zone</span><button class="btn danger" onclick="if(confirm('Reset settings to default?')){S=Object.assign({},DEFAULT_SETTINGS);saveSettings();renderSettings()}">Reset settings</button></div>
   </div>`;
 }
 
 /* ============================== DATA: backup / import / export ============================== */
 function renderData(){
   const blocks = BANKS.map(b=>{ const p=prog(b.id); const n=Object.keys(p.q).length; return `<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${n} tracked</td>
-    <td style="text-align:right;white-space:nowrap"><span class="row" style="flex-wrap:nowrap;justify-content:flex-end;gap:8px"><button class="btn sm" onclick="exportBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep"></span><button class="btn sm danger" onclick="resetBlock('${b.id}')">Reset progress</button></span>${b.imported?` <button class="btn sm danger" onclick="removeImported('${b.id}')">Remove</button>`:""}</td></tr>`; }).join("");
+    <td style="text-align:right;white-space:nowrap"><span class="row" style="flex-wrap:nowrap;justify-content:flex-end;gap:var(--space-2)"><button class="btn sm" onclick="exportBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep"></span><button class="btn sm danger" onclick="resetBlock('${b.id}')">Reset progress</button></span>${b.imported?` <button class="btn sm danger" onclick="removeImported('${b.id}')">Remove</button>`:""}</td></tr>`; }).join("");
   const last = LS.get("lastExport", 0);
   $("#app").innerHTML = `<h1>Backup, import &amp; export</h1>
-   <div class="card"><h3>My progress</h3><p class="muted small">Answers, scores, mistakes, stars, flags, my question edits and settings — for all blocks. Use it as a backup or to move to another device.<br>Last export: ${last? new Date(last).toLocaleString() : "never"}</p>
+   <div class="card"><h3>My progress</h3><p class="muted small">Answers, scores, mistakes, stars, flags, my question edits and settings, for all blocks. Use it as a backup or to move to another device.<br>Last export: ${last? new Date(last).toLocaleString() : "never"}</p>
     <div class="row"><button class="btn pri" onclick="exportProgress()"><i class=i-download></i> Export progress</button><button class="btn" onclick="importProgress()"><i class=i-upload></i> Import progress</button></div></div>
    <h2>Question banks</h2>
    <div class="card"><p class="muted small">Export a bank (including your edits) to share with your batch, or import a bank file (<b>.js</b> or <b>.json</b>) to add a new block or update one. Imported banks are kept inside the app; to make a bank permanent, put its file in the <b>banks</b> folder and list it in <b>banks/index.js</b>.</p>
-    <div class="row" style="margin-bottom:10px"><button class="btn pri" onclick="importBank()"><i class=i-upload></i> Import question bank</button></div>
-    ${LS.get("importedPBanks",[]).length?`<h3 style="margin-top:6px">Imported past-years banks</h3><table class="t">${LS.get("importedPBanks",[]).map(p=>`<tr><td><b>${esc(p.short||p.id)}</b> past <span class="badge">v${esc(p.version||"1.0")}</span></td><td>${(p.questions||[]).length} MCQ · ${(p.essays||[]).length} SEQ/MEQ</td><td style="text-align:right"><button class="btn sm danger" onclick="LS.set('importedPBanks',LS.get('importedPBanks',[]).filter(x=>x.id!=='${p.id}'));buildBanks();buildEBanks();renderData()">Remove</button></td></tr>`).join("")}</table>`:""}
-    <h3 style="margin-top:6px">MCQ banks</h3><table class="t">${blocks || "<tr><td class='muted'>No banks</td></tr>"}</table>
-    <h3 style="margin-top:16px">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
+    <div class="row" style="margin-bottom:var(--space-3)"><button class="btn pri" onclick="importBank()"><i class=i-upload></i> Import question bank</button></div>
+    ${LS.get("importedPBanks",[]).length?`<h3 style="margin-top:var(--space-2)">Imported past-years banks</h3><table class="t">${LS.get("importedPBanks",[]).map(p=>`<tr><td><b>${esc(p.short||p.id)}</b> past <span class="badge">v${esc(p.version||"1.0")}</span></td><td>${(p.questions||[]).length} MCQ<i class=sep></i>${(p.essays||[]).length} SEQ/MEQ</td><td style="text-align:right"><button class="btn sm danger" onclick="LS.set('importedPBanks',LS.get('importedPBanks',[]).filter(x=>x.id!=='${p.id}'));buildBanks();buildEBanks();renderData()">Remove</button></td></tr>`).join("")}</table>`:""}
+    <h3 style="margin-top:var(--space-2)">MCQ banks</h3><table class="t">${blocks || "<tr><td class='muted'>No banks</td></tr>"}</table>
+    <h3 style="margin-top:var(--space-4)">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
       <td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span><button class="btn sm danger" onclick="if(confirm('Reset ALL SEQ/MEQ progress for ${b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
 }
 function exportProgress(){
@@ -1608,7 +1672,7 @@ function exportBank(id){
   let ver = b.version;
   if(changed){ const v = prompt("Your edits will be included. New version number for this bank:", bumpVersion(b.version)); if(v===null) return; ver = v.trim()||ver; }
   const out = {id:b.id, name:b.name, short:b.short, order:b.order, version:ver, updated:today(), weeks:b.weeks, lectures:b.lectures, questions:b.qs.map(cleanQ)};
-  const txt = "// Question bank: "+b.name+" — v"+ver+" ("+today()+")\n// Exported from MedQ — Medical Practice\nwindow.QBANKS = window.QBANKS || [];\nwindow.QBANKS.push(" + JSON.stringify(out, null, 1) + ");\n";
+  const txt = "// Question bank: "+b.name+", v"+ver+" ("+today()+")\n// Exported from MedQ, medical practice\nwindow.QBANKS = window.QBANKS || [];\nwindow.QBANKS.push(" + JSON.stringify(out, null, 1) + ");\n";
   download("questions-"+b.id+".js", txt); toast("Bank exported");
 }
 function bumpVersion(v){ const m = String(v).match(/^(\d+)\.(\d+)/); return m ? m[1]+"."+(+m[2]+1) : v+".1"; }
@@ -1629,28 +1693,28 @@ function renderEditor(){
   qs.sort((a,b)=>a.lec-b.lec || (a.id>b.id?1:-1));
   const ed = LS.get("edits."+b.id, {add:[],mod:{},del:[]});
   let h = `<h1>Question editor</h1>
-   <div class="card" style="margin-bottom:16px"><div class="row" style="align-items:flex-end">
+   <div class="card" style="margin-bottom:var(--space-4)"><div class="row" style="align-items:flex-end">
      <div class="field" style="flex:1;min-width:120px;max-width:160px"><label class="f sub" for="ed-blk">Bank</label><select id="ed-blk" onchange="ED.block=this.value;ED.lec='';renderEditor()">${BANKS.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.short)}${x.past?" (past)":""}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:200px;max-width:300px"><label class="f sub" for="ed-lec">Lecture</label><select id="ed-lec" onchange="ED.lec=this.value;renderEditor()"><option value="">All lectures</option>${b.lectures.map(l=>`<option value="${l.n}" ${ED.lec==l.n?'selected':''}>L${l.n} ${esc(l.title)}</option>`).join("")}</select></div>
      <div class="field" style="flex:1;min-width:130px;max-width:160px"><label class="f sub" for="ed-only">Show</label><select id="ed-only" onchange="ED.only=this.value;renderEditor()">${[["all","All"],["starred","Starred"],["flagged","Flagged"],["edited","Edited / mine"]].map(([v,l])=>`<option value="${v}" ${ED.only===v?'selected':''}>${l}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:160px;max-width:240px"><label class="f sub" for="ed-search">Search</label><input id="ed-search" type="text" placeholder="Words in the question…" value="${esc(ED.search)}" onchange="ED.search=this.value;renderEditor()"></div>
-   </div><div class="row" style="margin-top:14px">
+   </div><div class="row" style="margin-top:var(--space-4)">
      <button class="btn pri" onclick="editQuestion(null)">+ Add question</button>
      <button class="btn" onclick="exportBank('${b.id}')"><i class=i-download></i> Export updated bank</button>
-     ${(ed.add.length||Object.keys(ed.mod).length||ed.del.length)?`<span class="sp"></span><span class="muted small">${ed.add.length} added · ${Object.keys(ed.mod).length} edited · ${ed.del.length} deleted</span><span class="vsep"></span>
+     ${(ed.add.length||Object.keys(ed.mod).length||ed.del.length)?`<span class="sp"></span><span class="muted small">${ed.add.length} added<i class=sep></i>${Object.keys(ed.mod).length} edited<i class=sep></i>${ed.del.length} deleted</span><span class="vsep"></span>
        <button class="btn sm danger" onclick="if(confirm('Discard ALL your edits to ${b.id}? This cannot be undone.')){LS.del('edits.${b.id}');buildBanks();renderEditor()}"><i class=i-trash></i> Discard my edits</button>`:""}
    </div></div>
-   <div class="muted small" style="margin-bottom:6px">${qs.length} questions</div><div class="card">`;
+   <div class="muted small" style="margin-bottom:var(--space-2)">${qs.length} questions</div><div class="card">`;
   if(!qs.length) h += `<div class="empty">No questions here.</div>`;
   for(const q of qs.slice(0,300)){
     const st = qstat(q)||{};
-    h += `<div class="edrow"><div class="info"><div class="small muted">L${q.lec} · ${esc(q.subj)} · ${esc(q.diff)} · slide ${esc(q.slide||"—")} · ${esc(q.id)} ${q.custom?'<span class="badge gray">mine</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}</div>
+    h += `<div class="edrow"><div class="info"><div class="small muted">L${q.lec}<i class=sep></i>${esc(q.subj)}<i class=sep></i>${esc(q.diff)}<i class=sep></i>slide ${esc(q.slide||"not given")}<i class=sep></i>${esc(q.id)} ${q.custom?'<span class="badge gray">mine</span>':''}${q.edited?'<span class="badge gray">edited</span>':''}</div>
       <div>${esc(q.q)}</div><div class="small" style="color:var(--ok)"><i class=i-check></i> ${LETTERS[q.a]}) ${esc(q.o[q.a])}</div></div>
-      <div class="row" style="gap:2px;flex-wrap:nowrap"><button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
+      <div class="row" style="gap:var(--space-half);flex-wrap:nowrap"><button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="toggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
       <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="toggleStat('${q.id}','flag')">${st.flag?"<i class=i-flag-on></i>":"<i class=i-flag></i>"}</button>
       <button class="icon-btn" title="Edit this question" onclick="editQuestion('${q.id}')"><i class=i-pencil></i></button></div></div>`;
   }
-  if(qs.length>300) h += `<div class="muted small" style="padding:10px">Showing first 300 — filter by lecture or search to see more.</div>`;
+  if(qs.length>300) h += `<div class="muted small" style="padding:var(--space-3)">Showing the first 300. Filter by lecture or search to see more.</div>`;
   h += `</div>`;
   $("#app").innerHTML = h;
 }
@@ -1670,9 +1734,9 @@ function editQuestion(id){
      <div style="flex:1;min-width:80px"><label class="f">Slide</label><input type="text" id="e-slide" value="${esc(d.slide)}"></div></div>
    <label class="f">Question</label><textarea id="e-q">${esc(d.q)}</textarea>
    <label class="f">Options <span class="muted small">(tick the correct one)</span></label>
-   ${[0,1,2,3,4].map(i=>`<div style="border-top:1px solid var(--line);padding:2px 0 10px;margin-top:6px">
+   ${[0,1,2,3,4].map(i=>`<div style="border-top:1px solid var(--line);padding:var(--space-half) 0 var(--space-3);margin-top:var(--space-2)">
      <div class="row" style="justify-content:space-between"><label class="f sub" for="e-o${i}">Option ${LETTERS[i]})</label>
-       <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:36px"><input type="radio" name="e-a" value="${i}" ${d.a===i?'checked':''} style="width:18px;height:18px"> Correct answer</label></div>
+       <label class="small" style="display:inline-flex;align-items:center;gap:var(--space-2);cursor:pointer;min-height:36px"><input type="radio" name="e-a" value="${i}" ${d.a===i?'checked':''} style="width:18px;height:18px"> Correct answer</label></div>
      <input type="text" id="e-o${i}" value="${esc(d.o[i]||"")}">
      <label class="f sub" for="e-w${i}">Why ${LETTERS[i]}) is wrong <span style="font-weight:400">(optional)</span></label>
      <input type="text" id="e-w${i}" class="small" value="${esc(d.w[i]||"")}"></div>`).join("")}
@@ -1782,8 +1846,8 @@ function epool(scope, f){
 function eScopeLabel(sc){
   if(!sc.block || sc.block==="all") return sc.past ? "All past exams" : "All blocks";
   const b = ebank(sc.block); let s = b ? b.short + (b.past?" past exams":"") : sc.block;
-  if(sc.week) s += b && b.past ? " · "+weekTitle(b, sc.week) : " · Week "+sc.week;
-  if(sc.lec){ const l = lecInfo(b, sc.lec); s += " · L"+sc.lec+" "+l.title; }
+  if(sc.week) s += b && b.past ? ", "+weekTitle(b, sc.week) : ", week "+sc.week;
+  if(sc.lec){ const l = lecInfo(b, sc.lec); s += ", L"+sc.lec+" "+l.title; }
   return s;
 }
 
@@ -1793,29 +1857,29 @@ function renderEBlock(){
   const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
   const subs = [...new Set(b.qs.map(q=>q.subj))].sort();
   const nS = b.qs.filter(q=>q.type==="SEQ").length, nM = b.qs.length-nS;
-  let h = `<div class="row small muted" style="margin-bottom:6px"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)} · SEQ/MEQ</div>
-   <div class="card" style="margin-bottom:16px"><div class="row">${ring(s.pa,s.pc,80)}
-     <div style="flex:1;min-width:200px"><div class="row" style="gap:6px"><span class="track-tag ${b.past?'past':'seq'}">${b.past?'Past · ':''}SEQ · MEQ</span><h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
-     <div class="muted small">${nS} SEQ · ${nM} MEQ · ${s.ans} attempted · average score ${s.avg}%</div>
+  let h = `<div class="row small muted" style="margin-bottom:var(--space-2)"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}<i class=sep></i>SEQ/MEQ</div>
+   <div class="card" style="margin-bottom:var(--space-4)"><div class="row">${ring(s.pa,s.pc,80)}
+     <div style="flex:1;min-width:200px"><div class="row" style="gap:var(--space-2)"><h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
+     <div class="muted small">${nS} SEQ<i class=sep></i>${nM} MEQ<i class=sep></i>${s.ans} attempted<i class=sep></i>average score ${s.avg}%</div>
      <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
-     <div class="row" style="margin-top:12px">
+     <div class="row" style="margin-top:var(--space-3)">
        <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
        <button class="btn" onclick="openESetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
        <button class="btn" onclick="openESetup({block:'${b.id}'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
        <button class="btn" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export bank</button>
      </div>
-     <div style="margin-top:12px" class="chips">
-       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['SEQ']})">SEQ only · ${nS}</span>
-       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['MEQ']})">MEQ only · ${nM}</span>
-       ${subs.map(su=>`<span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} · ${b.qs.filter(q=>q.subj===su).length}</span>`).join("")}</div>
+     <div style="margin-top:var(--space-3)" class="chips">
+       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['SEQ']})">SEQ only <span class="n">${nS}</span></span>
+       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['MEQ']})">MEQ only <span class="n">${nM}</span></span>
+       ${subs.map(su=>`<span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} <span class="n">${b.qs.filter(q=>q.subj===su).length}</span></span>`).join("")}</div>
    </div>`;
   const openW = LS.get("eopenWeeks."+b.id, [1]);
   for(const w of (b.weeks.length ? b.weeks : [{n:0,title:"All lectures"}])){
     const lecs = lecsFor(b, w.n, b.qs);
     const wq = b.qs.filter(q=>!w.n || inWk(q, w.n)), ws = esummarize(wq);
-    h += `<div class="card week ${openW.includes(w.n)?'open':''}" style="margin-bottom:14px">
+    h += `<div class="card week ${openW.includes(w.n)?'open':''}" style="margin-bottom:var(--space-4)">
       <div class="week-head" onclick="toggleEWeek('${b.id}',${w.n},this)">${ring(ws.pa,ws.pc,56)}
-        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${wq.length} questions · avg ${ws.avg}%</div></div>
+        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${wq.length} questions<i class=sep></i>avg ${ws.avg}%</div></div>
         <button class="btn sm" onclick="event.stopPropagation();openESetup({block:'${b.id}',week:${w.n}},'practice')" ${wq.length?'':'disabled'}>Practice</button>
         <span class="chev"><i class=i-chev-r></i></span></div><div class="lecs list"><div class="in">`;
     let lastW = -1;
@@ -1825,7 +1889,7 @@ function renderEBlock(){
       const ns = lq.filter(q=>q.type==="SEQ").length, nm = lq.length-ns;
       h += `<div class="item">${ring(ls.pa, ls.pc, 46)}
         <div class="info"><div>${l.n?`<b>L${l.n}</b> `:""}${esc(l.title)}</div>
-        <div class="muted small">${esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject?" · ":""}${lq.length ? ns+" SEQ"+(nm?" · "+nm+" MEQ":"")+" · avg "+ls.avg+"%" : "coming soon"}${lm?` · <span style="color:var(--bad)">${lm} weak</span>`:""}</div></div>
+        <div class="muted small">${esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject?"<i class=sep></i>":""}${lq.length ? ns+" SEQ"+(nm?"<i class=sep></i>"+nm+" MEQ":"")+"<i class=sep></i>avg "+ls.avg+"%" : "coming soon"}${lm?`<i class=sep></i><span style="color:var(--bad)">${lm} weak</span>`:""}</div></div>
         <button class="btn sm" ${lq.length?'':'disabled'} onclick="openESetup({block:'${b.id}',week:${b.past?w.n:l.week},lec:${l.n}},'practice')">Start</button></div>`;
     }
     h += `</div></div></div>`;
@@ -1855,7 +1919,7 @@ function renderESetup(){
    <div class="row"><h2 style="margin:0;flex:1">Start SEQ / MEQ session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <label class="f">Mode</label>
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${ESETUP.mode===m?'on':''}" onclick="eSetMode('${m}')">${{practice:"Practice (model answer after each)",exam:"Exam (timed, mark at the end)",review:"Weak answers"}[m]}</button>`).join("")}</div>
-   <div class="row" style="align-items:flex-end;margin-top:4px">
+   <div class="row" style="align-items:flex-end;margin-top:var(--space-1)">
      <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="es-blk">Block</label><select id="es-blk" onchange="ESETUP.scope={block:this.value,past:${past}};renderESetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${eblocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
      ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="es-wk">${past?"Exam":"Week"}</label><select id="es-wk" onchange="ESETUP.scope.week=+this.value||null;ESETUP.scope.lec=null;renderESetup()"><option value="">${past?"All exams":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
      <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="es-lec">Lecture</label><select id="es-lec" onchange="ESETUP.scope.lec=this.value===''?null:+this.value;renderESetup()"><option value="">All lectures</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
@@ -1864,10 +1928,10 @@ function renderESetup(){
    <label class="f" for="e-count">Number of questions <span class="muted small">(${n} available)</span></label>
    <div class="row"><input id="e-count" type="number" min="1" max="200" value="${ESETUP.count}" style="max-width:120px" onchange="ESETUP.count=Math.max(1,+this.value||1);renderESetup()">
      <span class="chip" onclick="ESETUP.count=${n||1};renderESetup()">All (${n})</span></div>
-   ${ESETUP.mode==="exam"?`<p class="muted small">Timer: ${S.timerOn ? S.eMinPerMark+" min per mark (≈ "+fmtTime(marks*S.eMinPerMark*60)+" for about "+marks+" marks)" : "off (stopwatch only)"} — change in Settings. You write all answers first, then mark yourself against the model answers.</p>`:""}
+   ${ESETUP.mode==="exam"?`<p class="muted small">Timer: ${S.timerOn ? S.eMinPerMark+" min per mark (≈ "+fmtTime(marks*S.eMinPerMark*60)+" for about "+marks+" marks)" : "off (stopwatch only)"}. Change it in Settings. You write all answers first, then mark yourself against the model answers.</p>`:""}
    ${moreToggle(ESETUP, "renderESetup", nFilters(Object.assign({}, ESETUP, {type:[]})))}
    ${ESETUP.more?`<div class="${ESETUP._anim?'reveal':''}">
-   <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">—</span>'}</div>
+   <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">None</span>'}</div>
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
    ${styleChips(ESETUP, "renderESetup")}
    <label class="f">Questions to include</label>
@@ -1924,9 +1988,9 @@ function renderEQuiz(){
      <span class="muted small">${marking?"Marking ":""}${ESES.idx+1} / ${ESES.items.length}</span>
      <div class="progress"><div style="width:${pct(done,ESES.items.length)}%;${marking?'background:var(--ok)':''}"></div></div>
      <span class="timer" id="etimer">${marking?"marking":"0:00"}</span></div>`;
-  if(marking) h += `<div class="banner info" style="margin-bottom:12px"><i class=i-check></i> Tick each key point your answer covered. Be honest — this is your score.</div>`;
+  if(marking) h += `<div class="banner info" style="margin-bottom:var(--space-3)"><i class=i-check></i> Tick each key point your answer covered. Be honest, this is your score.</div>`;
   h += `<div class="card">
-     <div class="tagline" style="margin-bottom:6px">${b.past?'<span class="track-tag past">Past</span>':''}<span class="track-tag seq">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
+     <div class="tagline" style="margin-bottom:var(--space-2)">${b.past?'<span class="badge">Past</span>':''}<span class="badge">${q.type}</span><span class="badge">${tagText(b,q)}</span>${isCase(q)?CASE_BADGE:''}<span class="badge gray">${esc(SUBJECT_NAMES[q.subj]||q.subj)}</span>
        <span class="badge ${q.diff==='hard'?'bad':q.diff==='medium'?'warn':'ok'}">${esc(q.diff)}</span><span class="badge gray">${q.marks} marks</span>
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
@@ -1937,32 +2001,32 @@ function renderEQuiz(){
     const p = q.parts[i];
     const revealed = marking || (practice && i < it.rev);
     const locked = revealed || (writing && i < it.open-1);
-    h += `<div class="part">${q.type==="MEQ"?`<div class="small muted">Part ${i+1} of ${q.parts.length} · ${p.marks} marks</div>`:""}
+    h += `<div class="part">${q.type==="MEQ"?`<div class="small muted">Part ${i+1} of ${q.parts.length}<i class=sep></i>${p.marks} marks</div>`:""}
       <div class="part-q">${hang(p.q)}</div>`;
-    if(marking) h += it.ans[i].trim() ? `<div class="small muted">Your answer:</div><div class="myans">${esc(it.ans[i])}</div>` : `<div class="small muted" style="margin:6px 0">(no answer written)</div>`;
+    if(marking) h += it.ans[i].trim() ? `<div class="small muted">Your answer:</div><div class="myans">${esc(it.ans[i])}</div>` : `<div class="small muted" style="margin:var(--space-2) 0">(no answer written)</div>`;
     else h += `<textarea class="essay-ta" placeholder="${locked?'':'Write your answer here (points are fine)…'}" ${locked?'disabled':''} oninput="eInput(${i},this.value)">${esc(it.ans[i])}</textarea>`;
     if(revealed){
       const pe = p.key.reduce((s,k,j)=>s+(it.tick[i][j]?(+k[1]||0):0),0);
-      h += `<div class="model"><div class="row" style="justify-content:space-between"><b>Model answer — key points</b><span class="small muted">tick what you covered</span></div>
+      h += `<div class="model"><div class="row" style="justify-content:space-between"><b>Model answer: key points</b><span class="small muted">tick what you covered</span></div>
         ${p.key.map((k,j)=>`<label class="kp ${it.tick[i][j]?'on':''}"><input type="checkbox" ${it.tick[i][j]?'checked':''} onchange="eTick(${i},${j})"><span class="t">${esc(k[0])}</span><span class="m">${k[1]} mark${k[1]==1?'':'s'}</span></label>`).join("")}
         <div class="scoreline">Part score: ${pe} / ${p.marks}</div></div>`;
     }
     if(practice && i===it.rev && i===it.open-1){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer</button></div>`;
+      h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer</button></div>`;
     } else if(practice && i===it.open-1 && i<it.rev && it.open<q.parts.length){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="eNextPart()">Next part <i class=i-chev-r></i></button></div>`;
+      h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eNextPart()">Next part <i class=i-chev-r></i></button></div>`;
     } else if(writing && i===it.open-1 && it.open<q.parts.length){
-      h += `<div class="row" style="margin-top:10px"><button class="btn pri" onclick="if(confirm('Go to the next part? You cannot change this part afterwards (like the real MEQ exam).'))eNextPart()">Next part (locks this part) <i class=i-chev-r></i></button></div>`;
+      h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="if(confirm('Go to the next part? You cannot change this part afterwards (like the real MEQ exam).'))eNextPart()">Next part (locks this part) <i class=i-chev-r></i></button></div>`;
     }
     h += `</div>`;
   }
   if((practice && it.rev>=q.parts.length) || marking){
     const s = escore(it,q), p = Math.round(s.frac*100);
-    h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:14px"><b>Total: ${s.earned} / ${s.total} (${p}%)</b> — ${s.frac>=EPASS?"good answer":"weak answer — it will come back in review"}</div>`;
+    h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:var(--space-4)"><b>Total: ${s.earned} / ${s.total} (${p}%)</b>. ${s.frac>=EPASS?"Good answer":"Weak answer, it will come back in review"}</div>`;
   }
   h += `<div class="src">${srcText(b,q)}</div></div>`;
   if(!practice){
-    h += `<div class="card" style="margin-top:16px"><div class="small muted">Jump to question</div><div class="qnav">${ESES.items.map((x,i)=>`<button class="${(marking?x.marked:x.ans.some(a=>a.trim()))?'ans':''} ${i===ESES.idx?'cur':''}" onclick="eGoto(${i})">${i+1}</button>`).join("")}</div></div>`;
+    h += `<div class="card" style="margin-top:var(--space-4)"><div class="small muted">Jump to question</div><div class="qnav">${ESES.items.map((x,i)=>`<button class="${(marking?x.marked:x.ans.some(a=>a.trim()))?'ans':''} ${i===ESES.idx?'cur':''}" onclick="eGoto(${i})">${i+1}</button>`).join("")}</div></div>`;
   }
   $("#app").innerHTML = h;
   const last = ESES.idx >= ESES.items.length-1;
@@ -1978,7 +2042,7 @@ function eStartTimer(){
   const tick = () => {
     const el = $("#etimer"); if(!el || !ESES) return;
     const e = (Date.now()-ESES.start)/1000;
-    if(ESES.limit && ESES.phase==="write"){ const left = ESES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left — hurry":""); el.classList.toggle("low", left<60);
+    if(ESES.limit && ESES.phase==="write"){ const left = ESES.limit - e; el.innerHTML = "<i class=i-timer></i> "+fmtTime(left)+(left<60?" left, hurry":""); el.classList.toggle("low", left<60);
       if(left<=0){ clearInterval(TIMER); TIMER=null; toast("Time is up. Now mark your answers"); eSubmit(true); } }
     else el.textContent = fmtTime(e);
   };
@@ -2022,17 +2086,17 @@ function renderEResults(){
   const group = (keyFn, labelFn) => { const m={}; for(const x of items){ const q=EMAP[x.id], k=keyFn(q); (m[k]=m[k]||{label:labelFn(q),n:0,c:0}); m[k].n+=x.total; m[k].c+=x.earned; } return Object.values(m).sort((a,b)=>a.c/a.n-b.c/b.n); };
   const tbl = rows => `<table class="t">${rows.map(g=>{const p=pct(g.c,g.n);return `<tr><td>${esc(g.label)}</td><td style="width:80px">${g.c}/${g.n}</td><td style="width:34%"><div class="bar"><div style="width:${p}%;background:var(${p>=75?'--ok':p>=50?'--warn':'--bad'})"></div></div></td><td style="width:50px;text-align:right">${p}%</td></tr>`}).join("")}</table>`;
   const weak = items.filter(x=>x.total && x.earned/x.total < EPASS);
-  $("#app").innerHTML = `<div class="card"><div class="row" style="gap:20px">
-     <div><div class="muted small">SEQ/MEQ ${r.mode==="exam"?"exam":"practice"} · ${esc(eScopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
+  $("#app").innerHTML = `<div class="card"><div class="row" style="gap:var(--space-5)">
+     <div><div class="muted small">SEQ/MEQ ${r.mode==="exam"?"exam":"practice"}<i class=sep></i>${esc(eScopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
      <div class="stats" style="flex:1">
        <div class="stat"><div class="muted small">Marks</div><div class="v">${r.earned} / ${r.total}</div></div>
        <div class="stat"><div class="muted small">Time taken</div><div class="v">${fmtTime(r.time)}</div></div>
        <div class="stat"><div class="muted small">Questions</div><div class="v">${items.length}</div></div>
        <div class="stat"><div class="muted small">Weak (&lt;60%)</div><div class="v" style="color:var(--bad)">${weak.length}</div></div></div></div>
-     <div class="row" style="margin-top:14px"><button class="btn pri" onclick="go('home')">Home</button>
+     <div class="row" style="margin-top:var(--space-4)"><button class="btn pri" onclick="go('home')">Home</button>
        ${weak.length?`<button class="btn" onclick="eRetry(${esc(JSON.stringify(weak.map(x=>x.id)))})"><i class=i-rotate></i> Retry the ${weak.length} weak</button>`:""}
        <button class="btn" onclick="go('ereview')">Review my answers</button></div></div>
-   <h2>Weakest lectures</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+" — "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
+   <h2>Weakest lectures</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+": "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
    <h2>By subject</h2><div class="card">${tbl(group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj))}</div>
    <h2>Direct vs case scenarios</h2><div class="card">${tbl(group(q=>isCase(q)?"case":"direct", q=>isCase(q)?"Case scenarios":"Direct questions"))}</div>`;
 }
@@ -2044,11 +2108,11 @@ function renderEReviewList(){
   const r = LS.get("elastResult", null); if(!r) return go("home");
   let h = `<div class="row"><button class="btn sm" onclick="go('eresults')"><i class=i-arrow-l></i> Back to results</button></div><h2>My answers vs model answers</h2>`;
   r.items.forEach((x,n)=>{ const q=EMAP[x.id]; if(!q) return; const b=ebank(q.block);
-    h += `<div class="card" style="margin-bottom:12px"><div class="small muted">${n+1}. ${q.type} · ${tagText(b,q)} · ${b.past?srcNote(q):"slide "+esc(q.slide||"—")} · <b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
+    h += `<div class="card" style="margin-bottom:var(--space-3)"><div class="small muted">${n+1}. ${q.type}<i class=sep></i>${tagText(b,q)}<i class=sep></i>${b.past?srcNote(q):"slide "+esc(q.slide||"not given")}<i class=sep></i><b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
      ${q.stem?`<div class="stem small">${esc(q.stem)}</div>`:""}
      ${q.parts.map((p,i)=>`<div class="part"><div class="part-q">${hang(p.q)}</div>
         ${(x.ans[i]||"").trim()?`<div class="myans">${esc(x.ans[i])}</div>`:`<div class="small muted">(no answer written)</div>`}
-        <div class="model small">${p.key.map((k,j)=>`<div style="padding:2px 0;${x.tick[i][j]?'color:var(--ok);font-weight:600':''}">${x.tick[i][j]?'<i class=i-check></i>':'<i class=i-circle></i>'} ${esc(k[0])} <span class="muted">(${k[1]})</span></div>`).join("")}</div></div>`).join("")}</div>`; });
+        <div class="model small">${p.key.map((k,j)=>`<div style="padding:var(--space-half) 0;${x.tick[i][j]?'color:var(--ok);font-weight:600':''}">${x.tick[i][j]?'<i class=i-check></i>':'<i class=i-circle></i>'} ${esc(k[0])} <span class="muted">(${k[1]})</span></div>`).join("")}</div></div>`).join("")}</div>`; });
   $("#app").innerHTML = h;
 }
 function exportEBank(id){
@@ -2056,7 +2120,7 @@ function exportEBank(id){
   const out = {id:b.id, name:b.name, short:b.short, order:b.order, version:b.version, updated:today(),
     questions: b.qs.map(q=> q.type==="MEQ" ? {id:q.id, lec:q.lec, subj:q.subj, diff:q.diff, slide:q.slide, stem:q.stem, parts:q.parts.map(p=>({q:p.q, key:p.key}))}
                                             : {id:q.id, lec:q.lec, subj:q.subj, diff:q.diff, slide:q.slide, q:q.parts[0].q, key:q.parts[0].key})};
-  download("essays-"+b.id+".js", "// SEQ/MEQ bank: "+b.name+" — v"+b.version+"\n// Exported from MedQ — Medical Practice\nwindow.EBANKS = window.EBANKS || [];\nwindow.EBANKS.push("+JSON.stringify(out, null, 1)+");\n");
+  download("essays-"+b.id+".js", "// SEQ/MEQ bank: "+b.name+", v"+b.version+"\n// Exported from MedQ, medical practice\nwindow.EBANKS = window.EBANKS || [];\nwindow.EBANKS.push("+JSON.stringify(out, null, 1)+");\n");
   toast("SEQ/MEQ bank exported");
 }
 
@@ -2327,14 +2391,14 @@ window.MEDQ_READY = loadBanks().then(()=>{
   function paintDot(){
     const dot = document.querySelector("#acctBtn .dot"); if(!dot) return;
     dot.hidden = !user; dot.className = "dot" + (st.state==="error" ? " err" : (st.state==="saving" || st.state==="connecting" || st.state==="offline") ? " busy" : "");
-    const b = $("#acctBtn"); if(b) b.title = user ? "Account & sync — " + label() : "Account & sync";
+    const b = $("#acctBtn"); if(b) b.title = user ? "Account & sync: " + label() : "Account & sync";
   }
   function label(){
     if(st.state==="error") return st.msg || "Sync problem";
-    if(!navigator.onLine || st.state==="offline") return "Offline — your changes are kept and will sync when you're back online";
+    if(!navigator.onLine || st.state==="offline") return "Offline. Your changes are kept and will sync when you're back online";
     if(st.state==="connecting") return "Connecting…";
     if(Object.keys(meta.dirty).length || st.state==="saving") return "Saving your latest changes…";
-    return "Synced" + (st.last ? " · " + ago(st.last) : "");
+    return "Synced" + (st.last ? " " + ago(st.last) : "");
   }
   function ago(t){ const s = (Date.now()-t)/1000; return s < 45 ? "just now" : s < 3600 ? Math.round(s/60)+" min ago" : s < 86400 ? Math.round(s/3600)+" h ago" : new Date(t).toLocaleDateString(); }
 
@@ -2418,7 +2482,7 @@ window.MEDQ_READY = loadBanks().then(()=>{
     const c = (e && e.code) || "", m = (e && e.message) || "";
     if(/configuration-not-found|operation-not-allowed/.test(c) || /CONFIGURATION_NOT_FOUND/.test(m)) return "This sign-in method isn't switched on yet in Firebase (Authentication → Sign-in method).";
     if(/unauthorized-domain/.test(c)) return "This website address isn't allowed yet (Firebase → Authentication → Settings → Authorized domains).";
-    if(/network-request-failed|unavailable/.test(c) || m==="offline") return "No internet connection — try again when you're online.";
+    if(/network-request-failed|unavailable/.test(c) || m==="offline") return "No internet connection. Try again when you're online.";
     if(/too-many-requests/.test(c)) return "Too many tries. Wait a few minutes and try again.";
     if(/permission-denied/.test(c)) return "The cloud database refused access (its security rules aren't set yet).";
     if(/not-found/.test(c)) return "The cloud database hasn't been created yet.";
@@ -2429,13 +2493,13 @@ window.MEDQ_READY = loadBanks().then(()=>{
   const quiet = e => /popup-closed-by-user|cancelled-popup-request|user-cancelled/.test((e && e.code)||"");
   async function start(){ try{ await load(); return true; }catch(e){ setState("offline"); return false; } }
   function showMsg(text, bad){ const m = $("#g-msg") || $("#ac-msg"); if(m){ m.textContent = text || ""; m.classList.toggle("bad", !!bad); } else if(text) toast(text); }
-  const G_LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+  const G_LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><path style="fill:var(--g-red)" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path style="fill:var(--g-blue)" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path style="fill:var(--g-yellow)" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path style="fill:var(--g-green)" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
   /* showGate(true)  = app start: the space intro plays, then → the app (signed in) or → Sign in / Create account (not signed in)
      showGate(false) = straight to Sign in / Create account (after signing out) */
   /* the sign-in screen shows the product: a real past-year question with its exam stamps and the note that explains it */
   const GATE_PREVIEW = `<div class="g-q">
       <div class="g-q-top"><span class="g-q-asked">Asked in</span><span class="stamp">Mid 2025-2026</span><span class="stamp">Mid 2024-2025</span><span class="stamp">Mid 2022-2023</span></div>
-      <div class="g-q-lec">Week 4 · L36 Parasympathetic nervous system</div>
+      <div class="g-q-lec">Week 4, L36 Parasympathetic nervous system</div>
       <div class="g-q-text">Parasympathetic terminal ganglia lie near or inside the wall of the organ. This:</div>
       <div class="g-opt"><span class="l">a</span>Allows widespread mass discharge</div>
       <div class="g-opt ok"><span class="l">b</span>Limits divergence and gives localized parasympathetic effects<span class="g-ok"><i class=i-check></i> Correct</span></div>
@@ -2527,7 +2591,7 @@ window.MEDQ_READY = loadBanks().then(()=>{
                 : `<button class="g-btn" onclick="SYNC.moveToWeb()"><span>Open MedQ</span></button>`}
           <div id="g-msg" role="status">${meta.redirect ? "Signing you in…" : ""}</div>
       </div></div>`;
-    document.body.appendChild(g);
+    document.body.appendChild(g); document.documentElement.classList.add("gate-up"); gateInert(true);
     // fit the facade to the screen: whole building on wide screens, the towers and entrance on tall ones; the sign-in stands in the entrance
     { const sv = g.querySelector(".gb"), door = g.querySelector(".g-door"), panel = g.querySelector(".g-panel");
       const fit = () => {
@@ -2555,8 +2619,9 @@ window.MEDQ_READY = loadBanks().then(()=>{
     g.classList.add("ask"); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "g-title");
     setTimeout(()=>{ const b = $("#g-google"); if(b) b.focus({preventScroll:true}); }, 350);
   }
+  function gateInert(on){ for(const s of ["header.top", ".shell", "footer", "#bar", "#modal"]){ const e = document.querySelector(s); if(e) e.inert = on; } }
   function hideGate(){
-    const g = $("#gate"); document.documentElement.classList.remove("gated");
+    const g = $("#gate"); document.documentElement.classList.remove("gated", "gate-up"); gateInert(false);
     if(!g) return;
     g.classList.add("out"); setTimeout(()=>g.remove(), REDUCED ? 0 : 320);
   }
@@ -2583,8 +2648,8 @@ window.MEDQ_READY = loadBanks().then(()=>{
     try{ localStorage.setItem(KNOWN, "1"); }catch(e){}
     const isNew = !!(r && r.additionalUserInfo && r.additionalUserInfo.isNewUser);
     const first = ((r && r.user && r.user.displayName) || "").split(" ")[0];
-    setTimeout(()=>toast(isNew ? "Welcome to MedQ" + (first ? ", " + first : "") + " — your account is ready"
-      : mode === "up" ? "You already have an account — you're signed in" : "Welcome back" + (first ? ", " + first : "")), 500);
+    setTimeout(()=>toast(isNew ? "Welcome to MedQ" + (first ? ", " + first : "") + ", your account is ready"
+      : mode === "up" ? "You already have an account, you're signed in" : "Welcome back" + (first ? ", " + first : "")), 500);
   }
   async function google(){
     showMsg("");
@@ -2665,7 +2730,7 @@ window.MEDQ_READY = loadBanks().then(()=>{
       else if(cur==null){ LS.set(k, parse(data[k])); changed.push(k); }
     }
     refresh(changed);
-    toast(changed.length ? "Progress from your desktop copy was added here" : "Nothing new to add — this app already has that progress");
+    toast(changed.length ? "Progress from your desktop copy was added here" : "Nothing new to add. This app already has that progress");
   }
 
   window.SYNC = {google, gateMode, signOut, syncNow, moveToWeb, signedIn: () => !!(user || meta.uid), _merge: mergeProg, _apply: applyRemote, _meta: () => meta};
@@ -2682,7 +2747,7 @@ window.MEDQ_READY = loadBanks().then(()=>{
 </script>
 <script>
 /* ============================== UI v3: desktop side panels ============================== */
-/* left: section rail (from 1180 px wide) · right: study panel — today, weakest lectures, continue (from 1440 px wide) */
+/* left: section rail (from 1180 px wide); right: study panel with today, weakest lectures, continue (from 1440 px wide) */
 const ICO = {
   home:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   mcq:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
@@ -2713,7 +2778,7 @@ function paintRail(){
 function paintSide(){
   const el = document.getElementById("side"); if(!el || typeof BANKS==="undefined") return;
   if(!window.matchMedia || !matchMedia("(min-width:1440px)").matches){ if(el.innerHTML) el.innerHTML = ""; return; }
-  if(!BANKS.length){ el.innerHTML = `<div class="card" role="status" aria-label="Loading"><div class="sk sk-line w40"></div><div class="sk sk-num" style="margin-top:12px"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50"></div><div class="sk sk-btn" style="width:100%;margin-top:16px"></div></div><div class="card"><div class="sk sk-line w50"></div><div class="sk sk-line w70"></div><div class="sk sk-line w60"></div><div class="sk sk-line w70"></div></div>`; return; }
+  if(!BANKS.length){ el.innerHTML = `<div class="card" role="status" aria-label="Loading"><div class="sk sk-line w40"></div><div class="sk sk-num" style="margin-top:var(--space-3)"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50"></div><div class="sk sk-btn" style="width:100%;margin-top:var(--space-4)"></div></div><div class="card"><div class="sk sk-line w50"></div><div class="sk sk-line w70"></div><div class="sk sk-line w60"></div><div class="sk sk-line w70"></div></div>`; return; }
   const t0 = new Date(); t0.setHours(0,0,0,0); const since = t0.getTime();
   let today = 0, todayOk = 0, eToday = 0;
   for(const b of BANKS){ const p = prog(b.id); for(const k in p.q){ const st = p.q[k]; if((st.t||0) >= since){ today++; if(st.last) todayOk++; } } }
@@ -2734,15 +2799,20 @@ function paintSide(){
   else cont = `<button class="btn" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Start practice</button>`;
   el.innerHTML = `<div class="card"><div class="side-h">Today</div>
       <div class="side-big">${today + eToday}</div>
-      <div class="muted small">${today} MCQ${eToday?` · ${eToday} SEQ/MEQ`:""} answered today${today?` · ${pct(todayOk, today)}% correct`:""}</div>
+      <div class="muted small">${today} MCQ (lectures and past years)${eToday?`<i class=sep></i>${eToday} SEQ/MEQ`:""} answered today${today?`<i class=sep></i>${pct(todayOk, today)}% correct`:""}</div>
       <div class="side-sep"></div>
-      <div class="muted small">Overall: ${sm.ans} of ${sm.n} MCQs answered${sm.ans?` · ${pct(sm.cor, sm.ans)}% correct`:""}</div>
+      <div class="muted small">Lectures: ${sm.ans} of ${sm.n} MCQs answered${sm.ans?`<i class=sep></i>${pct(sm.cor, sm.ans)}% correct`:""}</div>
       <div class="side-act">${cont}</div></div>
     <div class="card"><div class="side-h">Weakest lectures</div>${rows.length ? rows.slice(0,4).map(r=>
       `<button class="wk" title="Practise L${r.l.n} ${esc(r.l.title)}" onclick="openSetup({block:'${r.b.id}',week:${r.l.week},lec:${r.l.n}},'practice')"><span class="wk-n">L${r.l.n} ${esc(r.l.title)}</span><span class="wk-p">${r.p}% correct</span></button>`).join("")
       : `<div class="muted small">Answer at least 5 questions in a lecture and your weakest lectures will show here.</div>`}</div>`;
 }
-function paintShell(){ try{ paintRail(); paintSide(); }catch(e){ console.error(e); } }
+function wrapMeta(root){
+  (root||document).querySelectorAll(".sep").forEach(s=>{ const p = s.parentElement; if(!p || p.dataset.mi) return; p.dataset.mi = "1";
+    const parts = [[]]; [...p.childNodes].forEach(n=>{ if(n.nodeType===1 && n.classList.contains("sep")) parts.push(n, []); else parts[parts.length-1].push(n); });
+    parts.forEach(x=>{ if(Array.isArray(x) && x.length){ const w = document.createElement("span"); w.className = "mi"; x[0].before(w); x.forEach(n=>w.appendChild(n)); } }); });
+}
+function paintShell(){ try{ paintRail(); paintSide(); wrapMeta(document.getElementById("side")); wrapMeta(document.getElementById("app")); }catch(e){ console.error(e); } }
 function sideSoon(){ clearTimeout(sideSoon._t); sideSoon._t = setTimeout(paintSide, 300); }
 if(window.matchMedia){ const mq = matchMedia("(min-width:1440px)"); (mq.addEventListener ? mq.addEventListener("change", paintSide) : mq.addListener(paintSide)); }
 paintShell();
