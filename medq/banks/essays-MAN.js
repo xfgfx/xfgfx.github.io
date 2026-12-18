@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version:"2.9", updated: "2026-12-18",
+version:"3.0", updated: "2026-12-18",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -1173,6 +1173,16 @@ questions: [
    key:[["Labetalol",1],
         ["α1 + β1 + β2 block + some β2 agonistic",1]]}]},
 
+/* ---------------- Lecture 35: Hospital waste ---------------- */
+{id:"MAN-E35-01", lec:35, subj:"community", diff:"medium", slide:"Bank SEQ",
+ q:"a) List the eight types of hospital waste. b) Define infectious waste and give two examples. c) What is cytotoxic waste, and why is it especially dangerous?",
+ key:[["a) Infectious, pathological, sharps and chemical waste",1],
+      ["a) Pharmaceutical, cytotoxic, radioactive and non-hazardous (general) waste",1],
+      ["b) Infectious waste: waste contaminated with blood or bodily fluids, cultures and stocks of infectious agents from laboratory work, or waste from patients with infections",1],
+      ["b) Examples: discarded diagnostic samples, waste from autopsies and infected animals from laboratories, swabs, bandages, disposable medical devices (any two)",1],
+      ["c) Cytotoxic waste: waste with genotoxic properties, such as cytotoxic drugs used in cancer treatment",1],
+      ["c) Especially dangerous because these are highly hazardous substances that are mutagenic, teratogenic or carcinogenic",1]]},
+
 /* ---------------- Lecture 36: Parasympathetic nervous system ---------------- */
 {id:"MAN-E36-01", lec:36, subj:"physiology", diff:"medium", slide:"4, 6, 8",
  q:"Describe the parasympathetic supply of the salivary glands through the facial and glossopharyngeal nerves, and state the effect of parasympathetic stimulation on them.",
@@ -1633,6 +1643,47 @@ questions: [
   {q:"Name other inhibitors of complex IV and of complex V.",
    key:[["Complex IV: azide, carbon monoxide, hydrogen sulfide",1],
         ["Complex V: oligomycin (inhibits proton channel of ATP synthase)",1]]}]},
+
+/* ---------------- Lecture 47: Inborn errors of metabolism (IEMs) I ---------------- */
+{id:"MAN-E47-01", lec:47, subj:"biochemistry", diff:"hard", slide:"p.1",
+ q:"Explain the mechanisms by which phenylalanine hydroxylase deficiency causes acute neurodegenerative brain toxicity in phenylketonuria.",
+ key:[["Accumulation of phenylalanine and phenyl-ketones is toxic to developing brain neurons, causing acute neurodegeneration, microcephaly, mental retardation, seizures, and failure to thrive.",1],
+      ["Mechanisms include: 1) failure of dopamine and other catecholamine synthesis;",1],
+      ["2) transamination of phenylalanine to phenyl-ketones consumes α-ketoglutarate, causing TCA cycle/energy failure;",1],
+      ["3) phenylalanine and phenyl-ketones compete with tyrosine and tryptophan for neuronal transport, reducing serotonin and melatonin synthesis;",1],
+      ["and 4) failure of thyroid hormone synthesis causing hypothyroidism/cretinism.",1]]},
+
+{id:"MAN-E47-02", lec:47, subj:"biochemistry", diff:"medium", slide:"p.1–2",
+ q:"Describe the general principles of treatment and the factors determining outcomes in IEMs.",
+ key:[["Treatment aims to restore biochemical/physiologic homeostasis by: 1) supportive/symptomatic care; 2) enzyme/gene replacement therapy and organ transplantation;",1],
+      ["3) dietary modification to avoid or supply precursor for missing products; 4) administration of compounds that help dispose of the accumulating toxic metabolites;",1],
+      ["and 5) supplying of required coenzymes such as BH4, biotin, lipoic acid, vitamin B1, B3, B6, and B12.",1],
+      ["Outcomes depend on: 1) presymptomatic diagnosis by prenatal/neonatal screening, 2) identification of gene(s) and mechanisms implicated,",1],
+      ["3) identification of dietary factors affecting phenotype (substrates and coenzymes) and treatment response, and, 4) development of novel therapies such as gene therapy or organ transplantation.",1]]},
+
+{id:"MAN-E47-03", lec:47, subj:"biochemistry", diff:"medium", slide:"p.2",
+ q:"Summarizes the different approaches that relieve outcomes of phenylketonuria.",
+ key:[["Dietary restriction of phenylalanine (very limited amount for protein synthesis), supplying dietary tyrosine,",1],
+      ["supplying synthetic BH4 (sapropterin) and nicotinic acid,",1],
+      ["supplying neurotransmitter precursors L-DOPA and 5-hydroxytryptophan, thyroid hormones,",1],
+      ["and enzyme therapy in the form of pegvaliase (is a phenylalanine ammonia lyase) that catabolize the excess phenylalanine into excretable metabolites.",1]]},
+
+/* ---------------- Lecture 48: Inborn errors of metabolism (IEMs) II ---------------- */
+{id:"MAN-E48-01", lec:48, subj:"biochemistry", diff:"hard", slide:"p.3",
+ q:"Explain the cause of inherited propionic aciduria and the mechanism(s) by which energy failure and secondary hyperammonemia happen.",
+ key:[["In inherited propionic aciduria, propionyl-CoA carboxylase deficiency leads to accumulation of propionic acid as propionyl-CoA, propionyl-carnitine, and alternative by-products (e.g., 2-methylcitrate).",1],
+      ["This consumes CoASH and carnitine, which prevents pyruvate metabolism, fatty acid oxidation, and oxidative phosphorylation, thereby impairing energy production. 2-Methylcitrate blocks Krebs' cycle and energy production.",1],
+      ["The block of Krebs' cycle decreases the availability of α-ketoglutarate, the major carrier for ammonia in transamination and deamination reactions.",1],
+      ["Consumption of CoASH also inhibits N-acetyl-glutamate synthase that instead of producing N-acetyl-glutamate, alternatively produces N-propionyl-glutamate that does not activate the key regulatory enzyme of urea cycle, carbamoyl phosphate synthetase 1.",1],
+      ["Thus, ammonia is not disposed leading to secondary hyperammonemia.",1]]},
+
+{id:"MAN-E48-02", lec:48, subj:"biochemistry", diff:"hard", slide:"p.3–4",
+ q:"Explain the causes of Primary Lactic Acidosis (Congenital Neonatal Lactic Acidosis) and mention the normal values of lactate and pyruvate and their ratio. What are the supplementary vitamins that could help relieving the cases?",
+ key:[["Plasma Lactate: Pyruvate molar Ratio (L: P ratio) reflects cytoplasmic NAD+/NADH balance. Normal ratio is 10 - 20: 1.",1],
+      ["Normal lactate level is <1 mM/L. Normal pyruvate levels is 0.12 mM/L. Hyperlactatemia is lactate ≥2 mM/L.",1],
+      ["Pyruvate Dehydrogenase requires 5 vitamins (thiamine (B1), riboflavin (B2), niacin (B3), pantothenic acid (B5) and lipoic acid] and Pyruvate Carboxylase requires one vitamin (biotin).",1],
+      ["Primary Lactic Acidosis is due to: 1. Pyruvate Dehydrogenase and Pyruvate Carboxylase deficiencies. Lactate: Pyruvate Ratio (L: P ratio) is normal or slightly increased (6 – <25: 1) as both lactate and pyruvate accumulate.",1],
+      ["2. Oxidative phosphorylation/cytochrome oxidase deficiencies. They have high L: P Ratio of >25:1 as only lactate increases (to renew cytoplasmic NAD) with normal pyruvate levels.",1]]},
 
 /* ---------------- Lecture 49: Intracellular accumulations ---------------- */
 {id:"MAN-E49-01", lec:49, subj:"pathology", diff:"medium", slide:"5–6",
