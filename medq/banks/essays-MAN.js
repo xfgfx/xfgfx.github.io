@@ -6,7 +6,7 @@
 window.EBANKS = window.EBANKS || [];
 window.EBANKS.push({
 id: "MAN", short: "MAN", name: "Man & Environment", order: 3,
-version: "2.8", updated: "2026-12-17",
+version:"2.9", updated: "2026-12-18",
 questions: [
 
 /* ---------------- Lecture 2: Structure & multiplication of bacteria I ---------------- */
@@ -1765,6 +1765,149 @@ questions: [
       ["Cell death: point of no return from persistent or excessive injury; necrosis (accidental) or apoptosis (regulated)",1],
       ["Ischemia → hypoxia → ↓ oxidative phosphorylation → ATP depletion",1],
       ["↓ Na+ pump → swelling; lactic acid → ↓ pH; ribosome detachment; eventually membrane damage → necrosis",1]]},
+
+
+/* ---------------- Lecture 52: Host-parasite relationship I (bacterial) ---------------- */
+{id:"MAN-E52-01", lec:52, subj:"microbiology", diff:"easy", slide:"2",
+ q:"Define symbiosis and mention its three types with an example where given.",
+ key:[["Symbiosis (host-parasite relationship): a permanent association of two organisms", 1], ["Commensalism: parasite takes benefit without injury to the host, e.g. normal flora", 1], ["Parasitism: parasite takes benefit with injury to the host, e.g. all pathogenic parasites", 1], ["Mutualism: beneficial to both associates", 1]]},
+
+{id:"MAN-E52-02", lec:52, subj:"microbiology", diff:"medium", slide:"3–4",
+ q:"Compare parasites and bacteria (definition, cell type, size, examples, reproduction).",
+ key:[["Definition: parasites live on/inside a host and depend on it for nutrients, often harming it; bacteria are single-celled, free-living or host-associated, some beneficial, others pathogenic", 1], ["Cell type: parasites eukaryotic (true nucleus, membrane-bound organelles); bacteria prokaryotic (none)", 1], ["Size: parasites larger (microscopic or visible to naked eye); bacteria usually 0.2–2 µm", 1], ["Examples: protozoa (Plasmodium), helminths (Ascaris), ectoparasites (lice) vs E. coli, S. aureus, M. tuberculosis", 1], ["Reproduction: parasites often complex (multiple life stages or hosts); bacteria simple binary fission (asexual)", 1]]},
+
+{id:"MAN-E52-03", lec:52, subj:"microbiology", diff:"medium", slide:"6–8",
+ q:"Define virulence and explain its three components.",
+ key:[["Virulence: degree of pathogenicity of a microorganism to cause disease", 1], ["Adherence: bacteria stick to host cell surface by fimbriae/pili, capsule (sticky polysaccharide), capsid spikes of viruses", 1], ["Invasion: bacteria enter host cells and spread by breaking barriers (skin, mucous membrane)", 1], ["Toxigenicity: ability to produce toxin, a poisonous substance causing widespread damage; necessary for virulence", 1]]},
+
+{id:"MAN-E52-04", lec:52, subj:"microbiology", diff:"medium", slide:"8",
+ q:"Compare exotoxins and endotoxins.",
+ key:[["Exotoxins: soluble, heat-labile proteins", 1], ["Exotoxins: released into surroundings as pathogens grow; produced by Gram-positive bacteria", 1], ["Endotoxins: part of the outer membrane of Gram-negative cell wall, e.g. lipopolysaccharide", 1], ["Endotoxins: released when dead cells lyse in blood → macrophages release high cytokines → chills, fever, weakness, aches", 1]]},
+
+{id:"MAN-E52-05", lec:52, subj:"microbiology", diff:"medium", slide:"9–14",
+ q:"Define normal flora and describe its distribution in the skin, nose, eye and genitourinary tract.",
+ key:[["Definition: microorganisms living on another living organism or inanimate object without causing disease; acquired after birth from food and environment", 1], ["Skin: mainly Gram-positive, S. epidermidis (G+ cocci) and Propionibacterium acne (G+ bacilli)", 1], ["Nose: Gram-positive cocci of skin; important site of S. aureus residence", 1], ["Eye: tears contain lysozyme limiting bacteria", 1], ["GU: kidney and bladder sterile; vagina mainly Lactobacillus keeping low pH (protective)", 1]]},
+
+{id:"MAN-E52-M1", lec:52, subj:"microbiology", diff:"hard", slide:"14",
+ stem:"A 28-year-old woman finished a course of antibiotics for a throat infection. One week later she has vaginal itching, and Candida albicans is found.",
+ parts:[
+  {q:"What is the main normal flora of the adult vagina, and what is its role?", key:[["Lactobacillus spp.", 1], ["Maintains the low pH of vaginal secretion → protective role", 1]]},
+  {q:"Explain why she developed Candida infection.", key:[["Antibiotics reduce the number of lactobacilli", 1], ["Loss of protection allows disease-causing organisms such as Candida albicans to grow", 1]]},
+  {q:"Which parts of the urinary tract are normally sterile, and how can they become contaminated?", key:[["Kidney and bladder are sterile", 1], ["May become contaminated with microbes present in the lower urethra", 1]]}]},
+
+
+/* ---------------- Lecture 53: Host-parasite relationship II (parasitic) ---------------- */
+{id:"MAN-E53-01", lec:53, subj:"parasitology", diff:"easy", slide:"2–3",
+ q:"Define: habitat, biological incubation period, clinical incubation period, parasitic infection and parasitic infestation.",
+ key:[["Habitat: tissue where the adult stage of the parasite exists", 1], ["Biological (prepatent) period: entry of infective stage → appearance of parasite or its products in excreta (stool, blood)", 1], ["Clinical incubation period: entry of infective stage → appearance of symptoms and signs", 1], ["Infection: parasite lives within the host body; infestation: parasite lives on the body surface", 1]]},
+
+{id:"MAN-E53-02", lec:53, subj:"parasitology", diff:"medium", slide:"4",
+ q:"Differentiate super-infection from autoinfection, with examples.",
+ key:[["Super-infection: re-infection of the infected person with the same species due to decreased immunity, caused by autoinfection", 1], ["Example: Strongyloides stercoralis", 1], ["Autoinfection: re-exposure to the same infection from internal (retrograde) or external (anus to mouth) source", 1], ["Examples: Hymenolepis nana, Taenia solium, Enterobius vermicularis", 1]]},
+
+{id:"MAN-E53-03", lec:53, subj:"parasitology", diff:"medium", slide:"5",
+ q:"Classify parasites according to habitat and life cycle, with examples.",
+ key:[["Habitat: ectoparasite on body surface (fleas, lice); endoparasite within body (Schistosoma)", 1], ["Facultative: free or parasitic under favorable conditions (free-living amoeba)", 1], ["Obligatory: can't exist without a host, single or two hosts (Ascaris, malaria plasmodium)", 1], ["Permanent: early life to maturity in a single host; temporary: seeks host intermittently for nourishment", 1]]},
+
+{id:"MAN-E53-04", lec:53, subj:"parasitology", diff:"hard", slide:"6–7",
+ q:"Differentiate incidental, accidental, spurious and coprozoic parasites, with examples.",
+ key:[["Incidental: non-ordinary host, CAN complete life cycle (Fasciola hepatica, Hymenolepis diminuta)", 1], ["Accidental: non-ordinary host, CAN'T complete life cycle (Echinococcus granulosus, visceral and cutaneous larva migrans)", 1], ["Spurious: pathogenic parasite from another host or free-living, merely passing through intestine, recovered in feces (spurious fascioliasis)", 1], ["Coprozoic: non-pathogenic, contaminates human feces, not passing through the intestine", 1]]},
+
+{id:"MAN-E53-05", lec:53, subj:"parasitology", diff:"medium", slide:"8–9",
+ q:"Enumerate and define the types of hosts.",
+ key:[["Definitive host: adult/sexual stage when cycle has >1 host; final host: adult stage when single host", 1], ["Intermediate host: larva or asexual stage", 1], ["Reservoir host: animal with same species as man, not affected, source of infection to man", 1], ["Paratenic (transfer/transport) host: arrested development, infective to predators (rodents in trichinosis, toxocariasis)", 1], ["Incidental host (man in F. hepatica, H. diminuta); accidental/dead-end host (man in VLM, CLM, hydatidosis, myiasis); vector = arthropod transmitter", 1]]},
+
+{id:"MAN-E53-M1", lec:53, subj:"parasitology", diff:"hard", slide:"4",
+ stem:"A 6-year-old boy has Enterobius vermicularis. He scratches his perianal area at night and puts his fingers in his mouth, so he keeps getting re-infected.",
+ parts:[
+  {q:"Name this phenomenon and define it.", key:[["Autoinfection", 1], ["Re-exposure of the infected individual to the same parasitic infection from an internal or external source", 1]]},
+  {q:"Is this an internal or external source? Name the other type.", key:[["External source: anus to mouth infection", 1], ["Internal source = retrograde infection", 1]]},
+  {q:"Give two other parasites showing this phenomenon, and name the related condition caused in Strongyloides stercoralis.", key:[["Hymenolepis nana and Taenia solium", 1], ["Super-infection: re-infection with the same species due to decreased immunity, caused by autoinfection", 1]]}]},
+
+{id:"MAN-E53-M2", lec:53, subj:"parasitology", diff:"hard", slide:"9",
+ stem:"A child playing with dogs develops visceral larva migrans (Toxocara). The larvae cannot complete their life cycle in him.",
+ parts:[
+  {q:"What type of host is the child?", key:[["Accidental (dead-end) host", 1], ["Non-ordinary host in which the parasite can't complete its life cycle", 1]]},
+  {q:"Give other examples of man as this type of host.", key:[["Cutaneous larva migrans (non-human ancylostoma)", 1], ["Hydatidosis and myiasis", 1]]},
+  {q:"Rodents can carry Toxocara larvae in an arrested state. What type of host are they? Define it.", key:[["Paratenic (transfer/transport) host", 1], ["Harbors the parasite in arrested development; infective to predators, aiding transmission", 1]]}]},
+
+
+/* ---------------- Lecture 54: Introduction to medical entomology ---------------- */
+{id:"MAN-E54-01", lec:54, subj:"parasitology", diff:"medium", slide:"2–3",
+ q:"Enumerate the general characters of arthropods.",
+ key:[["Bilaterally symmetrical, segmented body, jointed appendages (legs, antennae)", 1], ["Chitinous exoskeleton of sclerites separated by sutures: tergum (dorsal), sternum (ventral), pleuron (lateral)", 1], ["Body cavity (haematocele) with haemolymph; pulsating dorsal tube (heart)", 1], ["Digestive system: foregut, midgut, hindgut; respiration by tracheal tubes opening by spiracles", 1], ["Excretion by malpighian tubes (open at hindgut–midgut junction); nerve ganglia in head; separate sexes", 1]]},
+
+{id:"MAN-E54-02", lec:54, subj:"parasitology", diff:"easy", slide:"4",
+ q:"Compare incomplete and complete metamorphosis.",
+ key:[["Incomplete = hemimetabolous", 1], ["Intermediate stage (nymph) resembles the adult", 1], ["Complete = holometabolous", 1], ["Intermediate stages (larva and pupa) differ from the adult", 1]]},
+
+{id:"MAN-E54-03", lec:54, subj:"parasitology", diff:"hard", slide:"5",
+ q:"Explain the types of biological transmission of diseases by arthropods, with examples.",
+ key:[["Propagative: multiplication without development (plague by fleas, yellow fever by Aedes aegypti)", 1], ["Cyclopropagative: multiplication + development (malaria by Anopheles, trypanosomiasis by tsetse, leishmania by sandfly)", 1], ["Cyclodevelopmental: development without multiplication (filariasis by Culex)", 1], ["Transporting: no multiplication or development (Diphyllobothrium latum by Cyclops)", 1], ["Transovarian (vertical): via ovary and eggs to vector offspring (ticks: babesia, viruses, rickettsia)", 1]]},
+
+{id:"MAN-E54-04", lec:54, subj:"parasitology", diff:"medium", slide:"6",
+ q:"Discuss arthropods as etiologic agents of human disease.",
+ key:[["Tissue injury accidental: small insects entering eyes, ears or nose", 1], ["Tissue injury obligatory: fly larvae (myiasis), sand flea, sarcoptic mite (scabies)", 1], ["Venoms: scorpion → local reaction and systemic shock; toxins: certain ticks → fatal paralysis", 1], ["Saliva: allergic reaction and dermatitis; entomophobia: annoyance/worry → nervous disorders", 1]]},
+
+{id:"MAN-E54-05", lec:54, subj:"parasitology", diff:"medium", slide:"8",
+ q:"Compare the three main classes of Phylum Arthropoda.",
+ key:[["Insecta: head, thorax, abdomen; 1 pair antennae; 3 pairs legs; 1–2 pairs wings (sometimes absent); mosquitoes, flies, fleas, lice, bugs", 1], ["Arachnida: cephalothorax + abdomen; no antennae; 4 pairs legs; no wings; ticks, mites, scorpions", 1], ["Crustacea: cephalothorax + abdomen; 2 pairs antennae; 4 pairs legs; no wings; Cyclops", 1]]},
+
+{id:"MAN-E54-06", lec:54, subj:"parasitology", diff:"hard", slide:"9",
+ q:"Mention the diseases transmitted by lice, fleas, hard ticks and soft ticks.",
+ key:[["Lice: epidemic typhus, epidemic relapsing fever, trench fever (five days fever)", 1], ["Fleas: plague, endemic typhus", 1], ["Hard ticks: tick paralysis, encephalitis virus, tularemia, Lyme disease, babesia", 1], ["Soft ticks: endemic relapsing fever, Q-fever", 1]]},
+
+{id:"MAN-E54-M1", lec:54, subj:"parasitology", diff:"hard", slide:"6–7",
+ stem:"An elderly bedridden patient is found with fly larvae (maggots) in the corner of his eye and in his ear.",
+ parts:[
+  {q:"Name the condition and the arthropod stage responsible.", key:[["Myiasis", 1], ["Fly larvae", 1]]},
+  {q:"Is this accidental or obligatory tissue injury? Give two other examples of the same type.", key:[["Obligatory", 1], ["Sand flea; sarcoptic mite (scabies)", 1]]},
+  {q:"Flies belong to class Insecta. Mention its features.", key:[["Head, thorax and abdomen; one pair of antennae", 1], ["3 pairs of legs; 1–2 pairs of wings (sometimes absent)", 1]]}]},
+
+{id:"MAN-E54-M2", lec:54, subj:"parasitology", diff:"hard", slide:"5",
+ stem:"A traveller returns with malaria after mosquito bites.",
+ parts:[
+  {q:"Which mosquito transmits malaria, and what type of biological transmission is it?", key:[["Anopheles mosquito", 1], ["Cyclopropagative: multiplication and developmental changes of the organism", 1]]},
+  {q:"Compare it with yellow fever and filariasis transmission.", key:[["Yellow fever (Aedes aegypti): propagative, multiplication without development", 1], ["Filariasis (Culex): cyclodevelopmental, development without multiplication", 1]]},
+  {q:"How does mechanical transmission differ from biological transmission?", key:[["Mechanical: vector not part of the life cycle; passive carrier on hairs or legs", 1], ["Biological: vector is part of the life cycle of the organism", 1]]}]},
+
+
+/* ---------------- Lecture 55: Nutrition and nutrients ---------------- */
+{id:"MAN-E55-01", lec:55, subj:"community", diff:"easy", slide:"5–6",
+ q:"Define: food, meal, diet, nutrition, nutrients, macronutrients and micronutrients.",
+ key:[["Food: any nutritious substance eaten, drunk or absorbed to maintain life and growth; meal: food at a regular occasion (breakfast, lunch, supper)", 1], ["Diet: combination of foods typically eaten by a person", 1], ["Nutrition: process of getting food required for development and health", 1], ["Nutrients: compounds in food that provide energy, help repair and growth and carry out life processes", 1], ["Macronutrients (large amounts): fats, proteins, carbohydrates; micronutrients (small amounts): vitamins and minerals", 1]]},
+
+{id:"MAN-E55-02", lec:55, subj:"community", diff:"medium", slide:"10",
+ q:"Mention the components of a healthy diet with their percentage of calories and functions.",
+ key:[["Carbohydrates 45–65%: main energy source (whole grains, legumes, vegetables, fruit)", 1], ["Protein 10–35%: tissue repair, enzymes, fullness (meat, chicken, fish)", 1], ["Fat 20–35%: hormone production and fat-soluble vitamin absorption (olive oil, nuts, seeds, fatty fish)", 1], ["Vitamins and minerals: small amounts", 1]]},
+
+{id:"MAN-E55-03", lec:55, subj:"community", diff:"medium", slide:"11–15",
+ q:"Define malnutrition, mention its three groups, and define wasting, stunting and underweight.",
+ key:[["Malnutrition: deficiencies, excesses or imbalances in intake of energy and/or nutrients", 1], ["Groups: undernutrition, micronutrient-related malnutrition, overweight & obesity", 1], ["Wasting = low weight-for-height (recent severe weight loss)", 1], ["Stunting = low height-for-age (chronic or recurrent undernutrition)", 1], ["Underweight = low weight-for-age (may be stunted, wasted or both)", 1]]},
+
+{id:"MAN-E55-04", lec:55, subj:"community", diff:"hard", slide:"18–21",
+ q:"Explain the double burden of malnutrition at its three levels, with examples.",
+ key:[["Definition: coexistence of undernutrition with overweight, obesity or diet-related NCDs", 1], ["Individual: e.g. obesity with nutritional anemia, or overweight adult previously stunted", 1], ["Household: e.g. anemic mother with overweight or type 2 diabetic child/grandparent; more common in middle-income countries in rapid nutrition transition", 1], ["Population: both prevalent in the same community/region/nation; women disproportionately affected", 1]]},
+
+{id:"MAN-E55-05", lec:55, subj:"community", diff:"medium", slide:"23–25",
+ q:"Discuss the role of the physician in health promotion through adequate nutrition.",
+ key:[["Educate on healthy eating, identify nutritional problems, guide dietary changes", 1], ["Nutrition counseling during routine appointments; referral to registered dietitian/nutritionist", 1], ["Screening: lab tests for cholesterol, blood sugar and other markers", 1], ["Medications for problems such as high cholesterol or diabetes", 1], ["Optimize nutrition in the first 1000 days (conception to second birthday)", 1]]},
+
+{id:"MAN-E55-M1", lec:55, subj:"community", diff:"hard", slide:"9,14,20,25",
+ stem:"A 2-year-old boy from a poor family is much shorter than other children of his age. His mother is anemic, and his grandfather is overweight with type 2 diabetes. He was given complementary foods with added sugar from 3 months of age.",
+ parts:[
+  {q:"What form of undernutrition does the child have? Define it and give its cause.", key:[["Stunting: low height-for-age", 1], ["Result of chronic or recurrent undernutrition; compromises physical and cognitive potential", 1]]},
+  {q:"List the risk factors for this condition.", key:[["Poor socioeconomic conditions; poor maternal health and nutrition", 1], ["Frequent illness; inappropriate infant and young child feeding and care in early life", 1]]},
+  {q:"What phenomenon does this family show, and where is it more common?", key:[["Double burden of malnutrition at the household level", 1], ["More common in middle-income countries undergoing rapid nutrition transition", 1]]},
+  {q:"What are the correct feeding recommendations for him?", key:[["Exclusive breastfeeding for the first 6 months", 1], ["6 months–2 years: breast milk plus safe, nutrient-dense foods; no added salt or sugar; the first 1000 days are critical", 1]]}]},
+
+{id:"MAN-E55-M2", lec:55, subj:"community", diff:"hard", slide:"16–17,24",
+ stem:"A 40-year-old man weighs 95 kg and is 1.75 m tall. He eats energy-dense fast food and does little exercise.",
+ parts:[
+  {q:"Calculate his BMI and classify it.", key:[["BMI = 95 ÷ 1.75² = 95 ÷ 3.06 ≈ 31.0 kg/m²", 1], ["Obesity (BMI ≥30; overweight is ≥25)", 1]]},
+  {q:"Explain the cause of his condition.", key:[["Imbalance: energy consumed too much, energy expended too little", 1], ["Foods high in sugars and fats plus less physical activity", 1]]},
+  {q:"Mention the diet-related NCDs he is at risk of.", key:[["Cardiovascular diseases (heart attack, stroke, often with high blood pressure)", 1], ["Certain cancers and diabetes", 1]]},
+  {q:"How can his physician help?", key:[["Nutrition counseling; referral to a registered dietitian", 1], ["Screening labs (cholesterol, blood sugar); medications if needed", 1]]}]},
 
 /*__NEXT__*/
 ]
