@@ -13,6 +13,14 @@ window.ESSAY_FILES = [
   // "essays-Growth.js",
 ];
 
+// OSPE banks (picture stations, section under MCQ and SEQ / MEQ) and the files that hold their pictures
+window.OSPE_FILES = [
+  "ospe-MAN.js"
+];
+window.OSPE_IMG_FILES = [
+  "ospe-img-MAN.js"
+];
+
 // Past years questions (bottom section of the home page) — see "_past-TEMPLATE.js" for the format
 window.PAST_FILES = [
   "past-MAN.js"

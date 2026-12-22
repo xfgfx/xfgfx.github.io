@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedQ | Medical practice</title>
-<meta name="description" content="MedQ: MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
+<meta name="description" content="MedQ: MCQ, SEQ, MEQ, OSPE and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
 <meta name="theme-color" content="#ECEEEC">
 <link rel="canonical" href="https://xfgfx.github.io/medq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedQ">
 <meta property="og:title" content="MedQ | Medical practice">
-<meta property="og:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
+<meta property="og:description" content="MCQ, SEQ, MEQ, OSPE and past-year exam practice for 1st-year medicine, arranged by block, week and lecture.">
 <meta property="og:url" content="https://xfgfx.github.io/medq/">
 <meta property="og:image" content="https://xfgfx.github.io/medq/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="MedQ logo and the words Medical Practice: MCQ, SEQ, MEQ and past-year exams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MedQ | Medical practice">
-<meta name="twitter:description" content="MCQ, SEQ, MEQ and past-year exam practice for 1st-year medicine.">
+<meta name="twitter:description" content="MCQ, SEQ, MEQ, OSPE and past-year exam practice for 1st-year medicine.">
 <meta name="twitter:image" content="https://xfgfx.github.io/medq/og-image.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>/* Hallmark · checked: 2026-12-18 · genre: modern-minimal (inferred) · shape: app screen · scope: app · redesign: restyle · built: the project · brand: kept (Soft surgical palette, the MedQ mark) · v2.0.0 */
@@ -812,6 +812,33 @@ h2{font-size:var(--text-2xl)}
 #gate .g-panel{padding:var(--space-6);box-shadow:none;color:var(--text)}
 #gate #g-msg:empty{display:none}
 table.t{font-variant-numeric:tabular-nums}
+
+/* ================= OSPE stations: the picture beside the questions (wide pictures and phones: above them) ================= */
+.station{margin-top:var(--space-3)}
+.station .essay-ta{min-height:64px}
+:root{--paper:#fff}
+#app>.tracks+section{margin-top:var(--space-5)}
+.pic{min-width:0}
+.card>.pic{margin-top:var(--space-3)}
+.pic-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden;cursor:zoom-in}
+.pic-btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.pic-btn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(52vh,460px);max-height:min(52svh,460px);margin:0 auto}
+.pic-tip{margin-top:var(--space-1);text-align:center}
+.pic-wait{display:grid;place-content:center;justify-items:center;text-align:center;min-height:200px;padding:var(--space-4);border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.station .qs{min-width:0;margin-top:var(--space-4)}
+.station.text .qs{margin-top:0}
+@media (min-width:860px){
+  .station:not(.wide):not(.text){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
+  .station:not(.wide):not(.text) .pic{position:sticky;top:88px}
+  .station:not(.wide):not(.text) .qs{margin-top:0}
+}
+html.pv-open{overflow:hidden}
+.pic-view{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg)}
+.pv-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);padding-top:max(var(--space-2),env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--card)}
+.pv-bar .sp{flex:1}
+.pv-box{flex:1;min-height:0;overflow:auto;display:flex;padding:var(--space-3);-webkit-overflow-scrolling:touch}
+.pv-box img{margin:auto;flex:none;height:auto;background:var(--paper);cursor:zoom-in}
+.pv-box img.zoomed{cursor:zoom-out}
 </style>
 <script>/* hide the app until we know the person is signed in (no flash before the sign-in screen) */
 /* cover the app from the first frame when the space intro will play (a fresh launch) or nobody is signed in.
@@ -887,7 +914,7 @@ table.t{font-variant-numeric:tabular-nums}
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.7";
+const APP_VERSION = "1.8";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -962,15 +989,15 @@ function loadScript(src, ordered){ return new Promise(res=>{ const s=document.cr
 async function loadBanks(){
   const files = (window.BANK_FILES||[]);
   const failed = [];
-  const list = files.concat(window.ESSAY_FILES||[], window.PAST_FILES||[]);
+  const list = files.concat(window.ESSAY_FILES||[], window.OSPE_FILES||[], window.PAST_FILES||[]);
   const ok = await Promise.all(list.map(f=>loadScript("banks/"+f+"?v="+Date.now(), true)));   // all at once, executed in order
   list.forEach((f,i)=>{ if(!ok[i]) failed.push(f); });
   if(failed.length) setTimeout(()=>toast("Could not load: "+failed.join(", ")), 400);
-  buildBanks(); buildEBanks();
+  buildBanks(); buildEBanks(); loadPics();
 }
 function updateFooter(){
   const lbl = b => b.short + (b.past ? " past" : "");
-  $("#foot-ver").textContent = "App v"+APP_VERSION+", " + BANKS.map(b=>lbl(b)+" MCQ v"+b.version).concat((typeof EB!=="undefined"?EB:[]).map(b=>lbl(b)+" SEQ/MEQ v"+b.version)).join(", ");
+  $("#foot-ver").textContent = "App v"+APP_VERSION+", " + BANKS.map(b=>lbl(b)+" MCQ v"+b.version).concat((typeof EB!=="undefined"?EB:[]).map(b=>lbl(b)+" "+(b.ospe?"OSPE":"SEQ/MEQ")+" v"+b.version)).join(", ");
 }
 /* ---------- past years questions ----------
    Bank file banks/past-BLOCK.js:  window.PBANKS.push({id:"MAN-PAST", of:"MAN", short:"MAN", name, version,
@@ -1026,9 +1053,11 @@ function pastExamBox(b, q){
 function srcText(b, q){
   const l = lecInfo(b, q.lec);
   if(b.past) return `Source: ${esc(b.short)} past exam, ${(q.asked||[q.exam]).map(n=>esc(examTitle(b, n))).join(", ")}${q.lec?`<i class=sep></i>Week ${l.week}, lecture ${q.lec} (${esc(l.title)})`:""}${srcNote(q)?"<i class=sep></i>"+srcNote(q):""}`;
+  if(b.ospe) return `Source: ${esc(b.short)} OSPE file, page ${esc(q.slide)}<i class=sep></i>${esc(weekTitle(b, l.week))}, ${labName(b, l)} (${esc(l.title)})`;
   return `Source: ${esc(b.short)}, Lecture ${q.lec}${l.title?" ("+esc(l.title)+")":""}, slide ${esc(q.slide||"not given")}`;
 }
 function tagText(b, q){
+  if(b.ospe){ const l = lecInfo(b, q.lec); return esc(l.title); }
   if(!b.past) return esc(b.short)+"<i class=sep></i>L"+q.lec;
   const l = lecInfo(b, q.lec);
   return esc(b.short)+"<i class=sep></i>"+(q.lec ? "Week "+l.week+"<i class=sep></i>L"+q.lec : "Other topic");
@@ -1210,10 +1239,11 @@ function renderHome(){
   }
   const eres = LS.get("esession", null);
   if(eres && eres.items && eres.items.length){
-    h += `<div class="banner info"><b><i class=i-play></i> Unfinished SEQ/MEQ session</b><span style="flex:1">${esc(eScopeLabel(eres.scope))}<i class=sep></i>${eres.mode}${eres.phase==='mark'?' (marking)':''}<i class=sep></i>question ${eres.idx+1}/${eres.items.length}</span>
+    h += `<div class="banner info"><b><i class=i-play></i> Unfinished ${eSesName(eres)} session</b><span style="flex:1">${esc(eScopeLabel(eres.scope))}<i class=sep></i>${eres.mode}${eres.phase==='mark'?' (marking)':''}<i class=sep></i>question ${eres.idx+1}/${eres.items.length}</span>
       <button class="btn sm pri" onclick="resumeESession()"><i class=i-play></i> Resume</button><span class="vsep"></span><button class="btn sm danger" onclick="if(confirm('Discard this unfinished session?')){LS.del('esession');go('home')}">Discard</button></div>`;
   }
   h += `<div class="tracks"><section>${mcqColumn()}</section><section>${essayColumn()}</section></div>`;
+  h += `<section>${ospeSection()}</section>`;
   h += `<section>${pastSection()}</section>`;
   $("#app").innerHTML = h;
 }
@@ -1284,7 +1314,7 @@ function mcqColumn(){
   return h + `</div>`;
 }
 function essayColumn(){
-  const all = EB.filter(b=>!b.past).flatMap(b=>b.qs), sm = esummarize(all), mistakes = all.filter(eIsMistake).length;
+  const all = EB.filter(b=>ekind(b)==="seq").flatMap(b=>b.qs), sm = esummarize(all), mistakes = all.filter(eIsMistake).length;
   const nS = all.filter(q=>q.type==="SEQ").length, nM = all.length - nS;
   let h = `<div class="track-head"><h2>Written questions</h2></div>
    <div class="card" style="margin-bottom:var(--space-3)"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
@@ -1296,14 +1326,33 @@ function essayColumn(){
        <button class="btn" onclick="openESetup({block:'all'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mistakes?'bad':'gray'}">${mistakes}</span></button>
        <button class="btn" onclick="openESetup({block:'all'},'practice',{style:'case'})"><i class=i-steth></i> Cases <span class="badge gray">${all.filter(isCase).length}</span></button>
      </div></div><div class="stack">`;
-  if(!EB.some(b=>!b.past)) h += `<div class="card empty">No SEQ/MEQ banks yet.<br><span class="small">Add an "essays-BLOCK.js" file to the banks folder and list it in banks/index.js.</span></div>`;
-  for(const b of EB.filter(b=>!b.past)){
+  if(!EB.some(b=>ekind(b)==="seq")) h += `<div class="card empty">No SEQ/MEQ banks yet.<br><span class="small">Add an "essays-BLOCK.js" file to the banks folder and list it in banks/index.js.</span></div>`;
+  for(const b of EB.filter(b=>ekind(b)==="seq")){
     const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
     h += `<div class="card blockcard" onclick="go('eblock',{id:'${b.id}'})">${ring(s.pa, s.pc, 62)}
       <div class="info"><div class="row" style="gap:var(--space-2)"><h3>${esc(b.short)}</h3><span class="ver">v${esc(b.version)}</span>${b.imported?'<span class="badge gray">imported</span>':''}</div>
       <div class="ellipsis">${esc(b.name)}</div>
       <div class="muted small">${b.qs.length} questions<i class=sep></i>avg ${s.avg}%${mis?`<i class=sep></i><span style="color:var(--bad)">${mis} to review</span>`:''}</div></div></div>`;
   }
+  return h + `</div>`;
+}
+
+/* OSPE: picture stations with written answers, arranged by subject and lab (bank: banks/ospe-BLOCK.js, pictures: banks/ospe-img-BLOCK.js) */
+function ospeSection(){
+  const bs = EB.filter(b=>b.ospe); if(!bs.length) return "";
+  const all = bs.flatMap(b=>b.qs), sm = esummarize(all), weak = all.filter(eIsMistake).length;
+  let h = `<div class="track-head"><h2>OSPE</h2></div>
+   <div class="card"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
+     <div>Look at the picture, then write your answers.</div>
+     <div class="muted small">${all.length} stations<i class=sep></i>${all.reduce((n,q)=>n+q.parts.length,0)} questions<i class=sep></i>${sm.ans} attempted<i class=sep></i>avg score ${sm.avg}%</div>
+     <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
+     <div class="row" style="margin-top:var(--space-3)">
+       <button class="btn pri" onclick="openESetup({block:'all',ospe:true},'practice')"><i class=i-play></i> Practice</button>
+       <button class="btn" onclick="openESetup({block:'all',ospe:true},'exam')"><i class=i-timer></i> Exam</button>
+       <button class="btn" onclick="openESetup({block:'all',ospe:true},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${weak?'bad':'gray'}">${weak}</span></button>
+       ${bs.map(b=>`<button class="btn" onclick="go('eblock',{id:'${b.id}'})"><i class=i-book></i> ${bs.length>1?esc(b.short)+" labs":"All labs"} <span class="badge gray">${b.lectures.length}</span></button>`).join("")}
+     </div>`;
+  for(const b of bs) h += `<div class="chips" style="margin-top:var(--space-3)">${b.weeks.map(w=>`<span class="chip" onclick="openESetup({block:'${b.id}',week:${w.n}},'practice')">${esc(w.title)} <span class="n">${b.qs.filter(q=>q.week==w.n).length}</span></span>`).join("")}</div>`;
   return h + `</div>`;
 }
 
@@ -1404,7 +1453,7 @@ function moreToggle(o, render, n){
 }
 function setMode(m){ SETUP.mode=m; if(m==="review") SETUP.only="mistakes"; else if(SETUP.only==="mistakes") SETUP.only="all"; renderSetup(); }
 function toggleArr(arr, v){ const a=SETUP[arr]; const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); renderSetup(); }
-function closeModal(){ $("#modal").innerHTML=""; }
+function closeModal(){ $("#modal").innerHTML=""; PV = null; document.documentElement.classList.remove("pv-open"); }
 
 /* ============================== SESSION ============================== */
 let SES = null;
@@ -1568,8 +1617,8 @@ function renderSettings(){
    <label class="f">Exam timer</label>${seg("timerOn",[[true,"On"],[false,"Off"]])}
    <label class="f">Seconds per question (exam)</label><input type="number" min="10" max="600" value="${S.secPerQ}" style="max-width:140px" onchange="S.secPerQ=Math.max(10,+this.value||72);saveSettings()">
    <div class="muted small">72 s ≈ 1.2 min per question. A 50-question exam = ${fmtTime(50*S.secPerQ)}.</div>
-   <label class="f">SEQ/MEQ: questions per session</label><input type="number" min="1" max="200" value="${S.ecount}" style="max-width:140px" onchange="S.ecount=Math.max(1,+this.value||5);saveSettings()">
-   <label class="f">SEQ/MEQ exam: minutes per mark</label><input type="number" min="0.5" max="10" step="0.5" value="${S.eMinPerMark}" style="max-width:140px" onchange="S.eMinPerMark=Math.max(0.5,+this.value||1);saveSettings()">
+   <label class="f">SEQ/MEQ and OSPE: questions per session</label><input type="number" min="1" max="200" value="${S.ecount}" style="max-width:140px" onchange="S.ecount=Math.max(1,+this.value||5);saveSettings()">
+   <label class="f">SEQ/MEQ and OSPE exam: minutes per mark</label><input type="number" min="0.5" max="10" step="0.5" value="${S.eMinPerMark}" style="max-width:140px" onchange="S.eMinPerMark=Math.max(0.5,+this.value||1);saveSettings()">
    <label class="f">Shuffle questions</label>${seg("shuffleQ",[[true,"On"],[false,"Off (lecture order)"]])}
    <label class="f">Shuffle options (a to e)</label>${seg("shuffleO",[[true,"On"],[false,"Off"]])}
    <label class="f">Smart practice (show my mistakes &amp; new questions more often)</label>${seg("weighted",[[true,"On"],[false,"Off"]])}
@@ -1594,8 +1643,8 @@ function renderData(){
     <div class="row" style="margin-bottom:var(--space-3)"><button class="btn pri" onclick="importBank()"><i class=i-upload></i> Import question bank</button></div>
     ${LS.get("importedPBanks",[]).length?`<h3 style="margin-top:var(--space-2)">Imported past-years banks</h3><table class="t">${LS.get("importedPBanks",[]).map(p=>`<tr><td><b>${esc(p.short||p.id)}</b> past <span class="badge">v${esc(p.version||"1.0")}</span></td><td>${(p.questions||[]).length} MCQ<i class=sep></i>${(p.essays||[]).length} SEQ/MEQ</td><td style="text-align:right"><button class="btn sm danger" onclick="LS.set('importedPBanks',LS.get('importedPBanks',[]).filter(x=>x.id!=='${p.id}'));buildBanks();buildEBanks();renderData()">Remove</button></td></tr>`).join("")}</table>`:""}
     <h3 style="margin-top:var(--space-2)">MCQ banks</h3><table class="t">${blocks || "<tr><td class='muted'>No banks</td></tr>"}</table>
-    <h3 style="margin-top:var(--space-4)">SEQ / MEQ banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b> <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
-      <td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span><button class="btn sm danger" onclick="if(confirm('Reset ALL SEQ/MEQ progress for ${b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
+    <h3 style="margin-top:var(--space-4)">SEQ / MEQ and OSPE banks</h3><table class="t">${EB.map(b=>`<tr><td><b>${esc(b.short)}</b>${b.ospe?" OSPE":""} <span class="ver">v${esc(b.version)}</span>${b.imported?' <span class="badge gray">imported</span>':''}</td><td>${b.qs.length} Qs</td><td>${Object.keys(eprog(b.id).q).length} tracked</td>
+      <td style="text-align:right;white-space:nowrap">${b.ospe?"":`<button class="btn sm" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export</button><span class="vsep" style="display:inline-block;vertical-align:middle;height:28px"></span>`}<button class="btn sm danger" onclick="if(confirm('Reset ALL ${b.ospe?"OSPE":"SEQ/MEQ"} progress for ${b.ospe?b.short:b.id}? This cannot be undone.')){LS.del('eprog.${b.id}');delete EPROG['${b.id}'];toast('Progress reset');renderData()}">Reset progress</button>${b.imported?` <button class="btn sm danger" onclick="LS.set('importedEBanks',LS.get('importedEBanks',[]).filter(x=>x.id!=='${b.id}'));buildEBanks();renderData()">Remove</button>`:""}</td></tr>`).join("") || "<tr><td class='muted'>No SEQ/MEQ banks</td></tr>"}</table></div>`;
 }
 function exportProgress(){
   const data = {app:"mcq-practice", version:APP_VERSION, exported:new Date().toISOString(), data:{}};
@@ -1777,7 +1826,61 @@ function revertQuestion(id){ const q=QMAP[id], ed=LS.get("edits."+q.block,{add:[
    Bank format (banks/essays-BLOCK.js):  window.EBANKS.push({id, short, name, version, questions:[...]})
    SEQ: {id, lec, subj, diff, slide, q:"question", key:[["key point", marks], ...]}
    MEQ: {id, lec, subj, diff, slide, stem:"case", parts:[{q, key:[[point, marks],...]}, ...]}
-   Weeks/lectures are taken from the MCQ bank with the same id when not given. */
+   Weeks/lectures are taken from the MCQ bank with the same id when not given.
+   OSPE bank (banks/ospe-BLOCK.js): ospe:true, own weeks (= subjects) and lectures (= labs);
+   station: {id, lec, subj, diff, slide (page), img:"picture name", stem?, note?, parts:[{q, key}, ...]} (all questions of a station are shown together) */
+// "seq", "ospe" or "past": the three groups of written banks never mix
+function ekind(b){ return b.past ? "past" : b.ospe ? "ospe" : "seq"; }
+function skind(sc){ const b = sc.block && sc.block!=="all" ? ebank(sc.block) : null; return b ? ekind(b) : sc.past ? "past" : sc.ospe ? "ospe" : "seq"; }
+function labName(b, l){ return "Lab " + (b.lectures.filter(x=>x.week==l.week).findIndex(x=>x.n==l.n) + 1); }
+function eSesName(ses){ const q = EMAP[((ses.items||[])[0]||{}).id]; return q && q.type==="OSPE" ? "OSPE" : "SEQ/MEQ"; }
+
+/* pictures: built into the desktop file; online they load after the page, so the app opens fast */
+window.OSPE_IMG = window.OSPE_IMG || {};
+let PIC_STATE = "";   // "", "loading", "failed"
+function loadPics(){
+  const files = window.OSPE_IMG_FILES || []; if(!files.length || Object.keys(OSPE_IMG).length || PIC_STATE==="loading") return;
+  PIC_STATE = "loading"; paintPics();
+  const v = (EB.find(b=>b.ospe)||{}).version || "1";
+  Promise.all(files.map(f=>loadScript("banks/"+f+"?v="+v, true))).then(ok=>{ PIC_STATE = ok.every(Boolean) ? "" : "failed"; paintPics(); });
+}
+function picSrc(n){ return "data:image/webp;base64,"+OSPE_IMG[n][2]; }
+function picInner(n, label){
+  const p = OSPE_IMG[n];
+  if(p) return `<button type="button" class="pic-btn" onclick="openPic('${n}')" aria-label="${esc(label)}. Open it larger"><img src="${picSrc(n)}" width="${p[0]}" height="${p[1]}" alt="${esc(label)}"></button><div class="muted small pic-tip">Tap the picture to enlarge it</div>`;
+  if(PIC_STATE==="failed") return `<div class="pic-wait" role="alert">The picture could not load. Check your internet connection.<br><button type="button" class="btn sm" style="margin-top:var(--space-3)" onclick="PIC_STATE='';loadPics()">Try again</button></div>`;
+  return `<div class="pic-wait" role="status">Loading the picture…</div>`;
+}
+function picBox(b, q){ if(!q.img) return ""; const l = "Picture for this "+lecInfo(b, q.lec).title+" station"; return `<div class="pic" data-pic="${q.img}" data-label="${esc(l)}">${picInner(q.img, l)}</div>`; }
+function paintPics(){ document.querySelectorAll("[data-pic]").forEach(el=>{ el.innerHTML = picInner(el.dataset.pic, el.dataset.label); const st = el.closest(".station"); if(st) st.classList.toggle("wide", isWide(el.dataset.pic)); }); }
+function isWide(n){ const p = OSPE_IMG[n]; return !!p && p[0]/p[1] > 1.75; }
+let PV = null;
+function openPic(n){
+  const p = OSPE_IMG[n]; if(!p) return;
+  PV = {n, w:p[0], h:p[1], z:1, back:document.activeElement};
+  $("#modal").innerHTML = `<div class="pic-view" role="dialog" aria-modal="true" aria-label="Enlarged picture"><div class="pv-bar"><span class="muted small" id="pv-z"></span><span class="sp"></span>
+    <button class="btn sm" onclick="zoomPic(-1)" aria-label="Zoom out">Smaller</button><button class="btn sm" onclick="zoomPic(1)" aria-label="Zoom in">Larger</button>
+    <button class="icon-btn" aria-label="Close" title="Close" onclick="closePic()"><i class=i-x></i></button></div>
+    <div class="pv-box" id="pv-box" onclick="if(event.target===this)closePic()"><img id="pv-img" src="${picSrc(n)}" alt="Enlarged picture" onclick="zoomPic(PV.z>1?0:2)"></div></div>`;
+  document.documentElement.classList.add("pv-open"); sizePic(); const c = $(".pic-view .icon-btn"); if(c) c.focus();
+}
+function sizePic(){
+  const box = $("#pv-box"), im = $("#pv-img"); if(!PV || !box) return;
+  const fit = Math.min((box.clientWidth-24)/PV.w, (box.clientHeight-24)/PV.h, 2);
+  im.style.width = Math.round(PV.w*fit*PV.z)+"px"; im.classList.toggle("zoomed", PV.z>1); $("#pv-z").textContent = PV.z>1 ? Math.round(PV.z*100)+"%" : "Tap the picture to zoom in";
+}
+function zoomPic(d){
+  if(!PV) return; const box = $("#pv-box"), cx = (box.scrollLeft+box.clientWidth/2)/box.scrollWidth, cy = (box.scrollTop+box.clientHeight/2)/box.scrollHeight;
+  PV.z = d===0 ? 1 : d===2 ? 2.5 : Math.max(1, Math.min(4, PV.z+d*.5)); sizePic();
+  box.scrollLeft = cx*box.scrollWidth-box.clientWidth/2; box.scrollTop = cy*box.scrollHeight-box.clientHeight/2;
+}
+function closePic(){ const b = PV && PV.back; closeModal(); if(b && b.isConnected) b.focus(); }
+window.addEventListener("resize", sizePic);
+document.addEventListener("keydown", e=>{
+  if(!PV) return;
+  if(e.key==="Escape"){ e.preventDefault(); closePic(); } else if(e.key==="+"||e.key==="=") zoomPic(1); else if(e.key==="-") zoomPic(-1);
+  else if(e.key==="Tab"){ const f = [...document.querySelectorAll(".pic-view button")], k = f.indexOf(document.activeElement); e.preventDefault(); f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus(); }
+});
 window.EBANKS = window.EBANKS || [];
 let EB = [], EMAP = {};
 const EPASS = 0.6;   // an answer scoring < 60% counts as "weak" and returns in review
@@ -1796,7 +1899,7 @@ function buildEBanks(){
     b.qs = (b.questions||[]).map(src=>{
       const q = JSON.parse(JSON.stringify(src));
       q.block = b.id; q.week = q.week || lw[q.lec] || 0;
-      q.type = q.parts ? "MEQ" : "SEQ";
+      q.type = b.ospe ? "OSPE" : q.parts ? "MEQ" : "SEQ";
       if(!q.parts) q.parts = [{q:q.q, key:q.key||[]}];
       q.parts.forEach(p=>{ p.key = p.key||[]; p.marks = p.key.reduce((s,k)=>s+(+k[1]||0),0); });
       q.marks = q.parts.reduce((s,p)=>s+p.marks,0);
@@ -1827,7 +1930,7 @@ function epool(scope, f){
   f = f||{}; let qs = [];
   for(const b of EB){
     if(scope.block && scope.block!=="all"){ if(b.id!==scope.block) continue; }
-    else if(!!b.past !== !!scope.past) continue;
+    else if(ekind(b) !== skind(scope)) continue;
     qs = qs.concat(b.qs);
   }
   if(scope.week) qs = qs.filter(q=>inWk(q, scope.week));
@@ -1844,6 +1947,8 @@ function epool(scope, f){
   return qs;
 }
 function eScopeLabel(sc){
+  if(skind(sc)==="ospe"){ const b = ebank(sc.block); if(!b) return "All OSPE stations";
+    if(sc.lec){ const l = lecInfo(b, sc.lec); return b.short+" OSPE, "+weekTitle(b, l.week)+", "+l.title; } return b.short+" OSPE"+(sc.week?", "+weekTitle(b, sc.week):""); }
   if(!sc.block || sc.block==="all") return sc.past ? "All past exams" : "All blocks";
   const b = ebank(sc.block); let s = b ? b.short + (b.past?" past exams":"") : sc.block;
   if(sc.week) s += b && b.past ? ", "+weekTitle(b, sc.week) : ", week "+sc.week;
@@ -1857,20 +1962,20 @@ function renderEBlock(){
   const s = esummarize(b.qs), mis = b.qs.filter(eIsMistake).length;
   const subs = [...new Set(b.qs.map(q=>q.subj))].sort();
   const nS = b.qs.filter(q=>q.type==="SEQ").length, nM = b.qs.length-nS;
-  let h = `<div class="row small muted" style="margin-bottom:var(--space-2)"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}<i class=sep></i>SEQ/MEQ</div>
+  let h = `<div class="row small muted" style="margin-bottom:var(--space-2)"><a href="#" onclick="go('home');return false">Home</a> › ${b.past?"Past years › ":""}${esc(b.short)}<i class=sep></i>${b.ospe?"OSPE":"SEQ/MEQ"}</div>
    <div class="card" style="margin-bottom:var(--space-4)"><div class="row">${ring(s.pa,s.pc,80)}
      <div style="flex:1;min-width:200px"><div class="row" style="gap:var(--space-2)"><h1 style="margin:0">${esc(b.name)}</h1><span class="ver">v${esc(b.version)}</span></div>
-     <div class="muted small">${nS} SEQ<i class=sep></i>${nM} MEQ<i class=sep></i>${s.ans} attempted<i class=sep></i>average score ${s.avg}%</div>
+     <div class="muted small">${b.ospe?`${b.qs.length} stations<i class=sep></i>${b.lectures.length} labs`:`${nS} SEQ<i class=sep></i>${nM} MEQ`}<i class=sep></i>${s.ans} attempted<i class=sep></i>average score ${s.avg}%</div>
      <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:var(--space-3)">
-       <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice block</button>
+       <button class="btn pri" onclick="openESetup({block:'${b.id}'},'practice')"><i class=i-play></i> Practice ${b.ospe?"all":"block"}</button>
        <button class="btn" onclick="openESetup({block:'${b.id}'},'exam')"><i class=i-timer></i> Exam</button>
        <button class="btn" onclick="openESetup({block:'${b.id}'},'review')"><i class=i-rotate></i> Weak answers <span class="badge ${mis?'bad':'gray'}">${mis}</span></button>
-       <button class="btn" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export bank</button>
+       ${b.ospe?"":`<button class="btn" onclick="exportEBank('${b.id}')"><i class=i-download></i> Export bank</button>`}
      </div>
      <div style="margin-top:var(--space-3)" class="chips">
-       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['SEQ']})">SEQ only <span class="n">${nS}</span></span>
-       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['MEQ']})">MEQ only <span class="n">${nM}</span></span>
+       ${b.ospe?"":`<span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['SEQ']})">SEQ only <span class="n">${nS}</span></span>
+       <span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{type:['MEQ']})">MEQ only <span class="n">${nM}</span></span>`}
        ${subs.map(su=>`<span class="chip" onclick="openESetup({block:'${b.id}'},'practice',{subj:['${su}']})">${esc(SUBJECT_NAMES[su]||su)} <span class="n">${b.qs.filter(q=>q.subj===su).length}</span></span>`).join("")}</div>
    </div>`;
   const openW = LS.get("eopenWeeks."+b.id, [1]);
@@ -1879,7 +1984,7 @@ function renderEBlock(){
     const wq = b.qs.filter(q=>!w.n || inWk(q, w.n)), ws = esummarize(wq);
     h += `<div class="card week ${openW.includes(w.n)?'open':''}" style="margin-bottom:var(--space-4)">
       <div class="week-head" onclick="toggleEWeek('${b.id}',${w.n},this)">${ring(ws.pa,ws.pc,56)}
-        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${wq.length} questions<i class=sep></i>avg ${ws.avg}%</div></div>
+        <div class="info"><h3>${esc(w.title||"Week "+w.n)}</h3><div class="muted small">${wq.length} ${b.ospe?"stations":"questions"}<i class=sep></i>avg ${ws.avg}%</div></div>
         <button class="btn sm" onclick="event.stopPropagation();openESetup({block:'${b.id}',week:${w.n}},'practice')" ${wq.length?'':'disabled'}>Practice</button>
         <span class="chev"><i class=i-chev-r></i></span></div><div class="lecs list"><div class="in">`;
     let lastW = -1;
@@ -1888,8 +1993,8 @@ function renderEBlock(){
       const lq = b.qs.filter(q=>q.lec==l.n && (!b.past || inWk(q, w.n))), ls = esummarize(lq), lm = lq.filter(eIsMistake).length;
       const ns = lq.filter(q=>q.type==="SEQ").length, nm = lq.length-ns;
       h += `<div class="item">${ring(ls.pa, ls.pc, 46)}
-        <div class="info"><div>${l.n?`<b>L${l.n}</b> `:""}${esc(l.title)}</div>
-        <div class="muted small">${esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject?"<i class=sep></i>":""}${lq.length ? ns+" SEQ"+(nm?"<i class=sep></i>"+nm+" MEQ":"")+"<i class=sep></i>avg "+ls.avg+"%" : "coming soon"}${lm?`<i class=sep></i><span style="color:var(--bad)">${lm} weak</span>`:""}</div></div>
+        <div class="info"><div>${l.n?`<b>${b.ospe?labName(b,l):"L"+l.n}</b> `:""}${esc(l.title)}</div>
+        <div class="muted small">${b.ospe?"":esc(SUBJECT_NAMES[l.subject]||l.subject||"")}${l.subject&&!b.ospe?"<i class=sep></i>":""}${lq.length ? (b.ospe?lq.length+" stations":ns+" SEQ"+(nm?"<i class=sep></i>"+nm+" MEQ":""))+"<i class=sep></i>avg "+ls.avg+"%" : "coming soon"}${lm?`<i class=sep></i><span style="color:var(--bad)">${lm} weak</span>`:""}</div></div>
         <button class="btn sm" ${lq.length?'':'disabled'} onclick="openESetup({block:'${b.id}',week:${b.past?w.n:l.week},lec:${l.n}},'practice')">Start</button></div>`;
     }
     h += `</div></div></div>`;
@@ -1912,20 +2017,20 @@ function openESetup(scope, mode, preset){
 function renderESetup(){
   const sc = ESETUP.scope, base = epool(sc, {}), subs = [...new Set(base.map(q=>q.subj))].sort();
   const list = epool(sc, ESETUP), n = list.length, b = sc.block && sc.block!=="all" ? ebank(sc.block) : null;
-  const past = b ? !!b.past : !!sc.past, eblocks = EB.filter(x=>!!x.past === past);
+  const kind = skind(sc), past = kind==="past", ospe = kind==="ospe", eblocks = EB.filter(x=>ekind(x)===kind);
   const chip = (arr, v, label) => `<span class="chip ${ESETUP[arr].includes(v)?'on':''}" onclick="eToggleArr('${arr}','${v}')">${esc(label)}</span>`;
   const pickN = Math.min(ESETUP.count, n), marks = list.slice(0, pickN).reduce((s,q)=>s+q.marks,0);
   $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal card">
-   <div class="row"><h2 style="margin:0;flex:1">Start SEQ / MEQ session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
+   <div class="row"><h2 style="margin:0;flex:1">Start ${ospe?"OSPE":"SEQ / MEQ"} session</h2><button class="icon-btn" aria-label="Close" title="Close" onclick="closeModal()"><i class=i-x></i></button></div>
    <label class="f">Mode</label>
    <div class="seg">${["practice","exam","review"].map(m=>`<button class="${ESETUP.mode===m?'on':''}" onclick="eSetMode('${m}')">${{practice:"Practice (model answer after each)",exam:"Exam (timed, mark at the end)",review:"Weak answers"}[m]}</button>`).join("")}</div>
    <div class="row" style="align-items:flex-end;margin-top:var(--space-1)">
-     <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="es-blk">Block</label><select id="es-blk" onchange="ESETUP.scope={block:this.value,past:${past}};renderESetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${eblocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
-     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="es-wk">${past?"Exam":"Week"}</label><select id="es-wk" onchange="ESETUP.scope.week=+this.value||null;ESETUP.scope.lec=null;renderESetup()"><option value="">${past?"All exams":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
-     <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="es-lec">Lecture</label><select id="es-lec" onchange="ESETUP.scope.lec=this.value===''?null:+this.value;renderESetup()"><option value="">All lectures</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
+     <div class="field" style="flex:1;min-width:150px;max-width:220px"><label class="f sub" for="es-blk">Block</label><select id="es-blk" onchange="ESETUP.scope={block:this.value,past:${past},ospe:${ospe}};renderESetup()"><option value="all">${past?"All past exams":"All blocks"}</option>${eblocks.map(x=>`<option value="${x.id}" ${sc.block===x.id?'selected':''}>${esc(x.short)}${past?" (past)":""}</option>`).join("")}</select></div>
+     ${b?`<div class="field" style="flex:1;min-width:140px;max-width:200px"><label class="f sub" for="es-wk">${past?"Exam":ospe?"Subject":"Week"}</label><select id="es-wk" onchange="ESETUP.scope.week=+this.value||null;ESETUP.scope.lec=null;renderESetup()"><option value="">${past?"All exams":ospe?"All subjects":"All weeks"}</option>${b.weeks.map(w=>`<option value="${w.n}" ${sc.week==w.n?'selected':''}>${esc(w.title||"Week "+w.n)}</option>`).join("")}</select></div>
+     <div class="field" style="flex:2;min-width:200px"><label class="f sub" for="es-lec">${ospe?"Lab":"Lecture"}</label><select id="es-lec" onchange="ESETUP.scope.lec=this.value===''?null:+this.value;renderESetup()"><option value="">${ospe?"All labs":"All lectures"}</option>${lecsFor(b, sc.week, b.qs).map(l=>`<option value="${l.n}" ${sc.lec!=null&&sc.lec==l.n?'selected':''}>${ospe?(sc.week?labName(b,l)+": ":""):l.n?"L"+l.n+" ":""}${esc(l.title)}</option>`).join("")}</select></div>`:""}
    </div>
-   <label class="f">Question type</label><div class="chips">${chip("type","SEQ","SEQ / SAQ (short essay)")}${chip("type","MEQ","MEQ (case, step by step)")}</div>
-   <label class="f" for="e-count">Number of questions <span class="muted small">(${n} available)</span></label>
+   ${ospe?"":`<label class="f">Question type</label><div class="chips">${chip("type","SEQ","SEQ / SAQ (short essay)")}${chip("type","MEQ","MEQ (case, step by step)")}</div>`}
+   <label class="f" for="e-count">Number of ${ospe?"stations":"questions"} <span class="muted small">(${n} available)</span></label>
    <div class="row"><input id="e-count" type="number" min="1" max="200" value="${ESETUP.count}" style="max-width:120px" onchange="ESETUP.count=Math.max(1,+this.value||1);renderESetup()">
      <span class="chip" onclick="ESETUP.count=${n||1};renderESetup()">All (${n})</span></div>
    ${ESETUP.mode==="exam"?`<p class="muted small">Timer: ${S.timerOn ? S.eMinPerMark+" min per mark (≈ "+fmtTime(marks*S.eMinPerMark*60)+" for about "+marks+" marks)" : "off (stopwatch only)"}. Change it in Settings. You write all answers first, then mark yourself against the model answers.</p>`:""}
@@ -1933,11 +2038,11 @@ function renderESetup(){
    ${ESETUP.more?`<div class="${ESETUP._anim?'reveal':''}">
    <label class="f">Subject</label><div class="chips">${subs.map(s=>chip("subj", s, SUBJECT_NAMES[s]||s)).join("") || '<span class="muted">None</span>'}</div>
    <label class="f">Difficulty</label><div class="chips">${DIFFS.map(d=>chip("diff", d, d)).join("")}</div>
-   ${styleChips(ESETUP, "renderESetup")}
+   ${ospe?"":styleChips(ESETUP, "renderESetup")}
    <label class="f">Questions to include</label>
    <div class="chips">${[["all","All"],["unanswered","Not attempted"],["mistakes","Weak answers"],["starred","Starred"],["flagged","Flagged"]].concat(past?[["repeated","Repeated in exams"]]:[]).map(([v,l])=>`<span class="chip ${ESETUP.only===v?'on':''}" onclick="ESETUP.only='${v}';renderESetup()">${l}</span>`).join("")}</div></div>`:""}
    <div class="mfoot"><button class="btn" onclick="closeModal()">Cancel</button><span class="sp"></span>
-     <button class="btn pri" ${n?'':'disabled'} onclick="startESession()">Start ${pickN} question${pickN==1?'':'s'} <i class=i-chev-r></i></button></div>
+     <button class="btn pri" ${n?'':'disabled'} onclick="startESession()">Start ${pickN} ${ospe?"station":"question"}${pickN==1?'':'s'} <i class=i-chev-r></i></button></div>
   </div></div>`;
   ESETUP._anim = false;
 }
@@ -1950,7 +2055,7 @@ function eWeighted(qs, n){
   const keyed = qs.map(q=>{ const st=estat(q); const w = st&&st.mis ? 5 : (!st||!st.s) ? 2 : 1; return {q, k:Math.pow(Math.random(), 1/w)}; });
   keyed.sort((a,b)=>b.k-a.k); return keyed.slice(0,n).map(x=>x.q);
 }
-function eNewItem(q){ return {id:q.id, ans:q.parts.map(()=>""), tick:q.parts.map(p=>p.key.map(()=>false)), open:1, rev:0, rec:false}; }
+function eNewItem(q){ return {id:q.id, ans:q.parts.map(()=>""), tick:q.parts.map(p=>p.key.map(()=>false)), open: q.type==="OSPE" ? q.parts.length : 1, rev:0, rec:false}; }
 function startESession(){
   const qs = epool(ESETUP.scope, ESETUP), n = Math.min(ESETUP.count, qs.length);
   let pick = (ESETUP.mode==="practice" && S.weighted && ESETUP.only==="all") ? eWeighted(qs, n) : shuffle(qs.slice()).slice(0, n);
@@ -1981,7 +2086,7 @@ function renderEQuiz(){
   const it = ESES.items[ESES.idx], q = EMAP[it.id];
   if(!q){ ESES.items.splice(ESES.idx,1); if(!ESES.items.length){ LS.del("esession"); return go("home"); } ESES.idx=Math.min(ESES.idx,ESES.items.length-1); return renderEQuiz(); }
   const b = ebank(q.block), l = lecInfo(b, q.lec), st = estat(q)||{};
-  const ph = ESES.phase, writing = ph==="write", marking = ph==="mark", practice = ph==="practice";
+  const ospe = q.type==="OSPE", ph = ESES.phase, writing = ph==="write", marking = ph==="mark", practice = ph==="practice";
   const done = ESES.items.filter(x=> marking ? x.marked : (practice ? x.rev>=EMAP[x.id].parts.length : x.ans.some(a=>a.trim()))).length;
   let h = `<div class="qtop">
      <button class="btn sm danger" onclick="eQuit()"><i class=i-x></i> ${writing?"Quit":"End"}</button>
@@ -1995,23 +2100,24 @@ function renderEQuiz(){
        <span class="sp"></span>
        <button class="icon-btn ${st.star?'toggle-on':''}" title="Star (important)" onclick="eToggleStat('${q.id}','star')">${st.star?"<i class=i-star-on></i>":"<i class=i-star></i>"}</button>
        <button class="icon-btn ${st.flag?'flag-on':''}" title="Flag (I think it's wrong)" onclick="eToggleStat('${q.id}','flag')">${st.flag?"<i class=i-flag-on></i>":"<i class=i-flag></i>"}</button></div>
-     ${pastExamBox(b,q)}${q.stem?`<div class="stem">${hang(q.stem)}</div>`:""}`;
+     ${ospe?`<div class="station${q.img?"":" text"}${isWide(q.img)?" wide":""}">${picBox(b,q)}<div class="qs">`:""}${pastExamBox(b,q)}${q.stem?`<div class="stem">${hang(q.stem)}</div>`:""}`;
   const shown = marking ? q.parts.length : it.open;
   for(let i=0;i<shown;i++){
     const p = q.parts[i];
     const revealed = marking || (practice && i < it.rev);
-    const locked = revealed || (writing && i < it.open-1);
-    h += `<div class="part">${q.type==="MEQ"?`<div class="small muted">Part ${i+1} of ${q.parts.length}<i class=sep></i>${p.marks} marks</div>`:""}
+    const locked = revealed || (writing && !ospe && i < it.open-1);
+    h += `<div class="part">${q.type==="MEQ"||(ospe&&q.parts.length>1)?`<div class="small muted">${ospe?"Question":"Part"} ${i+1} of ${q.parts.length}<i class=sep></i>${p.marks} mark${p.marks==1?"":"s"}</div>`:""}
       <div class="part-q">${hang(p.q)}</div>`;
     if(marking) h += it.ans[i].trim() ? `<div class="small muted">Your answer:</div><div class="myans">${esc(it.ans[i])}</div>` : `<div class="small muted" style="margin:var(--space-2) 0">(no answer written)</div>`;
-    else h += `<textarea class="essay-ta" placeholder="${locked?'':'Write your answer here (points are fine)…'}" ${locked?'disabled':''} oninput="eInput(${i},this.value)">${esc(it.ans[i])}</textarea>`;
+    else h += `<textarea class="essay-ta"${ospe?` aria-label="Answer to question ${i+1}" rows="${Math.min(6, Math.max(2, p.key.length))}"`:""} placeholder="${locked?'':'Write your answer here (points are fine)…'}" ${locked?'disabled':''} oninput="eInput(${i},this.value)">${esc(it.ans[i])}</textarea>`;
     if(revealed){
       const pe = p.key.reduce((s,k,j)=>s+(it.tick[i][j]?(+k[1]||0):0),0);
       h += `<div class="model"><div class="row" style="justify-content:space-between"><b>Model answer: key points</b><span class="small muted">tick what you covered</span></div>
         ${p.key.map((k,j)=>`<label class="kp ${it.tick[i][j]?'on':''}"><input type="checkbox" ${it.tick[i][j]?'checked':''} onchange="eTick(${i},${j})"><span class="t">${esc(k[0])}</span><span class="m">${k[1]} mark${k[1]==1?'':'s'}</span></label>`).join("")}
         <div class="scoreline">Part score: ${pe} / ${p.marks}</div></div>`;
     }
-    if(practice && i===it.rev && i===it.open-1){
+    if(ospe){ if(practice && !it.rev && i===q.parts.length-1) h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer${q.parts.length>1?"s":""}</button></div>`; }
+    else if(practice && i===it.rev && i===it.open-1){
       h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer</button></div>`;
     } else if(practice && i===it.open-1 && i<it.rev && it.open<q.parts.length){
       h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eNextPart()">Next part <i class=i-chev-r></i></button></div>`;
@@ -2023,10 +2129,12 @@ function renderEQuiz(){
   if((practice && it.rev>=q.parts.length) || marking){
     const s = escore(it,q), p = Math.round(s.frac*100);
     h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:var(--space-4)"><b>Total: ${s.earned} / ${s.total} (${p}%)</b>. ${s.frac>=EPASS?"Good answer":"Weak answer, it will come back in review"}</div>`;
+    if(q.note) h += `<div class="small muted" style="margin-top:var(--space-3)"><b>Note:</b> ${esc(q.note)}</div>`;
   }
+  if(ospe) h += `</div></div>`;
   h += `<div class="src">${srcText(b,q)}</div></div>`;
   if(!practice){
-    h += `<div class="card" style="margin-top:var(--space-4)"><div class="small muted">Jump to question</div><div class="qnav">${ESES.items.map((x,i)=>`<button class="${(marking?x.marked:x.ans.some(a=>a.trim()))?'ans':''} ${i===ESES.idx?'cur':''}" onclick="eGoto(${i})">${i+1}</button>`).join("")}</div></div>`;
+    h += `<div class="card" style="margin-top:var(--space-4)"><div class="small muted">Jump to ${ospe?"station":"question"}</div><div class="qnav">${ESES.items.map((x,i)=>`<button class="${(marking?x.marked:x.ans.some(a=>a.trim()))?'ans':''} ${i===ESES.idx?'cur':''}" onclick="eGoto(${i})">${i+1}</button>`).join("")}</div></div>`;
   }
   $("#app").innerHTML = h;
   const last = ESES.idx >= ESES.items.length-1;
@@ -2049,14 +2157,16 @@ function eStartTimer(){
   tick(); TIMER = setInterval(tick, 1000);
 }
 function eInput(i, v){ ESES.items[ESES.idx].ans[i] = v; clearTimeout(eInput._t); eInput._t = setTimeout(saveESes, 400); }
-function eReveal(i){ const it = ESES.items[ESES.idx]; it.rev = i+1; saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const m=document.querySelectorAll(".model"); if(m.length) flash(m[m.length-1], "reveal"); }
+function eReveal(i){ const it = ESES.items[ESES.idx]; it.rev = i+1; saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const m=document.querySelectorAll(".model");
+  if(EMAP[it.id].type==="OSPE"){ const el = document.querySelector(".qs .part"); if(el){ m.forEach(x=>flash(x, "reveal")); if(el.getBoundingClientRect().top < 80) scrollTo(0, Math.max(0, scrollY + el.getBoundingClientRect().top - 88)); } return; }
+  if(m.length) flash(m[m.length-1], "reveal"); }
 function eNextPart(){ const it = ESES.items[ESES.idx]; it.open++; saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const p=document.querySelectorAll(".part"); if(p.length){ const el=p[p.length-1]; flash(el, "reveal"); if(el.getBoundingClientRect().bottom > innerHeight-90) el.scrollIntoView({behavior:"smooth", block:"nearest"}); } }
 function eTick(i, j){ const it = ESES.items[ESES.idx]; it.tick[i][j] = !it.tick[i][j]; if(it.rec){ it.rec=false; const st=estat(EMAP[it.id]); if(st) st.s--; } saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); }
 function eNav(d){ eCommit(ESES.items[ESES.idx]); ESES.idx = Math.max(0, Math.min(ESES.items.length-1, ESES.idx+d)); saveESes(); scrollTo(0,0); renderEQuiz(); }
 function eGoto(i){ eCommit(ESES.items[ESES.idx]); ESES.idx = i; saveESes(); scrollTo(0,0); renderEQuiz(); }
 function eToggleStat(id, key){ const q=EMAP[id]; const st=ensureEStat(q); st[key]=!st[key]; saveEProg(q.block); toast(key==="star"?(st.star?"Starred":"Unstarred"):(st.flag?"Flagged as possibly wrong":"Flag removed")); renderEQuiz(); }
 function eSubmit(auto){
-  if(!auto){ const empty = ESES.items.filter(x=>!x.ans.some(a=>a.trim())).length; if(!confirm((empty? empty+" question(s) have no answer. ":"")+"Submit and start marking? You can't change your answers after this.")) return; }
+  if(!auto){ const empty = ESES.items.filter(x=>!x.ans.some(a=>a.trim())).length; if(!confirm((empty? empty+" "+(eSesName(ESES)==="OSPE"?"station":"question")+"(s) have no answer. ":"")+"Submit and start marking? You can't change your answers after this.")) return; }
   ESES.elapsed = (Date.now()-ESES.start)/1000; ESES.phase = "mark"; ESES.idx = 0;
   if(TIMER){ clearInterval(TIMER); TIMER=null; }
   saveESes(); scrollTo(0,0); renderEQuiz();
@@ -2082,34 +2192,34 @@ function eFinish(){
 /* ---------- essay results ---------- */
 function renderEResults(){
   const r = LS.get("elastResult", null); if(!r) return go("home");
-  const items = r.items.filter(x=>EMAP[x.id]), sc = pct(r.earned, r.total);
+  const items = r.items.filter(x=>EMAP[x.id]), sc = pct(r.earned, r.total), ospe = eSesName(r)==="OSPE";
   const group = (keyFn, labelFn) => { const m={}; for(const x of items){ const q=EMAP[x.id], k=keyFn(q); (m[k]=m[k]||{label:labelFn(q),n:0,c:0}); m[k].n+=x.total; m[k].c+=x.earned; } return Object.values(m).sort((a,b)=>a.c/a.n-b.c/b.n); };
   const tbl = rows => `<table class="t">${rows.map(g=>{const p=pct(g.c,g.n);return `<tr><td>${esc(g.label)}</td><td style="width:80px">${g.c}/${g.n}</td><td style="width:34%"><div class="bar"><div style="width:${p}%;background:var(${p>=75?'--ok':p>=50?'--warn':'--bad'})"></div></div></td><td style="width:50px;text-align:right">${p}%</td></tr>`}).join("")}</table>`;
   const weak = items.filter(x=>x.total && x.earned/x.total < EPASS);
   $("#app").innerHTML = `<div class="card"><div class="row" style="gap:var(--space-5)">
-     <div><div class="muted small">SEQ/MEQ ${r.mode==="exam"?"exam":"practice"}<i class=sep></i>${esc(eScopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
+     <div><div class="muted small">${eSesName(r)} ${r.mode==="exam"?"exam":"practice"}<i class=sep></i>${esc(eScopeLabel(r.scope))}</div><div class="big" style="color:var(${sc>=75?'--ok':sc>=50?'--warn':'--bad'})">${sc}%</div></div>
      <div class="stats" style="flex:1">
        <div class="stat"><div class="muted small">Marks</div><div class="v">${r.earned} / ${r.total}</div></div>
        <div class="stat"><div class="muted small">Time taken</div><div class="v">${fmtTime(r.time)}</div></div>
-       <div class="stat"><div class="muted small">Questions</div><div class="v">${items.length}</div></div>
+       <div class="stat"><div class="muted small">${ospe?"Stations":"Questions"}</div><div class="v">${items.length}</div></div>
        <div class="stat"><div class="muted small">Weak (&lt;60%)</div><div class="v" style="color:var(--bad)">${weak.length}</div></div></div></div>
      <div class="row" style="margin-top:var(--space-4)"><button class="btn pri" onclick="go('home')">Home</button>
        ${weak.length?`<button class="btn" onclick="eRetry(${esc(JSON.stringify(weak.map(x=>x.id)))})"><i class=i-rotate></i> Retry the ${weak.length} weak</button>`:""}
        <button class="btn" onclick="go('ereview')">Review my answers</button></div></div>
-   <h2>Weakest lectures</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>q.block+" L"+q.lec+": "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
+   <h2>Weakest ${ospe?"labs":"lectures"}</h2><div class="card">${tbl(group(q=>q.block+"-"+q.lec, q=>ospe ? weekTitle(ebank(q.block), q.week)+": "+lecInfo(ebank(q.block), q.lec).title : q.block+" L"+q.lec+": "+lecInfo(ebank(q.block), q.lec).title).slice(0,8))}</div>
    <h2>By subject</h2><div class="card">${tbl(group(q=>q.subj, q=>SUBJECT_NAMES[q.subj]||q.subj))}</div>
-   <h2>Direct vs case scenarios</h2><div class="card">${tbl(group(q=>isCase(q)?"case":"direct", q=>isCase(q)?"Case scenarios":"Direct questions"))}</div>`;
+   ${ospe?"":`<h2>Direct vs case scenarios</h2><div class="card">${tbl(group(q=>isCase(q)?"case":"direct", q=>isCase(q)?"Case scenarios":"Direct questions"))}</div>`}`;
 }
 function eRetry(ids){
-  ESES = {scope:{block:"all"}, mode:"practice", items: ids.filter(id=>EMAP[id]).map(id=>eNewItem(EMAP[id])), idx:0, start:Date.now(), elapsed:0, limit:0, phase:"practice"};
+  ESES = {scope:{block:"all", ospe:(EMAP[ids[0]]||{}).type==="OSPE"}, mode:"practice", items: ids.filter(id=>EMAP[id]).map(id=>eNewItem(EMAP[id])), idx:0, start:Date.now(), elapsed:0, limit:0, phase:"practice"};
   LS.set("esession", ESES); go("equiz");
 }
 function renderEReviewList(){
   const r = LS.get("elastResult", null); if(!r) return go("home");
   let h = `<div class="row"><button class="btn sm" onclick="go('eresults')"><i class=i-arrow-l></i> Back to results</button></div><h2>My answers vs model answers</h2>`;
   r.items.forEach((x,n)=>{ const q=EMAP[x.id]; if(!q) return; const b=ebank(q.block);
-    h += `<div class="card" style="margin-bottom:var(--space-3)"><div class="small muted">${n+1}. ${q.type}<i class=sep></i>${tagText(b,q)}<i class=sep></i>${b.past?srcNote(q):"slide "+esc(q.slide||"not given")}<i class=sep></i><b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
-     ${q.stem?`<div class="stem small">${esc(q.stem)}</div>`:""}
+    h += `<div class="card" style="margin-bottom:var(--space-3)"><div class="small muted">${n+1}. ${q.type}<i class=sep></i>${tagText(b,q)}<i class=sep></i>${b.past?srcNote(q):(b.ospe?"page ":"slide ")+esc(q.slide||"not given")}<i class=sep></i><b style="color:var(${x.earned/x.total>=EPASS?'--ok':'--bad'})">${x.earned}/${x.total}</b></div>
+     ${picBox(b,q)}${q.stem?`<div class="stem small">${esc(q.stem)}</div>`:""}
      ${q.parts.map((p,i)=>`<div class="part"><div class="part-q">${hang(p.q)}</div>
         ${(x.ans[i]||"").trim()?`<div class="myans">${esc(x.ans[i])}</div>`:`<div class="small muted">(no answer written)</div>`}
         <div class="model small">${p.key.map((k,j)=>`<div style="padding:var(--space-half) 0;${x.tick[i][j]?'color:var(--ok);font-weight:600':''}">${x.tick[i][j]?'<i class=i-check></i>':'<i class=i-circle></i>'} ${esc(k[0])} <span class="muted">(${k[1]})</span></div>`).join("")}</div></div>`).join("")}</div>`; });
@@ -2752,19 +2862,21 @@ const ICO = {
   home:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   mcq:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
   seq:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
+  ospe:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>',
   past:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
 };
 function railIco(label){ const s = document.querySelector('header.top [aria-label="'+label+'"] svg'); return s ? s.outerHTML : ""; }
 function paintRail(){
   const el = document.getElementById("rail"); if(!el || typeof BANKS==="undefined") return;
   const ebs = (typeof EB!=="undefined") ? EB : [];
-  const main = BANKS.find(b=>!b.past), emain = ebs.find(b=>!b.past), past = BANKS.find(b=>b.past) || ebs.find(b=>b.past);
+  const main = BANKS.find(b=>!b.past), emain = ebs.find(b=>!b.past && !b.ospe), osp = ebs.find(b=>b.ospe), past = BANKS.find(b=>b.past) || ebs.find(b=>b.past);
   const v = VIEW.name, id = VIEW.id;
   const items = [
     ["Home", ICO.home, "go('home')", v==="home"],
     "sep",
     main && ["MCQ", ICO.mcq, `go('block',{id:'${main.id}'})`, v==="block" && id===main.id],
     emain && ["SEQ / MEQ", ICO.seq, `go('eblock',{id:'${emain.id}'})`, v==="eblock" && id===emain.id],
+    osp && ["OSPE", ICO.ospe, `go('eblock',{id:'${osp.id}'})`, v==="eblock" && id===osp.id],
     past && ["Past years", ICO.past, `go('${BANKS.some(b=>b.id===past.id)?"block":"eblock"}',{id:'${past.id}'})`, (v==="block"||v==="eblock") && id===past.id],
     "sep",
     ["Mistakes", railIco("Review my mistakes"), "openSetup({block:'all'},'review')", false],
@@ -2780,9 +2892,9 @@ function paintSide(){
   if(!window.matchMedia || !matchMedia("(min-width:1440px)").matches){ if(el.innerHTML) el.innerHTML = ""; return; }
   if(!BANKS.length){ el.innerHTML = `<div class="card" role="status" aria-label="Loading"><div class="sk sk-line w40"></div><div class="sk sk-num" style="margin-top:var(--space-3)"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50"></div><div class="sk sk-btn" style="width:100%;margin-top:var(--space-4)"></div></div><div class="card"><div class="sk sk-line w50"></div><div class="sk sk-line w70"></div><div class="sk sk-line w60"></div><div class="sk sk-line w70"></div></div>`; return; }
   const t0 = new Date(); t0.setHours(0,0,0,0); const since = t0.getTime();
-  let today = 0, todayOk = 0, eToday = 0;
+  let today = 0, todayOk = 0, eToday = 0, oToday = 0;
   for(const b of BANKS){ const p = prog(b.id); for(const k in p.q){ const st = p.q[k]; if((st.t||0) >= since){ today++; if(st.last) todayOk++; } } }
-  if(typeof EB!=="undefined") for(const b of EB){ const p = eprog(b.id); for(const k in p.q){ if((p.q[k].t||0) >= since) eToday++; } }
+  if(typeof EB!=="undefined") for(const b of EB){ const p = eprog(b.id); for(const k in p.q){ if((p.q[k].t||0) >= since){ if(b.ospe) oToday++; else eToday++; } } }
   const lecBanks = BANKS.filter(b=>!b.past), all = lecBanks.flatMap(b=>b.qs), sm = summarize(all);
   const rows = [];
   for(const b of lecBanks) for(const l of b.lectures){
@@ -2794,12 +2906,12 @@ function paintSide(){
   const resume = LS.get("session", null), eres = LS.get("esession", null);
   let cont;
   if(resume && resume.items && resume.idx < resume.items.length && !resume.done) cont = `<button class="btn" onclick="resumeSession()"><i class=i-play></i> Resume MCQ</button>`;
-  else if(eres && eres.items && eres.items.length) cont = `<button class="btn" onclick="resumeESession()"><i class=i-play></i> Resume SEQ/MEQ</button>`;
+  else if(eres && eres.items && eres.items.length) cont = `<button class="btn" onclick="resumeESession()"><i class=i-play></i> Resume ${eSesName(eres)}</button>`;
   else if(mis) cont = `<button class="btn" onclick="openSetup({block:'all'},'review')"><i class=i-rotate></i> Review ${mis} mistake${mis===1?"":"s"}</button>`;
   else cont = `<button class="btn" onclick="openSetup({block:'all'},'practice')"><i class=i-play></i> Start practice</button>`;
   el.innerHTML = `<div class="card"><div class="side-h">Today</div>
-      <div class="side-big">${today + eToday}</div>
-      <div class="muted small">${today} MCQ (lectures and past years)${eToday?`<i class=sep></i>${eToday} SEQ/MEQ`:""} answered today${today?`<i class=sep></i>${pct(todayOk, today)}% correct`:""}</div>
+      <div class="side-big">${today + eToday + oToday}</div>
+      <div class="muted small">${today} MCQ (lectures and past years)${eToday?`<i class=sep></i>${eToday} SEQ/MEQ`:""}${oToday?`<i class=sep></i>${oToday} OSPE`:""} answered today${today?`<i class=sep></i>${pct(todayOk, today)}% correct`:""}</div>
       <div class="side-sep"></div>
       <div class="muted small">Lectures: ${sm.ans} of ${sm.n} MCQs answered${sm.ans?`<i class=sep></i>${pct(sm.cor, sm.ans)}% correct`:""}</div>
       <div class="side-act">${cont}</div></div>
