@@ -914,7 +914,7 @@ html.pv-open{overflow:hidden}
 <script>
 "use strict";
 /* ============================== constants & storage ============================== */
-const APP_VERSION = "1.8";
+const APP_VERSION = "1.9";
 const P = "mcqseq.";              // localStorage prefix (separate from the MCQ-only app)
 const LETTERS = ["a","b","c","d","e"];
 const SUBJECT_NAMES = {anatomy:"Anatomy",histology:"Histology",physiology:"Physiology",biochemistry:"Biochemistry",microbiology:"Microbiology",
@@ -1343,7 +1343,7 @@ function ospeSection(){
   const all = bs.flatMap(b=>b.qs), sm = esummarize(all), weak = all.filter(eIsMistake).length;
   let h = `<div class="track-head"><h2>OSPE</h2></div>
    <div class="card"><div class="row">${ring(sm.pa, sm.pc, 70)}<div style="flex:1;min-width:150px">
-     <div>Look at the picture, then write your answers.</div>
+     <div>Look at the picture and write your answers. They are marked by meaning, not exact words.</div>
      <div class="muted small">${all.length} stations<i class=sep></i>${all.reduce((n,q)=>n+q.parts.length,0)} questions<i class=sep></i>${sm.ans} attempted<i class=sep></i>avg score ${sm.avg}%</div>
      <div class="legend"><span><i style="background:color-mix(in srgb,var(--pri) 40%,var(--card2))"></i>attempted</span><span><i style="background:var(--ok)"></i>score</span></div></div></div>
      <div class="row" style="margin-top:var(--space-3)">
@@ -2112,11 +2112,11 @@ function renderEQuiz(){
     else h += `<textarea class="essay-ta"${ospe?` aria-label="Answer to question ${i+1}" rows="${Math.min(6, Math.max(2, p.key.length))}"`:""} placeholder="${locked?'':'Write your answer here (points are fine)…'}" ${locked?'disabled':''} oninput="eInput(${i},this.value)">${esc(it.ans[i])}</textarea>`;
     if(revealed){
       const pe = p.key.reduce((s,k,j)=>s+(it.tick[i][j]?(+k[1]||0):0),0);
-      h += `<div class="model"><div class="row" style="justify-content:space-between"><b>Model answer: key points</b><span class="small muted">tick what you covered</span></div>
+      h += `<div class="model"><div class="row" style="justify-content:space-between"><b>Model answer: key points</b><span class="small muted">${ospe?"marked by meaning":"tick what you covered"}</span></div>
         ${p.key.map((k,j)=>`<label class="kp ${it.tick[i][j]?'on':''}"><input type="checkbox" ${it.tick[i][j]?'checked':''} onchange="eTick(${i},${j})"><span class="t">${esc(k[0])}</span><span class="m">${k[1]} mark${k[1]==1?'':'s'}</span></label>`).join("")}
         <div class="scoreline">Part score: ${pe} / ${p.marks}</div></div>`;
     }
-    if(ospe){ if(practice && !it.rev && i===q.parts.length-1) h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer${q.parts.length>1?"s":""}</button></div>`; }
+    if(ospe){ if(practice && !it.rev && i===q.parts.length-1) h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Check my answer${q.parts.length>1?"s":""}</button></div>`; }
     else if(practice && i===it.rev && i===it.open-1){
       h += `<div class="row" style="margin-top:var(--space-3)"><button class="btn pri" onclick="eReveal(${i})"><i class=i-eye></i> Show model answer</button></div>`;
     } else if(practice && i===it.open-1 && i<it.rev && it.open<q.parts.length){
@@ -2129,6 +2129,7 @@ function renderEQuiz(){
   if((practice && it.rev>=q.parts.length) || marking){
     const s = escore(it,q), p = Math.round(s.frac*100);
     h += `<div class="explain ${s.frac>=EPASS?'ok':'bad'}" style="margin-top:var(--space-4)"><b>Total: ${s.earned} / ${s.total} (${p}%)</b>. ${s.frac>=EPASS?"Good answer":"Weak answer, it will come back in review"}</div>`;
+    if(ospe) h += `<div class="small muted" style="margin-top:var(--space-3)">Your words do not have to match the model answer. If a point was marked wrongly, tap it to change it.</div>`;
     if(q.note) h += `<div class="small muted" style="margin-top:var(--space-3)"><b>Note:</b> ${esc(q.note)}</div>`;
   }
   if(ospe) h += `</div></div>`;
@@ -2156,8 +2157,99 @@ function eStartTimer(){
   };
   tick(); TIMER = setInterval(tick, 1000);
 }
+/* OSPE marking by meaning: a typed answer gets the point when it holds the key idea, in any words or order.
+   Each key point may carry a rule (3rd item): alternatives by /, "all of" by space, "any of" by |, ~x = x is denied, !x = not beside x, !!x = nowhere,
+   @ = labelled answers only, = : both words in the same phrase (% : or the same sentence), * : ignore the label. Synonyms, abbreviations and typing mistakes are handled here. */
+const MK_WORDS = [["one|single|uni layered","1"],["two|double|bi layered","2"],["three","3"],["four","4"],["five","5"],["six","6"],["seven","7"],["eight","8"],["nine","9"],["ten","10"],
+  ["ach","acetylcholine"],["adr|epi","adrenaline"],["iso|isoproterenol","isoprenaline"],["nic|nsd|nld","nicotine"],["pe","phenylephrine"],["rer","rough endoplasmic reticulum"],["em","electron microscope"],["lm","light microscope"],
+  ["bm","basement membrane"],["rbcs?|erythrocytes?|red blood cells?|red cells?|red blood corpuscles?","rbc"],["h ?& ?e|h and e|h\\/e","hematoxylin eosin"],["h2o2","hydrogen peroxide"],["bp","blood pressure"],
+  ["1ry","primary"],["2ry","secondary"],["lf","lactose fermenter"],["nlf","non lactose fermenter"],["non ?lactose","non lactose"],["non ?ferment(\\w*)","non ferment$1"],["grey","gray"],["cent(?:re|er)s?","center"],
+  ["inter neurons?|interneurones?","interneuron"],["pre ?gang","pregang"],["post ?gang","postgang"],["pre ganglionic","preganglionic"],["post ganglionic","postganglionic"],["mono synaptic","monosynaptic"],["poly synaptic","polysynaptic"],
+  ["ageing","aging"],["disappears?|vanish(?:es|ed)?|gone","lost"],["doesn ?t|don ?t|isn ?t|aren ?t|didn ?t|can ?t|cannot|won ?t|wasn ?t|couldn ?t","not"],["w\\/o","without"]].map(([a,b])=>[new RegExp("(^|[^a-z0-9])(?:"+a+")(?![a-z0-9])","g"), "$1"+b]);
+const MK_NEG = new Set(["no","not","non","never","without","lack","lacks","lacking","absence","neither","nor"]), MK_STOP = new Set(["after","because","but","with","when","then","if","since","while","so","and","due","although","only"]);
+const MK_LOST = /^(absent|lost|loss|missing|abolish|none|zero)/;
+function mkNorm(t){
+  t = String(t||"").replace(/\bORs?\b/g, "operating room").replace(/\bIRs?\b/g, "isolation room").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/α/g," alpha ").replace(/β|ß/g," beta ").replace(/γ/g," gamma ").replace(/[µμ]/g,"u").replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)).replace(/[’'`]/g," ").replace(/\+ ?ve\b|\(\+\)/g," positive ").replace(/[-–] ?ve\b|\(-\)/g," negative ").replace(/\bgram ?\+/g,"gram positive ").replace(/\bgram ?-(?=\s|$)/g,"gram negative ")
+    .replace(/\bg\+(?:ve)?/g,"gram positive ").replace(/\bb ?-?(?=[12]\b)/g,"beta ").replace(/\ba ?-?(?=[12]\b)/g,"alpha ").replace(/\bb[ -](?=agonis|recept|block|adren)/g,"beta ").replace(/\ba[ -](?=recept|block|adren)/g,"alpha ").replace(/\b(alpha|beta)-?(?=[12a-z])/g,"$1 ")
+    .replace(/(\d)\s*(?:um|nm|cm|mm|min\w*|hours?|hrs?|c|%|°c|g)\b/g,"$1 ").replace(/(^|[^\d])\.(\d)/g,"$10.$2").replace(/ae(?!r)/g,"e").replace(/oe(?=[bdt])/g,"e").replace(/colour/g,"color").replace(/tumour/g,"tumor").replace(/fibre/g,"fiber").replace(/sulph/g,"sulf");
+  for(const [a,b] of MK_WORDS) t = t.replace(a, b);
+  return t.replace(/(\d)\.(\d)/g,"$1_$2");
+}
+function mkToks(t){      // [word, is it denied?]
+  const w = t.match(/[a-z0-9_]+/g)||[], out = []; let neg = 0;
+  for(const x of w){ if(MK_NEG.has(x)){ neg = 4; out.push([x,false]); continue; } if(MK_STOP.has(x)) neg = 0; out.push([x.replace("_","."), neg>0]); if(neg) neg--; }
+  return out;
+}
+function mkDist(a, b){   // typing distance, a swap of two letters counts once
+  const d = Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+  return d[a.length][b.length];
+}
+let MK_VOCAB = null; const MK_NEAR = {};
+function mkVocab(){ if(MK_VOCAB) return MK_VOCAB; const s = new Set(["hyperton","hypoton","isoton","afferent","efferent","intracell","extracell","sympath","parasymp","epidermis","dermis","incomplet","decreas","increas","noradren","dorsiflex","thick","think"]);
+  for(const b of (window.EBANKS||[])) if(b.ospe) for(const q of b.questions) for(const p of q.parts) for(const k of p.key) (String(k[2]||"").match(/[a-z]{4,}/g)||[]).forEach(x=>s.add(x));
+  return MK_VOCAB = [...s]; }
+function mkIs(w, stem){
+  if(stem.length<=3 || /\d/.test(stem)) return w===stem || w===stem+"s";
+  if(w.startsWith(stem)) return true; if(stem.length<5 || w.length<4 || /\d/.test(w)) return false;
+  let n = MK_NEAR[w];     // a misspelt word stands for the nearest known word(s) only, so hypertonic never counts as hypotonic
+  if(!n){ const V = mkVocab(); n = []; if(!V.some(v=>w.startsWith(v))){ let best = 9; for(const v of V){ if(v.length<5) continue; const lim = v.length>=8?2:1; if(w[0]!==v[0] && w[1]!==v[1]) continue;
+      const m = Math.min(...[-1,0,1].map(o=>mkDist(w.slice(0,v.length+o),v))); if(m<=lim){ if(m<best){ best=m; n=[v]; } else if(m===best) n.push(v); } } } MK_NEAR[w] = n; }
+  return n.includes(stem);
+}
+function mkAtom(a, T){
+  if(a[0]==="~"){ const s = a.slice(1); return T.some(([w,n],i)=>mkIs(w,s) && (n || T.slice(i+1,i+4).some(([x,m])=>!m && MK_LOST.test(x)) || T.slice(Math.max(0,i-3),i).some(([x])=>/^(lost|loss|absent)/.test(x)))); }
+  return T.some(([w,n])=>!n && mkIs(w,a));
+}
+function mkRule(rule, text, labelled){
+  const parts = text.split(/[\n;,.()]+|\band\b|\bwhile\b|\bbut\b/).map(mkToks).filter(x=>x.length), sents = text.split(/[\n;.]+/).map(mkToks).filter(x=>x.length), all = mkToks(text.replace(/[\n;]/g," "));
+  const phr = parts.concat(parts.slice(1).map((x,i)=>parts[i].length<2 ? parts[i].concat(x) : null).filter(Boolean));
+  return rule.split(" / ").some(alt=>{ alt = alt.trim(); let tight = false;
+    if(alt[0]==="@"){ if(!labelled) return false; alt = alt.slice(1); } if(alt[0]==="="||alt[0]==="%"){ tight = alt[0]; alt = alt.slice(1); }
+    // everything after ! belongs to the forbidden list
+    const cut = alt.indexOf("!"), need = (cut<0?alt:alt.slice(0,cut)).trim().split(/\s+/), hard = cut>=0 && alt[cut+1]==="!", ban = cut<0?[]:alt.slice(cut).replace(/!/g,"").trim().split("|");
+    if(hard && ban.some(b=>mkAtom(b, all))) return false;
+    return (tight==="=" ? phr : tight ? phr.concat(sents) : phr.concat(sents, [all])).some(T=>need.every(g=>g.split("|").some(a=>mkAtom(a,T))) && (hard || !ban.some(b=>mkAtom(b,T)))); });
+}
+function mkLabels(keys){  // labels used in the model answer: A, 1, Ly1, or a name; [label, other word for it]
+  const L = []; for(const k of keys){ if(String(k[2]||"")[0]==="*") continue; const re = /(?:^|, )([A-Z][A-Za-z]?\d?|[A-Z]{2,3}|[a-e]|\d|Fahad|Mohammed|Nawaf)(?: \(([^)]*)\))?(?=[:.] )/g; let m;
+    while((m = re.exec(k[0]))){ if(!L.some(x=>x[0]===m[1])) L.push([m[1], m[2] && /^[a-z]{5,}$/.test(m[2]) ? m[2] : ""]); } }
+  return L.length>1 ? L : [];
+}
+function mkSplit(raw, L){  // {label: its part of the answer}, or null when the answer is not labelled
+  if(!L.length) return null; const E = s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), hits = [];
+  const num = L.every(x=>/^\d$/.test(x[0]));
+  if(num) raw = raw.replace(/(\d)\s*(?:-|–|to)\s*(\d)(?!\s*(?:layer|cell|day|hour|min|drop|%))/g,(m,a,b)=>+b>+a&&L.some(x=>x[0]===a)&&L.some(x=>x[0]===b)?Array.from({length:b-a+1},(_,i)=>(+a+i)+": ").join(""):m);
+  const join = new RegExp("(^|[^A-Za-z0-9])([A-Za-z0-9])\\s*(?:and|&|,|\\+)\\s*([A-Za-z0-9])(?![A-Za-z0-9.])","g"), isL = c=>L.some(x=>x[0]===c);     // "A and D relax"
+  for(let i=0;i<3;i++) raw = raw.replace(join, (t,a,b,c)=>isL(b)&&isL(c) ? a+b+": "+c+": " : t);
+  const seen = {};
+  for(const [l,alias] of L){
+    const word = l.length>3, src = word||alias ? "(?:^|[^A-Za-z])(?:"+(word?E(l):E(alias))+")(?![A-Za-z])\\s*[:=)\\-.]*" : null;
+    const strict = [word ? null : new RegExp("(?:^|[\\n,;.\\s(])"+E(l)+"\\s*[:=)\\-.](?!\\d)","g"+(l.length>1?"i":"")), word||l.length<1 ? null : new RegExp("(?:^|[\\n,;.])\\s*"+E(l)+"(?:\\s+|(?=\\n|$))","g"), src?new RegExp(src,"gi"):null, !word && /[a-z]/i.test(l) && l.length===1 ? new RegExp("(?:^|[\\n,;.\\s(])"+(l===l.toUpperCase()?l.toLowerCase():l)+"\\s*[:=)](?!\\d)","g") : null].filter(Boolean);
+    for(const re of strict){ let m; while((m = re.exec(raw))){ const e = m.index+m[0].length; if(!hits.some(h=>h.e===e)) hits.push({l, s:m.index, e}); seen[l]=1; if(!m[0]) re.lastIndex++; } }
+    if(word && !seen[l]) for(const m of raw.matchAll(/[A-Za-z]{4,}/g)) if(mkDist(m[0].toLowerCase(), l.toLowerCase())<=2){ hits.push({l, s:m.index, e:m.index+m[0].length}); seen[l]=1; }
+  }
+  if(Object.keys(seen).length < Math.min(2, L.length)){     // "a envelope b pore c ..." : labels alone, all present and in order
+    hits.length = 0; let at = 0, ok = true;
+    for(const [l] of L){ const m = new RegExp("(?:^|[\\s,])"+E(l)+"(?=\\s)","i").exec(raw.slice(at)); if(!m){ ok = false; break; } hits.push({l, s:at+m.index, e:at+m.index+m[0].length}); at += m.index+m[0].length; }
+    if(!ok){ const lines = raw.split(/\n+/).map(x=>x.trim()).filter(Boolean), cs = lines.length===L.length ? lines : raw.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+      return cs.length===L.length ? Object.fromEntries(L.map((x,i)=>[x[0], cs[i]])) : null; }     // same number of lines as labels: take them in order
+  }
+  hits.sort((a,b)=>a.s-b.s||a.e-b.e); const out = {}; let next = "";
+  for(let i=hits.length-1;i>=0;i--){ let t = raw.slice(hits[i].e, i+1<hits.length ? hits[i+1].s : undefined); if(!/[A-Za-z0-9]/.test(t.replace(/\b(and|or)\b/gi,""))) t = next; next = t; out[hits[i].l] = t+(out[hits[i].l] ? "\n"+out[hits[i].l] : ""); }
+  return out;
+}
+function markPart(p, ans){
+  if(!String(ans||"").trim()) return p.key.map(()=>false);
+  const L = mkLabels(p.key), seg = mkSplit(ans, L), all = mkNorm(ans);
+  return p.key.map(k=>{ let r = String(k[2]||""); if(!r) return false; const star = r[0]==="*"; if(star) r = r.slice(1);
+    const m = /^([A-Za-z]+\d?|\d)(?: \([^)]*\))?[:.] /.exec(k[0]), l = !star && seg && m && L.some(x=>x[0]===m[1]) ? m[1] : "";
+    return l ? seg[l]!==undefined && mkRule(r, mkNorm(seg[l]), true) : mkRule(r, all, false); });
+}
+function eAutoMark(it){ const q = EMAP[it.id]; if(!q || q.type!=="OSPE") return; it.tick = q.parts.map((p,i)=>{ try{ return markPart(p, it.ans[i]); }catch(e){ console.error(e); return p.key.map(()=>false); } }); }
 function eInput(i, v){ ESES.items[ESES.idx].ans[i] = v; clearTimeout(eInput._t); eInput._t = setTimeout(saveESes, 400); }
-function eReveal(i){ const it = ESES.items[ESES.idx]; it.rev = i+1; saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const m=document.querySelectorAll(".model");
+function eReveal(i){ const it = ESES.items[ESES.idx]; it.rev = i+1; eAutoMark(it); saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const m=document.querySelectorAll(".model");
   if(EMAP[it.id].type==="OSPE"){ const el = document.querySelector(".qs .part"); if(el){ m.forEach(x=>flash(x, "reveal")); if(el.getBoundingClientRect().top < 80) scrollTo(0, Math.max(0, scrollY + el.getBoundingClientRect().top - 88)); } return; }
   if(m.length) flash(m[m.length-1], "reveal"); }
 function eNextPart(){ const it = ESES.items[ESES.idx]; it.open++; saveESes(); const y=scrollY; renderEQuiz(); scrollTo(0,y); const p=document.querySelectorAll(".part"); if(p.length){ const el=p[p.length-1]; flash(el, "reveal"); if(el.getBoundingClientRect().bottom > innerHeight-90) el.scrollIntoView({behavior:"smooth", block:"nearest"}); } }
@@ -2167,7 +2259,7 @@ function eGoto(i){ eCommit(ESES.items[ESES.idx]); ESES.idx = i; saveESes(); scro
 function eToggleStat(id, key){ const q=EMAP[id]; const st=ensureEStat(q); st[key]=!st[key]; saveEProg(q.block); toast(key==="star"?(st.star?"Starred":"Unstarred"):(st.flag?"Flagged as possibly wrong":"Flag removed")); renderEQuiz(); }
 function eSubmit(auto){
   if(!auto){ const empty = ESES.items.filter(x=>!x.ans.some(a=>a.trim())).length; if(!confirm((empty? empty+" "+(eSesName(ESES)==="OSPE"?"station":"question")+"(s) have no answer. ":"")+"Submit and start marking? You can't change your answers after this.")) return; }
-  ESES.elapsed = (Date.now()-ESES.start)/1000; ESES.phase = "mark"; ESES.idx = 0;
+  ESES.elapsed = (Date.now()-ESES.start)/1000; ESES.phase = "mark"; ESES.idx = 0; ESES.items.forEach(eAutoMark);
   if(TIMER){ clearInterval(TIMER); TIMER=null; }
   saveESes(); scrollTo(0,0); renderEQuiz();
 }
